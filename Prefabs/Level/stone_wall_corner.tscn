@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=4 uid="uid://b4ug7rykmted1"]
+
+[ext_resource type="Material" uid="uid://c7thldnyy7c08" path="res://dungeonMaterial.tres" id="1_o0jb4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u21h8"]
+resource_name = "Material #53"
+vertex_color_use_as_albedo = true
+metallic = 1.0
+emission_enabled = true
+emission = Color(0, 0, 0, 0)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5bab7"]
+_surfaces = [{
+"aabb": AABB(-0.370175, -2.54, -0.389661, 0.740346, 5.08, 0.779322),
+"format": 34359742465,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAAAEAAUABQABAAAABAAGAAcABwAFAAQAAwACAAcABwAGAAMAAAADAAYABgAEAAAA"),
+"name": "Material #53",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("Loe9vluPIkCmgcc+noe9vlqPIsCmgcc+noe9vlqPIsCmgce+Loe9vlyPIkCmgce++4a9PluPIkCmgcc+i4a9PlyPIsCmgcc++4a9PluPIkCmgce+i4a9PluPIsCmgce+")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_1yj4b"]
+resource_name = "Stone_Wall_Corner"
+_surfaces = [{
+"aabb": AABB(-0.370175, -2.54, -0.389661, 0.740346, 5.08, 0.779322),
+"attribute_data": PackedByteArray("d1siP4qpgj5ndD8/CJCCPl12Pz+KfYs+a10iP/yWiz5ZWyI/5EGLPo5dIj+0xoI+f3Y/Pyjlgj5HdD8/VGCLPml0Pz8QkII+X3Y/P459iz5tXSI/AJeLPnhbIj+OqYI+R3Q/P1xgiz5ZWyI/6EGLPo5dIj+8xoI+f3Y/Pyzlgj5NWiQ/po+CPvZXJD8gfYs+YhogP7J4iz61HCA/OIuCPg=="),
+"format": 34359742487,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAA"),
+"material": SubResource("StandardMaterial3D_u21h8"),
+"name": "Material #53",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("Loe9vluPIkCmgcc+noe9vlqPIsCmgcc+noe9vlqPIsCmgce+Loe9vlyPIkCmgce+Loe9vluPIkCmgcc++4a9PluPIkCmgcc+i4a9PlyPIsCmgcc+noe9vlqPIsCmgcc++4a9PluPIkCmgcc++4a9PluPIkCmgce+i4a9PluPIsCmgce+i4a9PlyPIsCmgcc+Loe9vlyPIkCmgce+noe9vlqPIsCmgce+i4a9PluPIsCmgce++4a9PluPIkCmgce+Loe9vluPIkCmgcc+Loe9vlyPIkCmgce++4a9PluPIkCmgce++4a9PluPIkCmgcc+AAD/f8d/AIAAAP9/x38AgAAA/3/HfwCAAAD/f8d/AID/f/9/QoAggP9//39CgCCA/3//f0KAIID/f/9/QoAggP7//383gP7//v//fzeA/v/+//9/N4D+//7//383gP7//////0KA3f//////QoDd//////9CgN3//////0KA3f//f/7/QgD/v/9//v9CAP+//3/+/0IA/7//f/7/QgD/vw==")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_5bab7")
+
+[node name="Stone_Wall_Corner" type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, -1.62921e-07, 0, 1.62921e-07, 1, 0, 0, 0)
+mesh = SubResource("ArrayMesh_1yj4b")
+skeleton = NodePath("")
+surface_material_override/0 = ExtResource("1_o0jb4")
