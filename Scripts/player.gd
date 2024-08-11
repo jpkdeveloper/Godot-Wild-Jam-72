@@ -74,7 +74,7 @@ func _input(event):
 
 		var wall_pos_offset: Vector3 = MapUtility.get_wall_world_offset_from_dir(facing_dir)
 		var wall_pos: Vector3 = wall_pos_offset + position
-		var wall_index: Vector3i = GameManager.current_level.map.get_wall_index_from_world_pos_and_dir(new_pos, facing_dir)
+		var wall_index: Vector3i = GameManager.current_level.map.get_wall_index_from_world_pos_and_dir(wall_pos, facing_dir)
 		var wall_occupied: bool = GameManager.current_level.map.is_wall_cell_occupied_at_index_and_dir(wall_index, facing_dir)
 
 		if(floor_occupied && !wall_occupied):
@@ -86,9 +86,9 @@ func _input(event):
 		var floor_index: Vector3i = GameManager.current_level.map.get_floor_index_from_world_pos(new_pos)
 		var floor_occupied: bool = GameManager.current_level.map.is_floor_cell_occupied_at_index(floor_index)
 
-		var wall_pos_offset: Vector3 = MapUtility.get_wall_world_offset_from_dir(facing_dir)
+		var wall_pos_offset: Vector3 = MapUtility.get_wall_world_offset_from_dir(MapUtility.opposite_direction(facing_dir))
 		var wall_pos: Vector3 = wall_pos_offset + position
-		var wall_index: Vector3i = GameManager.current_level.map.get_wall_index_from_world_pos_and_dir(new_pos, facing_dir)
+		var wall_index: Vector3i = GameManager.current_level.map.get_wall_index_from_world_pos_and_dir(wall_pos, facing_dir)
 		var wall_occupied: bool = GameManager.current_level.map.is_wall_cell_occupied_at_index_and_dir(wall_index, facing_dir)
 
 		if(floor_occupied && !wall_occupied):
