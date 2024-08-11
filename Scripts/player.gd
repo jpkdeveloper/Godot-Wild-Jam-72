@@ -67,39 +67,25 @@ func _input(event):
 				facing_dir = _get_facing_dir()
 
 	if Input.is_action_just_pressed("Up"):
-		var new_pos: Vector3 = position + (MapUtility.direction_vectors[facing_dir] * MapUtility.CELL_SIZE)
-		var local_pos = Vector3(new_pos.x, 0, new_pos.z)
-		var map_pos = GameManager.current_level.map.grid_map_floor.local_to_map(local_pos);
-
-		if(GameManager.current_level.map.grid_map_floor.get_cell_item_orientation(map_pos) != -1):
-			position = new_pos
-			current_grid_location = map_pos
-
+		var move_dir = facing_dir
+		_move_in_dir(facing_dir)
 	elif Input.is_action_just_pressed("Down"):
-		var new_pos: Vector3 = position + (-MapUtility.direction_vectors[facing_dir] * MapUtility.CELL_SIZE)
-		var local_pos = Vector3(new_pos.x, 0, new_pos.z)
-		var map_pos = GameManager.current_level.map.grid_map_floor.local_to_map(local_pos);
-
-		if(GameManager.current_level.map.grid_map_floor.get_cell_item_orientation(map_pos) != -1):
-			position = new_pos
-			current_grid_location = map_pos
-
+		_move_in_dir(MapUtility.opposite_direction(facing_dir))
 	elif Input.is_action_just_pressed("Left"):
 		if mouse_rotation:
-			pass
+			_move_in_dir(MapUtility.left_direction(facing_dir))
 		else:
 			facing_dir = MapUtility.left_direction(facing_dir)
 			look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
-
 	elif Input.is_action_just_pressed("Right"):
 		if mouse_rotation:
-			pass
+			_move_in_dir(MapUtility.right_direction(facing_dir))
 		else:
 			facing_dir = MapUtility.right_direction(facing_dir)
 			look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
 
 func _move_in_dir(dir: MapUtility.Direction):
-	var new_pos: Vector3 = position + (-MapUtility.direction_vectors[dir] * MapUtility.CELL_SIZE)
+	var new_pos: Vector3 = position + (MapUtility.direction_vectors[dir] * MapUtility.CELL_SIZE)
 	var local_pos = Vector3(new_pos.x, 0, new_pos.z)
 	var map_pos = GameManager.current_level.map.grid_map_floor.local_to_map(local_pos);
 	if(GameManager.current_level.map.grid_map_floor.get_cell_item_orientation(map_pos) != -1):

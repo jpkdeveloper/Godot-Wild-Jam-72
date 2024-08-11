@@ -27,3 +27,7 @@ func left_direction(current_direction: Direction) -> Direction:
 func right_direction(current_direction: Direction) -> Direction:
 	var new_index = (current_direction + 1) % 4
 	return Direction.values()[new_index]
+
+func opposite_direction(current_direction: Direction):
+	var new_index = (current_direction + 2) % 4
+	return Direction.values()[new_index]
