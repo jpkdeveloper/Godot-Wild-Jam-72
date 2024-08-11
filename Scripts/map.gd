@@ -1,15 +1,12 @@
-extends Node3D
 class_name Map
+extends Node
 
-enum Direction {
-	North,
-	East,
-	South,
-	West
-}
+@export var grid_map_floor: GridMap
+@export var grid_map_wall_x: GridMap
+@export var grid_map_wall_z: GridMap
 
-func can_path_in_dir(from : Vector3i, dir : Direction):
-	return false
+#func can_path_in_dir(from : Vector3i, dir : Direction):
+	#return false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

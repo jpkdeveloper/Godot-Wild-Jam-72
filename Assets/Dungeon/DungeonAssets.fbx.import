@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://csdlppjdi04sy"
-path="res://.godot/imported/DungeonAssets.fbx-70052b7c92bb04735d3eb0ed1603e8fc.scn"
+path="res://.godot/imported/DungeonAssets.fbx-630386aa3fcdf87da95bfc335a88977f.scn"
 
 [deps]
 
-source_file="res://Assets/Level/DungeonAssets.fbx"
-dest_files=["res://.godot/imported/DungeonAssets.fbx-70052b7c92bb04735d3eb0ed1603e8fc.scn"]
+source_file="res://Assets/Dungeon/DungeonAssets.fbx"
+dest_files=["res://.godot/imported/DungeonAssets.fbx-630386aa3fcdf87da95bfc335a88977f.scn"]
 
 [params]
 

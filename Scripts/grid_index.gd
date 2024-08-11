@@ -1,25 +1,25 @@
 class_name GridIndex
 extends RefCounted
 
-var ground: bool
-var occupied: bool
+var ground: bool = false;
+var occupied: bool = false;
 
-var x_wall: bool
-var z_wall: bool
-var x_door: bool
-var z_door: bool
+var x_wall: bool = false;
+var z_wall: bool = false;
+var x_door: bool = false;
+var z_door: bool = false;
 
 func _init(
-	ground: bool = false,
-	occupied: bool = false,
-	x_wall: bool = false,
-	z_wall: bool = false,
-	x_door: bool = false,
-	z_door: bool = false) -> void:
+	_ground: bool,
+	_occupied: bool,
+	_x_wall: bool,
+	_z_wall: bool,
+	_x_door: bool,
+	_z_door: bool) -> void:
 
-	self.ground = ground
-	self.occupied = occupied
-	self.x_wall = x_wall
-	self.z_wall = z_wall
-	self.x_door = x_door
-	self.z_door = z_door
+	ground = _ground
+	occupied = _occupied
+	x_wall = _x_wall
+	z_wall = _z_wall
+	x_door = _x_door
+	z_door = _z_door

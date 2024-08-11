@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://6pp0ytivs7xl"]
 
-[ext_resource type="PackedScene" uid="uid://csodutiq5uc7k" path="res://Prefabs/Level/tyled_floor.tscn" id="1_3iuv0"]
-[ext_resource type="PackedScene" uid="uid://y60s87fbb64g" path="res://Prefabs/Level/tyled_wall.tscn" id="2_oojx1"]
+[ext_resource type="PackedScene" uid="uid://csodutiq5uc7k" path="res://Prefabs/Dungeon/Floors/tyled_floor.tscn" id="1_3iuv0"]
+[ext_resource type="PackedScene" uid="uid://y60s87fbb64g" path="res://Prefabs/Dungeon/Walls/tyled_wall.tscn" id="2_oojx1"]
 
 [node name="Tyled_Block_Wall" type="Node3D"]
 

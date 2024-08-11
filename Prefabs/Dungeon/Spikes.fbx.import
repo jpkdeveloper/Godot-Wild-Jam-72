@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://3tgxv24dncal"
-path="res://.godot/imported/Spikes.fbx-8b5835c1d47c0ffd3c4461048bb480cc.scn"
+path="res://.godot/imported/Spikes.fbx-df46d04835f248ffdc46c9e4b1a06a7c.scn"
 
 [deps]
 
-source_file="res://Assets/Level/Spikes.fbx"
-dest_files=["res://.godot/imported/Spikes.fbx-8b5835c1d47c0ffd3c4461048bb480cc.scn"]
+source_file="res://Prefabs/Dungeon/Spikes.fbx"
+dest_files=["res://.godot/imported/Spikes.fbx-df46d04835f248ffdc46c9e4b1a06a7c.scn"]
 
 [params]
 

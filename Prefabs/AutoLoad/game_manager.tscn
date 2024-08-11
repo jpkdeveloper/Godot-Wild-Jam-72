@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://csofd8owf0hhe"]
+
+[ext_resource type="Script" path="res://Scripts/AutoLoad/game_manager.gd" id="1_7swhk"]
+[ext_resource type="PackedScene" uid="uid://doxmiuyfs7lh5" path="res://Scenes/level_scene.tscn" id="2_iyon2"]
+
+[node name="GameManager" type="Node"]
+script = ExtResource("1_7swhk")
+_levels = Array[PackedScene]([ExtResource("2_iyon2")])
