@@ -67,30 +67,46 @@ func _input(event):
 				facing_dir = _get_facing_dir()
 
 	if Input.is_action_just_pressed("Up"):
-		var move_dir = facing_dir
-		_move_in_dir(facing_dir)
-	elif Input.is_action_just_pressed("Down"):
-		_move_in_dir(MapUtility.opposite_direction(facing_dir))
-	elif Input.is_action_just_pressed("Left"):
-		if mouse_rotation:
-			_move_in_dir(MapUtility.left_direction(facing_dir))
-		else:
-			facing_dir = MapUtility.left_direction(facing_dir)
-			look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
-	elif Input.is_action_just_pressed("Right"):
-		if mouse_rotation:
-			_move_in_dir(MapUtility.right_direction(facing_dir))
-		else:
-			facing_dir = MapUtility.right_direction(facing_dir)
-			look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
+		var pos_offset: Vector3 = MapUtility.get_floor_world_offset_from_dir(facing_dir)
+		var new_pos: Vector3 = pos_offset + position
+		var floor_index: Vector3i = GameManager.current_level.map.get_floor_index_from_world_pos(new_pos)
+		var floor_occupied: bool = GameManager.current_level.map.is_floor_cell_occupied_at_index(floor_index)
 
-func _move_in_dir(dir: MapUtility.Direction):
-	var new_pos: Vector3 = position + (MapUtility.direction_vectors[dir] * MapUtility.CELL_SIZE)
-	var local_pos = Vector3(new_pos.x, 0, new_pos.z)
-	var map_pos = GameManager.current_level.map.grid_map_floor.local_to_map(local_pos);
-	if(GameManager.current_level.map.grid_map_floor.get_cell_item_orientation(map_pos) != -1):
-		position = new_pos
-		current_grid_location = map_pos
+		var wall_pos_offset: Vector3 = MapUtility.get_wall_world_offset_from_dir(facing_dir)
+		var wall_pos: Vector3 = wall_pos_offset + position
+		var wall_index: Vector3i = GameManager.current_level.map.get_wall_index_from_world_pos_and_dir(new_pos, facing_dir)
+		var wall_occupied: bool = GameManager.current_level.map.is_wall_cell_occupied_at_index_and_dir(wall_index, facing_dir)
+
+		if(floor_occupied && !wall_occupied):
+			position = new_pos
+			current_grid_location = new_pos
+	elif Input.is_action_just_pressed("Down"):
+		var pos_offset: Vector3 = MapUtility.get_floor_world_offset_from_dir(MapUtility.opposite_direction(facing_dir))
+		var new_pos: Vector3 = pos_offset + position
+		var floor_index: Vector3i = GameManager.current_level.map.get_floor_index_from_world_pos(new_pos)
+		var floor_occupied: bool = GameManager.current_level.map.is_floor_cell_occupied_at_index(floor_index)
+
+		var wall_pos_offset: Vector3 = MapUtility.get_wall_world_offset_from_dir(facing_dir)
+		var wall_pos: Vector3 = wall_pos_offset + position
+		var wall_index: Vector3i = GameManager.current_level.map.get_wall_index_from_world_pos_and_dir(new_pos, facing_dir)
+		var wall_occupied: bool = GameManager.current_level.map.is_wall_cell_occupied_at_index_and_dir(wall_index, facing_dir)
+
+		if(floor_occupied && !wall_occupied):
+			position = new_pos
+			current_grid_location = new_pos
+	elif Input.is_action_just_pressed("Left"):
+		#if mouse_rotation:
+		#	_get_next_pos_from_dir(MapUtility.left_direction(facing_dir))
+		#else:
+		facing_dir = MapUtility.left_direction(facing_dir)
+		look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
+	elif Input.is_action_just_pressed("Right"):
+		#if mouse_rotation:
+		#	_get_next_pos_from_dir(MapUtility.right_direction(facing_dir))
+		#else:
+		facing_dir = MapUtility.right_direction(facing_dir)
+		look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
+
 
 func _get_facing_dir():
 	if self.rotation.y < 0.75 and self.rotation.y >= -0.75:
