@@ -6,9 +6,9 @@ const CELL_SIZE = 5.0
 
 enum Direction {
 	North = 0, # -Z
-	East = 1, # +X
+	East  = 1, # +X
 	South = 2, # +Z
-	West = 3 # -X
+	West  = 3  # -X
 }
 
 var direction_vectors: Dictionary = {
