@@ -76,7 +76,7 @@ func _input(event):
 		var grid_cell: GridCell = GameManager.current_level.grid.grid_dict.get(next_index, null)
 
 		if(grid_cell != null && grid_cell.ground == true):
-			var has_boundary: bool = GameManager.current_level.grid.check_boundary_from_dir(next_index, facing_dir)
+			var has_boundary: bool = GameManager.current_level.grid.check_boundary_from_dir(current_grid_location, facing_dir)
 
 			if(!has_boundary):
 				var new_pos: Vector3 = next_index * MapUtility.CELL_SIZE
@@ -154,7 +154,7 @@ func _try_raycast() -> Dictionary:
 	var ray_origin: Vector3 = camera.project_ray_origin(get_viewport().get_mouse_position())
 	var ray_direction: Vector3 = camera.project_ray_normal(get_viewport().get_mouse_position())
 
-	var ray_length: float = 10.0
+	var ray_length: float = 15.0
 	var ray_end: Vector3 = ray_origin + ray_direction * ray_length
 
 	var ray_query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
@@ -167,11 +167,11 @@ func _try_raycast() -> Dictionary:
 		var mesh: Node3D = mesh_test.instantiate() as Node3D
 		mesh.position = result.position
 		get_tree().root.add_child(mesh)
+		print(result.collider)
 		if(_raycast_is_within_cell(result.position)):
-			print("true")
-		else: print("false")
-	else:
-		print("No hit detected.")
+			if(result.collider is Door):
+				var door: Door = result.collider as Door
+				door.destroy()
 	return result
 
 func _raycast_is_within_cell(hit_position) -> bool:

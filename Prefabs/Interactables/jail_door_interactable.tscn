@@ -3,6 +3,9 @@
 [ext_resource type="Material" uid="uid://c7thldnyy7c08" path="res://Resources/Materials/dungeonMaterial.tres" id="1_axnuo"]
 [ext_resource type="Script" path="res://Scripts/door.gd" id="2_q0skp"]
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cjbb2"]
+points = PackedVector3Array(-1.27289, -2.09043, -0.106026, 1.24525, -2.09043, -0.106026, -1.27289, -2.09043, 0.108167, -1.27289, 2.01771, -0.106026, 1.24525, -2.09043, 0.108146, 1.24549, 2.01731, -0.106026, -1.03254, -2.09043, 0.108167, -1.27289, 2.01771, 0.108167, -1.03254, 2.01771, -0.106026, 1.24549, 2.01731, 0.108146, -1.03254, 2.01771, 0.108167)
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_jrcbv"]
 _surfaces = [{
 "aabb": AABB(-1.27289, -2.09043, -0.106026, 2.51838, 4.10813, 0.214193),
@@ -37,16 +40,13 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_jrcbv")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cjbb2"]
-points = PackedVector3Array(-1.27289, -2.09043, -0.106026, 1.24525, -2.09043, -0.106026, -1.27289, -2.09043, 0.108167, -1.27289, 2.01771, -0.106026, 1.24525, -2.09043, 0.108146, 1.24549, 2.01731, -0.106026, -1.03254, -2.09043, 0.108167, -1.27289, 2.01771, 0.108167, -1.03254, 2.01771, -0.106026, 1.24549, 2.01731, 0.108146, -1.03254, 2.01771, 0.108167)
+[node name="Jail_Door_Interactable" type="StaticBody3D"]
+script = ExtResource("2_q0skp")
 
-[node name="Jail_Door_Interactable" type="MeshInstance3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_cjbb2")
+
+[node name="Model" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, -1.62921e-07, 0, 1.62921e-07, 1, 0, 0, 0)
 mesh = SubResource("ArrayMesh_5lggu")
 skeleton = NodePath("")
-script = ExtResource("2_q0skp")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="."]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
-shape = SubResource("ConvexPolygonShape3D_cjbb2")

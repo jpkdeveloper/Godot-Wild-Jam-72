@@ -3,6 +3,9 @@
 [ext_resource type="Material" uid="uid://c7thldnyy7c08" path="res://Resources/Materials/dungeonMaterial.tres" id="1_80iy8"]
 [ext_resource type="Script" path="res://Scripts/door.gd" id="2_wclnu"]
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0ryrp"]
+points = PackedVector3Array(-1.08298, 0.119373, -0.145065, -1.08298, 0.119373, 0.167756, -0.93219, 1.07372, -0.145065, -0.769086, -0.334804, -0.38224, -1.01484, -1.1368, -0.145065, -0.93219, 1.07372, 0.167756, -1.01484, -1.1368, 0.167756, -0.608993, -0.593513, 0.46755, -0.769086, -0.334804, 0.366688, -0.781128, 2.02848, -0.145065, -0.608993, -0.593513, -0.483009, -0.965851, -1.97822, -0.145065, -0.781128, 2.02848, 0.167756, -0.965851, -1.97822, 0.167756, -0.288259, -0.593513, 0.46755, 0.314896, 2.21697, 0.167756, 0.314896, 2.21697, -0.145065, -0.288259, -0.593513, -0.483009, 1.59537, -1.97822, -0.145065, 1.59537, -1.97822, 0.167756, 1.64435, -1.1368, 0.167756, 1.71277, 0.118963, 0.167756, 1.41065, 2.02848, 0.167756, 1.41065, 2.02848, -0.145065, 1.64435, -1.1368, -0.145065, 1.71277, 0.118963, -0.145065)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u21h8"]
 resource_name = "Material #53"
 vertex_color_use_as_albedo = true
@@ -43,17 +46,14 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_32l55")
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0ryrp"]
-points = PackedVector3Array(-1.08298, 0.119373, -0.145065, -1.08298, 0.119373, 0.167756, -0.93219, 1.07372, -0.145065, -0.769086, -0.334804, -0.38224, -1.01484, -1.1368, -0.145065, -0.93219, 1.07372, 0.167756, -1.01484, -1.1368, 0.167756, -0.608993, -0.593513, 0.46755, -0.769086, -0.334804, 0.366688, -0.781128, 2.02848, -0.145065, -0.608993, -0.593513, -0.483009, -0.965851, -1.97822, -0.145065, -0.781128, 2.02848, 0.167756, -0.965851, -1.97822, 0.167756, -0.288259, -0.593513, 0.46755, 0.314896, 2.21697, 0.167756, 0.314896, 2.21697, -0.145065, -0.288259, -0.593513, -0.483009, 1.59537, -1.97822, -0.145065, 1.59537, -1.97822, 0.167756, 1.64435, -1.1368, 0.167756, 1.71277, 0.118963, 0.167756, 1.41065, 2.02848, 0.167756, 1.41065, 2.02848, -0.145065, 1.64435, -1.1368, -0.145065, 1.71277, 0.118963, -0.145065)
+[node name="Wooden_Door_Interactable" type="StaticBody3D"]
+script = ExtResource("2_wclnu")
 
-[node name="Wooden_Door_Interactable" type="MeshInstance3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_0ryrp")
+
+[node name="Model" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, -1.62921e-07, 0, 1.62921e-07, 1, 0, 0, 0)
 mesh = SubResource("ArrayMesh_rvorp")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("1_80iy8")
-script = ExtResource("2_wclnu")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="."]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
-shape = SubResource("ConvexPolygonShape3D_0ryrp")

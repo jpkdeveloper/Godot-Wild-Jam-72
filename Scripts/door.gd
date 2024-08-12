@@ -1,12 +1,21 @@
 class_name Door
-extends Node3D
+extends StaticBody3D
 
+enum DoorAxis {
+	x,
+	z,
+}
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+var _grid_cell: GridCell = null
+var _door_axis: DoorAxis
 
+func init(grid_cell: GridCell, door_axis: DoorAxis) -> void:
+	_grid_cell = grid_cell
+	_door_axis = door_axis
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func destroy() -> void:
+	if(_door_axis == DoorAxis.x):
+		_grid_cell.x_door = null
+	else:
+		_grid_cell.z_door = null
+	queue_free()

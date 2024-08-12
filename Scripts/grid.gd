@@ -32,7 +32,8 @@ func init_grid() -> void:
 		var cell_mesh_transform: Transform3D = boundary_x_mesh_library.get_item_mesh_transform(cell_mesh_index)
 		var door_prefab: Door = PrefabManager.try_get_door_prefab(cell_mesh_name)
 		if(door_prefab != null):
-			grid_dict[index].x_door = true
+			door_prefab.init(grid_dict[index], Door.DoorAxis.x)
+			grid_dict[index].x_door = door_prefab
 			door_prefab.transform = cell_mesh_transform
 			door_prefab.basis = _grid_map_boundary_x.get_cell_item_basis(index)
 			var pos: Vector3 = _grid_map_boundary_x.map_to_local(index)
@@ -50,7 +51,8 @@ func init_grid() -> void:
 		var cell_mesh_transform: Transform3D = boundary_z_mesh_library.get_item_mesh_transform(cell_mesh_index)
 		var door_prefab: Door = PrefabManager.try_get_door_prefab(cell_mesh_name)
 		if(door_prefab != null):
-			grid_dict[index].z_door = true
+			door_prefab.init(grid_dict[index], Door.DoorAxis.z)
+			grid_dict[index].z_door = door_prefab
 			door_prefab.transform = cell_mesh_transform
 			door_prefab.basis = _grid_map_boundary_z.get_cell_item_basis(index)
 			var pos: Vector3 = _grid_map_boundary_z.map_to_local(index)
@@ -94,11 +96,10 @@ func check_boundary_from_dir(current_index: Vector3i, dir: MapUtility.Direction)
 		return false
 
 	if(dir == MapUtility.Direction.North || dir == MapUtility.Direction.South):
-		if(grid_cell.z_door == true || grid_cell.z_wall == true):
-			print(grid_cell.z_door)
+		if(grid_cell.z_door != null || grid_cell.z_wall == true):
 			return true
 	else:
-		if(grid_cell.x_door == true || grid_cell.x_wall == true):
+		if(grid_cell.x_door != null || grid_cell.x_wall == true):
 			return true
 	return false
 
