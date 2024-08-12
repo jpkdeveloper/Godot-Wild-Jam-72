@@ -72,53 +72,9 @@ func _input(event):
 		_interact()
 
 	if Input.is_action_just_pressed("Up"):
-		var next_index: Vector3i = GameManager.current_level.grid.get_next_index_from_dir(current_grid_location, facing_dir)
-		var grid_cell: GridCell = GameManager.current_level.grid.grid_dict.get(next_index, null)
-
-		if(grid_cell != null && grid_cell.ground == true):
-			var has_boundary: bool = GameManager.current_level.grid.check_boundary_from_dir(current_grid_location, facing_dir)
-
-			if(!has_boundary):
-				var new_pos: Vector3 = next_index * MapUtility.CELL_SIZE
-				new_pos.x += MapUtility.CELL_SIZE / 2
-				new_pos.z += MapUtility.CELL_SIZE / 2
-				position = new_pos
-				current_grid_location = next_index
-
-
-
-		'''
-		var pos_offset: Vector3 = MapUtility.get_floor_world_offset_from_dir(facing_dir)
-		var new_pos: Vector3 = pos_offset + position
-		var floor_index: Vector3i = GameManager.current_level.grid.get_floor_index_from_world_pos(new_pos)
-		var floor_occupied: bool = GameManager.current_level.grid.is_floor_cell_occupied_at_index(floor_index)
-
-		var boundary_pos_offset: Vector3 = MapUtility.get_wall_world_offset_from_dir(facing_dir)
-		var boundary_pos: Vector3 = boundary_pos_offset + position
-		var boundary_index: Vector3i = GameManager.current_level.grid.get_boundary_index_from_world_pos_and_dir(boundary_pos, facing_dir)
-		var boundary_occupied: bool = GameManager.current_level.grid.is_boundary_cell_occupied_at_index_and_dir(boundary_index, facing_dir)
-
-		if(floor_occupied && !boundary_occupied):
-			position = new_pos
-			current_grid_location = new_pos'''
-
+		_move_in_dir(facing_dir)
 	elif Input.is_action_just_pressed("Down"):
-		'''
-		var pos_offset: Vector3 = MapUtility.get_floor_world_offset_from_dir(MapUtility.opposite_direction(facing_dir))
-		var new_pos: Vector3 = pos_offset + position
-		var floor_index: Vector3i = GameManager.current_level.grid.get_floor_index_from_world_pos(new_pos)
-		var floor_occupied: bool = GameManager.current_level.grid.is_floor_cell_occupied_at_index(floor_index)
-
-		var boundary_pos_offset: Vector3 = MapUtility.get_wall_world_offset_from_dir(MapUtility.opposite_direction(facing_dir))
-		var boundary_pos: Vector3 = boundary_pos_offset + position
-		var boundary_index: Vector3i = GameManager.current_level.grid.get_boundary_index_from_world_pos_and_dir(boundary_pos, facing_dir)
-		var boundary_occupied: bool = GameManager.current_level.grid.is_boundary_cell_occupied_at_index_and_dir(boundary_index, facing_dir)
-
-		if(floor_occupied && !boundary_occupied):
-			position = new_pos
-			current_grid_location = new_pos
-			'''
-
+		_move_in_dir(MapUtility.opposite_direction(facing_dir))
 	elif Input.is_action_just_pressed("Left"):
 		#if mouse_rotation:
 		#	_get_next_pos_from_dir(MapUtility.left_direction(facing_dir))
@@ -178,3 +134,17 @@ func _raycast_is_within_cell(hit_position) -> bool:
 	return abs(hit_position.x - position.x) <= MapUtility.CELL_SIZE / 2 && \
 	abs(hit_position.y - position.y) <= MapUtility.CELL_SIZE / 2 && \
 	abs(hit_position.z - position.z) <= MapUtility.CELL_SIZE / 2
+
+func _move_in_dir(dir: MapUtility.Direction):
+	var next_index: Vector3i = GameManager.current_level.grid.get_next_index_from_dir(current_grid_location, dir)
+	var grid_cell: GridCell = GameManager.current_level.grid.grid_dict.get(next_index, null)
+
+	if(grid_cell != null && grid_cell.ground == true):
+		var has_boundary: bool = GameManager.current_level.grid.check_boundary_from_dir(current_grid_location, dir)
+
+		if(!has_boundary):
+			var new_pos: Vector3 = next_index * MapUtility.CELL_SIZE
+			new_pos.x += MapUtility.CELL_SIZE / 2
+			new_pos.z += MapUtility.CELL_SIZE / 2
+			position = new_pos
+			current_grid_location = next_index
