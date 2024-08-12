@@ -2,7 +2,6 @@ class_name Level
 extends Node3D
 
 @export var grid: Grid
-@export var map: Map
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

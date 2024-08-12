@@ -38,5 +38,8 @@ func get_wall_world_offset_from_dir(dir: MapUtility.Direction) -> Vector3:
 	else:
 		return MapUtility.direction_vectors[dir] * MapUtility.CELL_SIZE
 
+func get_door_world_offset_from_dir(dir: MapUtility.Direction) -> Vector3:
+	return get_wall_world_offset_from_dir(dir)
+
 func get_floor_world_offset_from_dir(dir: MapUtility.Direction) -> Vector3:
 	return MapUtility.direction_vectors[dir] * MapUtility.CELL_SIZE

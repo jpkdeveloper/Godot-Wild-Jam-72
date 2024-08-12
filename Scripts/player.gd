@@ -11,6 +11,8 @@ var mouse_rotation: bool = false
 
 var current_grid_location: Vector3i = Vector3i.ZERO
 
+@export var mesh_test: PackedScene
+
 func _ready():
 	camera = $RotationHelper/Camera
 	rotation_helper = $RotationHelper
@@ -66,40 +68,46 @@ func _input(event):
 				# Update the direction we're facing
 				facing_dir = _get_facing_dir()
 
+	if(Input.is_action_just_pressed("Interact")):
+		_interact()
+
 	if Input.is_action_just_pressed("Up"):
 		var pos_offset: Vector3 = MapUtility.get_floor_world_offset_from_dir(facing_dir)
 		var new_pos: Vector3 = pos_offset + position
-		var floor_index: Vector3i = GameManager.current_level.map.get_floor_index_from_world_pos(new_pos)
-		var floor_occupied: bool = GameManager.current_level.map.is_floor_cell_occupied_at_index(floor_index)
+		var floor_index: Vector3i = GameManager.current_level.grid.get_floor_index_from_world_pos(new_pos)
+		var floor_occupied: bool = GameManager.current_level.grid.is_floor_cell_occupied_at_index(floor_index)
 
-		var wall_pos_offset: Vector3 = MapUtility.get_wall_world_offset_from_dir(facing_dir)
-		var wall_pos: Vector3 = wall_pos_offset + position
-		var wall_index: Vector3i = GameManager.current_level.map.get_wall_index_from_world_pos_and_dir(wall_pos, facing_dir)
-		var wall_occupied: bool = GameManager.current_level.map.is_wall_cell_occupied_at_index_and_dir(wall_index, facing_dir)
+		var boundary_pos_offset: Vector3 = MapUtility.get_wall_world_offset_from_dir(facing_dir)
+		var boundary_pos: Vector3 = boundary_pos_offset + position
+		var boundary_index: Vector3i = GameManager.current_level.grid.get_boundary_index_from_world_pos_and_dir(boundary_pos, facing_dir)
+		var boundary_occupied: bool = GameManager.current_level.grid.is_boundary_cell_occupied_at_index_and_dir(boundary_index, facing_dir)
 
-		if(floor_occupied && !wall_occupied):
+		if(floor_occupied && !boundary_occupied):
 			position = new_pos
 			current_grid_location = new_pos
+
 	elif Input.is_action_just_pressed("Down"):
 		var pos_offset: Vector3 = MapUtility.get_floor_world_offset_from_dir(MapUtility.opposite_direction(facing_dir))
 		var new_pos: Vector3 = pos_offset + position
-		var floor_index: Vector3i = GameManager.current_level.map.get_floor_index_from_world_pos(new_pos)
-		var floor_occupied: bool = GameManager.current_level.map.is_floor_cell_occupied_at_index(floor_index)
+		var floor_index: Vector3i = GameManager.current_level.grid.get_floor_index_from_world_pos(new_pos)
+		var floor_occupied: bool = GameManager.current_level.grid.is_floor_cell_occupied_at_index(floor_index)
 
-		var wall_pos_offset: Vector3 = MapUtility.get_wall_world_offset_from_dir(MapUtility.opposite_direction(facing_dir))
-		var wall_pos: Vector3 = wall_pos_offset + position
-		var wall_index: Vector3i = GameManager.current_level.map.get_wall_index_from_world_pos_and_dir(wall_pos, facing_dir)
-		var wall_occupied: bool = GameManager.current_level.map.is_wall_cell_occupied_at_index_and_dir(wall_index, facing_dir)
+		var boundary_pos_offset: Vector3 = MapUtility.get_wall_world_offset_from_dir(MapUtility.opposite_direction(facing_dir))
+		var boundary_pos: Vector3 = boundary_pos_offset + position
+		var boundary_index: Vector3i = GameManager.current_level.grid.get_boundary_index_from_world_pos_and_dir(boundary_pos, facing_dir)
+		var boundary_occupied: bool = GameManager.current_level.grid.is_boundary_cell_occupied_at_index_and_dir(boundary_index, facing_dir)
 
-		if(floor_occupied && !wall_occupied):
+		if(floor_occupied && !boundary_occupied):
 			position = new_pos
 			current_grid_location = new_pos
+
 	elif Input.is_action_just_pressed("Left"):
 		#if mouse_rotation:
 		#	_get_next_pos_from_dir(MapUtility.left_direction(facing_dir))
 		#else:
 		facing_dir = MapUtility.left_direction(facing_dir)
 		look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
+
 	elif Input.is_action_just_pressed("Right"):
 		#if mouse_rotation:
 		#	_get_next_pos_from_dir(MapUtility.right_direction(facing_dir))
@@ -117,3 +125,38 @@ func _get_facing_dir():
 		return MapUtility.Direction.West
 	else:
 		return MapUtility.Direction.South
+
+func _interact():
+	var result: Dictionary = _try_raycast()
+	if(result == null):
+		return
+
+
+func _try_raycast() -> Dictionary:
+	var ray_origin: Vector3 = camera.project_ray_origin(get_viewport().get_mouse_position())
+	var ray_direction: Vector3 = camera.project_ray_normal(get_viewport().get_mouse_position())
+
+	var ray_length: float = 10.0
+	var ray_end: Vector3 = ray_origin + ray_direction * ray_length
+
+	var ray_query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
+
+	var space_state: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var result: Dictionary = space_state.intersect_ray(ray_query)
+
+	if result.size() > 0:
+		print("Ray hit at: ", result.position)
+		var mesh: Node3D = mesh_test.instantiate() as Node3D
+		mesh.position = result.position
+		get_tree().root.add_child(mesh)
+		if(_raycast_is_within_cell(result.position)):
+			print("true")
+		else: print("false")
+	else:
+		print("No hit detected.")
+	return result
+
+func _raycast_is_within_cell(hit_position) -> bool:
+	return abs(hit_position.x - position.x) <= MapUtility.CELL_SIZE / 2 && \
+	abs(hit_position.y - position.y) <= MapUtility.CELL_SIZE / 2 && \
+	abs(hit_position.z - position.z) <= MapUtility.CELL_SIZE / 2

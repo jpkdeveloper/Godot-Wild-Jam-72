@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=4 uid="uid://mlnh2t4tcvuh"]
 
-[ext_resource type="Material" uid="uid://c7thldnyy7c08" path="res://dungeonMaterial.tres" id="1_866c2"]
+[ext_resource type="Material" uid="uid://c7thldnyy7c08" path="res://Resources/Materials/dungeonMaterial.tres" id="1_866c2"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_0gflw"]
 _surfaces = [{

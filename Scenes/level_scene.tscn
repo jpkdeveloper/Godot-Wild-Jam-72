@@ -1,10 +1,12 @@
-[gd_scene load_steps=10 format=3 uid="uid://doxmiuyfs7lh5"]
+[gd_scene load_steps=12 format=3 uid="uid://doxmiuyfs7lh5"]
 
 [ext_resource type="Script" path="res://Scripts/level.gd" id="1_a4yyw"]
-[ext_resource type="MeshLibrary" uid="uid://d2sls26pwi8ov" path="res://DungeonMeshLibrary.tres" id="1_ajk22"]
 [ext_resource type="PackedScene" uid="uid://ch3uwmna74sx2" path="res://Prefabs/Characters/player.tscn" id="2_u8np1"]
-[ext_resource type="Script" path="res://Scripts/map.gd" id="3_fjwme"]
-[ext_resource type="Script" path="res://Scripts/test.gd" id="6_ntrfx"]
+[ext_resource type="PackedScene" uid="uid://u687eq4tpe70" path="res://Prefabs/mesh_test.tscn" id="3_w3iua"]
+[ext_resource type="MeshLibrary" uid="uid://d2gsvut6xi3yy" path="res://Resources/MeshLibaries/floor_mesh_library.tres" id="4_0hp2p"]
+[ext_resource type="MeshLibrary" uid="uid://cb8618gp6rgu2" path="res://Resources/MeshLibaries/boundary_mesh_library.tres" id="6_6f40n"]
+[ext_resource type="MeshLibrary" uid="uid://b1705hs3n08yb" path="res://Resources/MeshLibaries/door_arch_mesh_library.tres" id="6_7j1jf"]
+[ext_resource type="PackedScene" uid="uid://wv4igfbmoii6" path="res://Prefabs/AutoLoad/prefab_manager.tscn" id="8_uks2w"]
 [ext_resource type="Script" path="res://Scripts/grid.gd" id="11_fbo5k"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ebqqn"]
@@ -32,10 +34,9 @@ tonemap_mode = 2
 glow_enabled = true
 glow_intensity = 0.56
 
-[node name="LevelScene" type="Node3D" node_paths=PackedStringArray("grid", "map")]
+[node name="LevelScene" type="Node3D" node_paths=PackedStringArray("grid")]
 script = ExtResource("1_a4yyw")
 grid = NodePath("Grid")
-map = NodePath("Map")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_umsyx")
@@ -46,48 +47,73 @@ light_energy = 0.36
 shadow_enabled = true
 
 [node name="Player" parent="." instance=ExtResource("2_u8np1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 3, 2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2.5)
+mesh_test = ExtResource("3_w3iua")
 
-[node name="Map" type="Node" parent="." node_paths=PackedStringArray("_grid_map_floor", "_grid_map_wall_x", "_grid_map_wall_z")]
-script = ExtResource("3_fjwme")
-_grid_map_floor = NodePath("GridMap_floor")
-_grid_map_wall_x = NodePath("GridMap_wall_x")
-_grid_map_wall_z = NodePath("GridMap_wall_z")
+[node name="Grid" type="Node" parent="." node_paths=PackedStringArray("_grid_map_floor", "_grid_map_boundary_x", "_grid_map_boundary_z")]
+script = ExtResource("11_fbo5k")
+_grid_map_floor = NodePath("Primary/GridMapFloor")
+_grid_map_boundary_x = NodePath("Primary/GridMapBoundary_x")
+_grid_map_boundary_z = NodePath("Primary/GridMapBoundary_z")
 
-[node name="GridMap_floor" type="GridMap" parent="Map"]
-mesh_library = ExtResource("1_ajk22")
+[node name="GridMapTemplate" type="GridMap" parent="Grid"]
+visible = false
+cell_size = Vector3(5, 1, 5)
+
+[node name="Primary" type="Node" parent="Grid"]
+
+[node name="GridMapFloor" type="GridMap" parent="Grid/Primary"]
+mesh_library = ExtResource("4_0hp2p")
 cell_size = Vector3(5, 1, 5)
 cell_octant_size = 1
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(65535, 65534, 66, 65534, 65534, 66, 65534, 65535, 66, 0, 0, 1, 0, 1, 1, 0, 2, 1, 0, 3, 1, 0, 4, 1, 0, 5, 1, 0, 6, 1, 0, 7, 1, 65535, 1, 1048582, 65535, 2, 1048582, 65535, 3, 1048582, 1, 3, 1048582, 1, 2, 1048582, 1, 1, 1048582)
+"cells": PackedInt32Array(65535, 65534, 66, 0, 7, 1048577, 1, 2, 655362, 1, 1, 1048577, 1, 3, 1048577, 0, 3, 655362, 0, 2, 655362, 0, 1, 1048577, 0, 0, 655362, 65535, 1, 1048577, 65535, 2, 655362, 65535, 3, 1048577, 0, 4, 1048577, 0, 6, 1048577, 0, 5, 1048577)
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
-[node name="GridMap_wall_x" type="GridMap" parent="Map"]
-mesh_library = ExtResource("1_ajk22")
+[node name="GridMapBoundary_x" type="GridMap" parent="Grid/Primary"]
+mesh_library = ExtResource("6_6f40n")
 cell_size = Vector3(5, 1, 5)
 cell_octant_size = 1
 cell_center_x = false
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(65535, 65534, 66, 65534, 65534, 66, 65534, 65535, 66, 1, 2, 1441792, 1, 4, 1441792, 1, 5, 1441792, 1, 6, 1441792, 1, 7, 1441792, 0, 7, 1441792, 0, 6, 1441792, 0, 5, 1441792, 0, 4, 1441792, 0, 2, 1441792, 1, 0, 1441792, 0, 0, 1441792, 65535, 3, 1441797, 65535, 2, 1441797, 65535, 1, 1441797, 2, 1, 1441797, 2, 2, 1441797, 2, 3, 1441797)
+"cells": PackedInt32Array(65534, 65534, 66, 65534, 65535, 66, 65535, 65534, 66, 65535, 3, 1441792, 65535, 2, 1441793, 65535, 1, 1441794, 0, 1, 1441796, 1, 1, 1441797, 1, 3, 1441798, 0, 3, 1441795, 2, 1, 1048576, 2, 2, 1048576, 2, 3, 1048576, 1, 2, 1048578, 0, 2, 1048578, 0, 4, 1048578, 1, 4, 1048576, 1, 5, 1048576, 0, 5, 1048578, 0, 6, 1048577, 1, 6, 1048578, 1, 7, 1048578, 0, 7, 1048578, 1, 0, 1048578, 0, 0, 1441794)
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
-[node name="GridMap_wall_z" type="GridMap" parent="Map"]
-mesh_library = ExtResource("1_ajk22")
+[node name="GridMapBoundary_z" type="GridMap" parent="Grid/Primary"]
+mesh_library = ExtResource("6_6f40n")
 cell_size = Vector3(5, 1, 5)
 cell_octant_size = 1
 cell_center_y = false
 cell_center_z = false
 data = {
-"cells": PackedInt32Array(65535, 65534, 66, 65534, 65534, 66, 65534, 65535, 66, 0, 0, 655360, 65535, 4, 5, 1, 4, 5, 1, 1, 5, 65535, 1, 5, 0, 8, 655368)
+"cells": PackedInt32Array(65534, 65534, 66, 65534, 65535, 66, 65535, 65534, 66, 65535, 4, 655362, 65535, 1, 655362, 1, 1, 655361, 1, 4, 655361, 0, 0, 655362)
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
-[node name="Grid" type="Node" parent="."]
-script = ExtResource("11_fbo5k")
+[node name="Cosmetic" type="Node" parent="Grid"]
 
-[node name="Test" type="Node" parent="."]
-script = ExtResource("6_ntrfx")
+[node name="GridMapArch_x" type="GridMap" parent="Grid/Cosmetic"]
+mesh_library = ExtResource("6_7j1jf")
+cell_size = Vector3(5, 1, 5)
+cell_center_x = false
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(0, 3, 1441794, 1, 1, 1441794, 1, 3, 1441795, 0, 1, 1441796)
+}
+
+[node name="GridMapArch_z" type="GridMap" parent="Grid/Cosmetic"]
+mesh_library = ExtResource("6_7j1jf")
+cell_size = Vector3(5, 1, 5)
+cell_center_y = false
+cell_center_z = false
+data = {
+"cells": PackedInt32Array(0, 8, 655362, 0, 3, 655362, 0, 6, 655363)
+}
+
+[node name="PrefabManager" parent="." instance=ExtResource("8_uks2w")]
+
+[editable path="Player"]

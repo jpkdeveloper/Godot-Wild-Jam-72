@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=4 uid="uid://nj5kidlos4no"]
 
-[ext_resource type="Material" uid="uid://c7thldnyy7c08" path="res://dungeonMaterial.tres" id="1_lphph"]
+[ext_resource type="Material" uid="uid://c7thldnyy7c08" path="res://Resources/Materials/dungeonMaterial.tres" id="1_lphph"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u21h8"]
 resource_name = "Material #53"
