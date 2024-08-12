@@ -9,7 +9,7 @@ var rotation_helper
 var facing_dir: MapUtility.Direction
 var mouse_rotation: bool = false
 
-var current_grid_location: Vector3i = Vector3i.ZERO
+var current_grid_location: Vector3i
 
 @export var mesh_test: PackedScene
 
@@ -72,6 +72,22 @@ func _input(event):
 		_interact()
 
 	if Input.is_action_just_pressed("Up"):
+		var next_index: Vector3i = GameManager.current_level.grid.get_next_index_from_dir(current_grid_location, facing_dir)
+		var grid_cell: GridCell = GameManager.current_level.grid.grid_dict.get(next_index, null)
+
+		if(grid_cell != null && grid_cell.ground == true):
+			var has_boundary: bool = GameManager.current_level.grid.check_boundary_from_dir(next_index, facing_dir)
+
+			if(!has_boundary):
+				var new_pos: Vector3 = next_index * MapUtility.CELL_SIZE
+				new_pos.x += MapUtility.CELL_SIZE / 2
+				new_pos.z += MapUtility.CELL_SIZE / 2
+				position = new_pos
+				current_grid_location = next_index
+
+
+
+		'''
 		var pos_offset: Vector3 = MapUtility.get_floor_world_offset_from_dir(facing_dir)
 		var new_pos: Vector3 = pos_offset + position
 		var floor_index: Vector3i = GameManager.current_level.grid.get_floor_index_from_world_pos(new_pos)
@@ -84,9 +100,10 @@ func _input(event):
 
 		if(floor_occupied && !boundary_occupied):
 			position = new_pos
-			current_grid_location = new_pos
+			current_grid_location = new_pos'''
 
 	elif Input.is_action_just_pressed("Down"):
+		'''
 		var pos_offset: Vector3 = MapUtility.get_floor_world_offset_from_dir(MapUtility.opposite_direction(facing_dir))
 		var new_pos: Vector3 = pos_offset + position
 		var floor_index: Vector3i = GameManager.current_level.grid.get_floor_index_from_world_pos(new_pos)
@@ -100,6 +117,7 @@ func _input(event):
 		if(floor_occupied && !boundary_occupied):
 			position = new_pos
 			current_grid_location = new_pos
+			'''
 
 	elif Input.is_action_just_pressed("Left"):
 		#if mouse_rotation:

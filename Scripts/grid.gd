@@ -5,7 +5,7 @@ extends Node
 @export var _grid_map_boundary_x: GridMap
 @export var _grid_map_boundary_z: GridMap
 
-var grid: Dictionary = {}
+var grid_dict: Dictionary = {}
 
 func init_grid() -> void:
 	var floor_indicies: Array[Vector3i] = _grid_map_floor.get_used_cells()
@@ -13,48 +13,64 @@ func init_grid() -> void:
 	var boundary_z_indicies: Array[Vector3i] = _grid_map_boundary_z.get_used_cells()
 
 	for index in floor_indicies:
-		if(!is_grid_index_set(index.x, index.z)):
-			set_grid_index(index.x, index.z)
-		grid[index].ground = true
+		if(!is_grid_cell_set(index.x, index.z)):
+			set_grid_cell(index.x, index.z)
+		grid_dict[index].ground = true
 
 	var boundary_x_mesh_library: MeshLibrary = _grid_map_boundary_x.mesh_library
+	var item_list: PackedInt32Array = boundary_x_mesh_library.get_item_list()
+
+	for item in item_list:
+		pass
+		#print(item)
+
 	for index in boundary_x_indicies:
-		if(!is_grid_index_set(index.x, index.z)):
-			set_grid_index(index.x, index.z)
+		if(!is_grid_cell_set(index.x, index.z)):
+			set_grid_cell(index.x, index.z)
 		var cell_mesh_index: int = _grid_map_boundary_x.get_cell_item(index)
 		var cell_mesh_name: String = boundary_x_mesh_library.get_item_name(cell_mesh_index)
+		var cell_mesh_transform: Transform3D = boundary_x_mesh_library.get_item_mesh_transform(cell_mesh_index)
 		var door_prefab: Door = PrefabManager.try_get_door_prefab(cell_mesh_name)
 		if(door_prefab != null):
-			grid[index].x_door = true
+			grid_dict[index].x_door = true
+			door_prefab.transform = cell_mesh_transform
 			door_prefab.basis = _grid_map_boundary_x.get_cell_item_basis(index)
+			var pos: Vector3 = _grid_map_boundary_x.map_to_local(index)
+			door_prefab.position.z = pos.z + door_prefab.position.x
+			door_prefab.position.x = pos.x
 		else:
-			grid[index].x_wall = true
+			grid_dict[index].x_wall = true
 
 	var boundary_z_mesh_library: MeshLibrary = _grid_map_boundary_z.mesh_library
 	for index in boundary_z_indicies:
-		if(!is_grid_index_set(index.x, index.z)):
-			set_grid_index(index.x, index.z)
+		if(!is_grid_cell_set(index.x, index.z)):
+			set_grid_cell(index.x, index.z)
 		var cell_mesh_index: int = _grid_map_boundary_z.get_cell_item(index)
 		var cell_mesh_name: String = boundary_z_mesh_library.get_item_name(cell_mesh_index)
+		var cell_mesh_transform: Transform3D = boundary_z_mesh_library.get_item_mesh_transform(cell_mesh_index)
 		var door_prefab: Door = PrefabManager.try_get_door_prefab(cell_mesh_name)
 		if(door_prefab != null):
-			grid[index].z_door = true
+			grid_dict[index].z_door = true
+			door_prefab.transform = cell_mesh_transform
 			door_prefab.basis = _grid_map_boundary_z.get_cell_item_basis(index)
+			var pos: Vector3 = _grid_map_boundary_z.map_to_local(index)
+			door_prefab.position.z = pos.z
+			door_prefab.position.x = pos.x + door_prefab.position.x
 		else:
-			grid[index].z_wall = true
+			grid_dict[index].z_wall = true
 
 
-func set_grid_index(x: int, z: int) -> void:
+func set_grid_cell(x: int, z: int) -> void:
 	var key: Vector3i = Vector3i(x, 0, z)
-	grid[key] = GridIndex.new()
+	grid_dict[key] = GridCell.new()
 
-func get_grid_index(x: int, z: int) -> GridIndex:
+func get_grid_cell(x: int, z: int) -> GridCell:
 	var key: Vector3i = Vector3i(x, 0, z)
-	return grid.get(key, null)
+	return grid_dict.get(key, null)
 
-func is_grid_index_set(x: int, z: int) -> bool:
+func is_grid_cell_set(x: int, z: int) -> bool:
 	var key: Vector3i = Vector3i(x, 0, z)
-	return grid.has(key)
+	return grid_dict.has(key)
 
 func world_to_grid_index(world_position: Vector3) -> Vector3i:
 	return Vector3i(world_position.x / MapUtility.CELL_SIZE, 0, world_position.y / MapUtility.CELL_SIZE)
@@ -66,28 +82,31 @@ func get_floor_index_from_world_pos(world_pos: Vector3) -> Vector3i:
 	world_pos = Vector3(world_pos.x, 0, world_pos.z)
 	return _grid_map_floor.local_to_map(world_pos);
 
-func get_boundary_index_from_world_pos_and_dir(world_pos: Vector3, dir: MapUtility.Direction) -> Vector3i:
-	world_pos = Vector3(world_pos.x, 0, world_pos.z)
-	if(dir == MapUtility.Direction.North || dir == MapUtility.Direction.South):
-		return _grid_map_boundary_z.local_to_map(world_pos);
-	else:
-		return _grid_map_boundary_x.local_to_map(world_pos);
+func get_next_index_from_dir(current_index: Vector3i, dir: MapUtility.Direction) -> Vector3i:
+	var index_offset: Vector3i = _get_index_offset_from_dir(dir)
+	return current_index + index_offset
 
-func is_floor_cell_occupied_at_index(index: Vector3i) -> bool:
-	var cell_item: int = _grid_map_floor.get_cell_item_orientation(index)
-	if(cell_item != -1):
-		return true
-	else:
+func check_boundary_from_dir(current_index: Vector3i, dir: MapUtility.Direction) -> bool:
+	var index_offset: Vector3i = _get_boundary_index_offset_from_dir(dir)
+	var grid_cell: GridCell = grid_dict.get(current_index + index_offset, null)
+
+	if(grid_cell == null):
 		return false
 
-func is_boundary_cell_occupied_at_index_and_dir(index: Vector3i, dir: MapUtility.Direction) -> bool:
-	var cell_item: int
 	if(dir == MapUtility.Direction.North || dir == MapUtility.Direction.South):
-		cell_item = _grid_map_boundary_z.get_cell_item_orientation(index)
+		if(grid_cell.z_door == true || grid_cell.z_wall == true):
+			print(grid_cell.z_door)
+			return true
 	else:
-		cell_item = _grid_map_boundary_x.get_cell_item_orientation(index)
+		if(grid_cell.x_door == true || grid_cell.x_wall == true):
+			return true
+	return false
 
-	if(cell_item != -1):
-		return true
+func _get_boundary_index_offset_from_dir(dir: MapUtility.Direction) -> Vector3i:
+	if(dir == MapUtility.Direction.North || dir == MapUtility.Direction.West):
+		return Vector3.ZERO
 	else:
-		return false
+		return MapUtility.direction_vectors[dir]
+
+func _get_index_offset_from_dir(dir: MapUtility.Direction) -> Vector3:
+	return MapUtility.direction_vectors[dir]

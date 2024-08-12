@@ -31,15 +31,3 @@ func right_direction(current_direction: Direction) -> Direction:
 func opposite_direction(current_direction: Direction):
 	var new_index = (current_direction + 2) % 4
 	return Direction.values()[new_index]
-
-func get_wall_world_offset_from_dir(dir: MapUtility.Direction) -> Vector3:
-	if(dir == MapUtility.Direction.North || dir == MapUtility.Direction.West):
-		return Vector3.ZERO
-	else:
-		return MapUtility.direction_vectors[dir] * MapUtility.CELL_SIZE
-
-func get_door_world_offset_from_dir(dir: MapUtility.Direction) -> Vector3:
-	return get_wall_world_offset_from_dir(dir)
-
-func get_floor_world_offset_from_dir(dir: MapUtility.Direction) -> Vector3:
-	return MapUtility.direction_vectors[dir] * MapUtility.CELL_SIZE

@@ -1,4 +1,4 @@
-class_name GridIndex
+class_name GridCell
 extends RefCounted
 
 var ground: bool = false;
