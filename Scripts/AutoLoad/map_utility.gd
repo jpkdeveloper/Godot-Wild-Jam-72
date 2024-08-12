@@ -3,6 +3,7 @@
 extends Node
 
 const CELL_SIZE = 5.0
+const CELL_CENTER_OFFSET = CELL_SIZE / 2
 
 enum Direction {
 	North = 0, # -Z
