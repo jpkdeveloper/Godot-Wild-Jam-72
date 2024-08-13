@@ -1,15 +1,21 @@
 class_name Player
 extends CharacterBody3D
 
-const SPEED = 5.0
+const SPEED = 10.0
 const MOUSE_SENSITIVITY = 0.05
+const MOVEMENT_STOPPING_DISTANCE = 0.025
+var acceleration = 800
+var deceleration = 1000
 
 var camera
 var rotation_helper
 var facing_dir: MapUtility.Direction
-var mouse_rotation: bool = false
 
 var current_grid_location: Vector3i
+
+var moving: bool = false
+var target_position: Vector3
+var target_grid_pos: Vector3i
 
 @export var mesh_test: PackedScene
 
@@ -23,7 +29,12 @@ func _ready():
 	current_grid_location = GameManager.current_level.grid.world_to_grid_index(new_pos)
 
 func _physics_process(delta):
-	pass
+	if moving:
+		if position.distance_to(target_position) > MOVEMENT_STOPPING_DISTANCE:
+			position = position.move_toward(target_position, SPEED * delta)
+		else:
+			moving = false
+			current_grid_location = target_grid_pos
 
 func _input(event):
 	if event is InputEventMouseButton and Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE:
@@ -41,32 +52,30 @@ func _input(event):
 			if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 				Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
+	if moving:
+		return
+
 	# Handle mouse movement
 	if event is InputEventMouseMotion:
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 			rotation_helper.rotate_x(deg_to_rad(event.relative.y * MOUSE_SENSITIVITY * -1))
 
 			self.rotate_y(deg_to_rad(event.relative.x * MOUSE_SENSITIVITY * -1))
-			if not mouse_rotation:
-				if facing_dir == MapUtility.Direction.North:
-					self.rotation.y = clamp(self.rotation.y, -0.75, 0.75)
-				elif facing_dir == MapUtility.Direction.East:
-					self.rotation.y = clamp(self.rotation.y, -2.25, -0.75)
-				elif facing_dir == MapUtility.Direction.West:
-					self.rotation.y = clamp(self.rotation.y, 0.75, 2.25)
-				else:
-					var rot = clamp(abs(self.rotation.y), 2.25, 3.15)
-					if self.rotation.y < 0:
-						rot *= -1
-					self.rotation.y = rot
+			if facing_dir == MapUtility.Direction.North:
+				self.rotation.y = clamp(self.rotation.y, -0.75, 0.75)
+			elif facing_dir == MapUtility.Direction.East:
+				self.rotation.y = clamp(self.rotation.y, -2.25, -0.75)
+			elif facing_dir == MapUtility.Direction.West:
+				self.rotation.y = clamp(self.rotation.y, 0.75, 2.25)
+			else:
+				var rot = clamp(abs(self.rotation.y), 2.25, 3.15)
+				if self.rotation.y < 0:
+					rot *= -1
+				self.rotation.y = rot
 
 			var camera_rot = rotation_helper.rotation_degrees
 			camera_rot.x = clamp(camera_rot.x, -45, 45)
 			rotation_helper.rotation_degrees = camera_rot
-
-			if mouse_rotation:
-				# Update the direction we're facing
-				facing_dir = _get_facing_dir()
 
 	if(Input.is_action_just_pressed("Interact")):
 		_interact()
@@ -76,16 +85,10 @@ func _input(event):
 	elif Input.is_action_just_pressed("Down"):
 		_move_in_dir(MapUtility.opposite_direction(facing_dir))
 	elif Input.is_action_just_pressed("Left"):
-		#if mouse_rotation:
-		#	_get_next_pos_from_dir(MapUtility.left_direction(facing_dir))
-		#else:
 		facing_dir = MapUtility.left_direction(facing_dir)
 		look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
 
 	elif Input.is_action_just_pressed("Right"):
-		#if mouse_rotation:
-		#	_get_next_pos_from_dir(MapUtility.right_direction(facing_dir))
-		#else:
 		facing_dir = MapUtility.right_direction(facing_dir)
 		look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
 
@@ -104,7 +107,6 @@ func _interact():
 	var result: Dictionary = _try_raycast()
 	if(result == null):
 		return
-
 
 func _try_raycast() -> Dictionary:
 	var ray_origin: Vector3 = camera.project_ray_origin(get_viewport().get_mouse_position())
@@ -146,5 +148,12 @@ func _move_in_dir(dir: MapUtility.Direction):
 			var new_pos: Vector3 = next_index * MapUtility.CELL_SIZE
 			new_pos.x += MapUtility.CELL_SIZE / 2
 			new_pos.z += MapUtility.CELL_SIZE / 2
-			position = new_pos
-			current_grid_location = next_index
+			moving = true
+			target_position = new_pos
+			target_grid_pos = next_index
+			#print(target_position)
+			#print(target_grid_pos)
+			#position = new_pos
+			#current_grid_location = next_index
+			#print(new_pos)
+			#print(target_direction)
