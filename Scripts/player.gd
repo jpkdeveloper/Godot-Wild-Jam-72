@@ -151,9 +151,3 @@ func _move_in_dir(dir: MapUtility.Direction):
 			moving = true
 			target_position = new_pos
 			target_grid_pos = next_index
-			#print(target_position)
-			#print(target_grid_pos)
-			#position = new_pos
-			#current_grid_location = next_index
-			#print(new_pos)
-			#print(target_direction)
