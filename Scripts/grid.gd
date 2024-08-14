@@ -145,4 +145,5 @@ func _build_pathfinding_map():
 
 			var current_id = astar_idx_to_id[current_idx]
 			var adjacent_id = astar_idx_to_id[adjacent_idx]
-			astar.connect_points(current_id, adjacent_id, true)
+			if not astar.are_points_connected(current_id, adjacent_id):
+				astar.connect_points(current_id, adjacent_id)
