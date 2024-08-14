@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=4 uid="uid://b2jm6bwk7rhce"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qreuh"]
+resource_name = "Material.002"
+cull_mode = 2
+albedo_color = Color(0.953326, 0.721515, 0.232263, 1)
+roughness = 0.5
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xbebf"]
+_surfaces = [{
+"aabb": AABB(-0.166187, -0.0513765, -0.284667, 0.327439, 0.102753, 0.577847),
+"format": 34359742465,
+"index_count": 84,
+"index_data": PackedByteArray("AAACAAEAAAADAAIABAAGAAUABwAGAAQAAQAIAAUAAQAJAAgAAgAHAAQAAgADAAcACgAGAAsACgAAAAYAAAAFAAYAAAABAAUACQAMAAgACQANAAwADQAEAAwADQACAAQACQACAA0AAQACAAkABAAIAAwABAAFAAgADgALAA8ADgAKAAsACgADAAAACgAOAAMABwALAAYADwALAAcAAwAPAAcAAwAOAA8A"),
+"name": "Material.002",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("RB8lPixwUj0wrZY9rFuBvSxwUj0wUN291CwqvixwUj0QOMa92P+EPSxwUj2gAqY91CwqvixwUr0QOMa9rFuBvSxwUr0wUN29RB8lPixwUr0wrZY92P+EPSxwUr2gAqY9GMufPSxwUr0QTW6+GMufPSxwUj0QTW6+UGUDvSxwUj2oG5Y+UGUDvSxwUr2oG5Y+QLcTPSxwUr3sv5G+QLcTPSxwUj3sv5G+lCenvSxwUj1QIHg+lCenvSxwUr1QIHg+")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_g7s4e"]
+resource_name = "runes icons_Sowulo"
+_surfaces = [{
+"aabb": AABB(-0.166187, -0.0513765, -0.284667, 0.327439, 0.102753, 0.577847),
+"attribute_data": PackedByteArray("AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/"),
+"format": 34359742487,
+"index_count": 84,
+"index_data": PackedByteArray("AAACAAEAAAADAAIABAAGAAUABwAGAAQACAAKAAkACAALAAoADAAOAA0ADAAPAA4AEAASABEAEAATABIAFAAWABUAFAAXABYAGAAaABkAGAAbABoAHAAeAB0AHAAfAB4AIAACACEAAQACACAABAAjACIABAAFACMAJAAmACUAJAAnACYAKAADAAAAKAApAAMABwAqAAYAKwAqAAcALAAuAC0ALAAvAC4A"),
+"material": SubResource("StandardMaterial3D_qreuh"),
+"name": "Material.002",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("RB8lPixwUj0wrZY9rFuBvSxwUj0wUN291CwqvixwUj0QOMa92P+EPSxwUj2gAqY91CwqvixwUr0QOMa9rFuBvSxwUr0wUN29RB8lPixwUr0wrZY92P+EPSxwUr2gAqY9rFuBvSxwUj0wUN29rFuBvSxwUr0wUN29GMufPSxwUr0QTW6+GMufPSxwUj0QTW6+1CwqvixwUj0QOMa91CwqvixwUr0QOMa92P+EPSxwUr2gAqY92P+EPSxwUj2gAqY9UGUDvSxwUj2oG5Y+UGUDvSxwUr2oG5Y+RB8lPixwUr0wrZY9RB8lPixwUj0wrZY9RB8lPixwUj0wrZY9RB8lPixwUr0wrZY9rFuBvSxwUr0wUN29rFuBvSxwUj0wUN29GMufPSxwUj0QTW6+GMufPSxwUr0QTW6+QLcTPSxwUr3sv5G+QLcTPSxwUj3sv5G+QLcTPSxwUj3sv5G+QLcTPSxwUr3sv5G+1CwqvixwUr0QOMa91CwqvixwUj0QOMa9GMufPSxwUj0QTW6+QLcTPSxwUj3sv5G+QLcTPSxwUr3sv5G+GMufPSxwUr0QTW6+lCenvSxwUj1QIHg+lCenvSxwUr1QIHg+UGUDvSxwUr2oG5Y+UGUDvSxwUj2oG5Y+UGUDvSxwUj2oG5Y+lCenvSxwUj1QIHg+UGUDvSxwUr2oG5Y+lCenvSxwUr1QIHg+2P+EPSxwUj2gAqY92P+EPSxwUr2gAqY9lCenvSxwUr1QIHg+lCenvSxwUj1QIHg+/3///////7//f///////v/9///////+//3///////7//fwAA////v/9/AAD///+//38AAP///7//fwAA////vwS8/3////8/BLz/f////z8EvP9/////PwS8/3////8/Vkj/f////z9WSP9/////P1ZI/3////8/Vkj/f////z8RxP9/////PxHE/3////8/EcT/f////z8RxP9/////P///vcb///+///+9xv///7///73G////v///vcb///+///8wuf///7///zC5////v///MLn///+///8wuf///78AAFrC////vwAAWsL///+/AABawv///78AAFrC////v/9///////+//3///////7//fwAA////v/9/AAD///+/Jj//f////z8mP/9/////PyY//3////8/Jj//f////z//f///////v/9///////+//38AAP///7//fwAA////vwAA8bz///+/AADxvP///78AAPG8////vwAA8bz///+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_xbebf")
+
+[node name="Sowulo" type="MeshInstance3D"]
+transform = Transform3D(0.999906, 0, 0.0136865, 0, 1, 0, -0.0136865, 0, 0.999906, 0.725678, 0.0513761, -2.26499)
+mesh = SubResource("ArrayMesh_g7s4e")
+skeleton = NodePath("")

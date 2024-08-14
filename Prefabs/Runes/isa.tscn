@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=4 uid="uid://bx11mljiy2dob"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qreuh"]
+resource_name = "Material.002"
+cull_mode = 2
+albedo_color = Color(0.953326, 0.721515, 0.232263, 1)
+roughness = 0.5
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_s8jy4"]
+_surfaces = [{
+"aabb": AABB(-0.0418584, -0.0513765, -0.28706, 0.0837171, 0.102753, 0.574121),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AAACAAEAAAADAAIABAABAAUABAAAAAEABgAFAAcABgAEAAUAAwAHAAIAAwAGAAcAAgAFAAEAAgAHAAUABgAAAAQABgADAAAA"),
+"name": "Material.002",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("wHMrvTBwUj2W+ZK+wHMrvTBwUr2W+ZK+wHMrvTBwUr2Y+ZI+wHMrvTBwUj2Y+ZI+AHQrPTBwUj2W+ZK+AHQrPTBwUr2W+ZK+AHQrPTBwUj2Y+ZI+AHQrPTBwUr2Y+ZI+")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_r0k62"]
+resource_name = "runes icons_Isa"
+_surfaces = [{
+"aabb": AABB(-0.0418584, -0.0513765, -0.28706, 0.0837171, 0.102753, 0.574121),
+"attribute_data": PackedByteArray("AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAACAAEAAAADAAIABAAGAAUABAAHAAYACAAKAAkACAALAAoADAAOAA0ADAAPAA4AEAASABEAEAATABIAFAAWABUAFAAXABYA"),
+"material": SubResource("StandardMaterial3D_qreuh"),
+"name": "Material.002",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("wHMrvTBwUj2W+ZK+wHMrvTBwUr2W+ZK+wHMrvTBwUr2Y+ZI+wHMrvTBwUj2Y+ZI+AHQrPTBwUj2W+ZK+AHQrPTBwUr2W+ZK+wHMrvTBwUr2W+ZK+wHMrvTBwUj2W+ZK+AHQrPTBwUj2Y+ZI+AHQrPTBwUr2Y+ZI+AHQrPTBwUr2W+ZK+AHQrPTBwUj2W+ZK+wHMrvTBwUj2Y+ZI+wHMrvTBwUr2Y+ZI+AHQrPTBwUr2Y+ZI+AHQrPTBwUj2Y+ZI+wHMrvTBwUr2Y+ZI+wHMrvTBwUr2W+ZK+AHQrPTBwUr2W+ZK+AHQrPTBwUr2Y+ZI+AHQrPTBwUj2Y+ZI+AHQrPTBwUj2W+ZK+wHMrvTBwUj2W+ZK+wHMrvTBwUj2Y+ZI+AAD/f////78AAP9/////vwAA/3////+/AAD/f////7//////////v/////////+//////////7//////////v////3////+/////f////7////9/////v////3////+//3//f////z//f/9/////P/9//3////8//3//f////z//fwAA////v/9/AAD///+//38AAP///7//fwAA////v/9///////+//3///////7//f///////v/9///////+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_s8jy4")
+
+[node name="Isa" type="MeshInstance3D"]
+transform = Transform3D(0.999906, 0, 0.0136865, 0, 1, 0, -0.0136865, 0, 0.999906, -2.27432, 0.0513761, 0.735013)
+mesh = SubResource("ArrayMesh_r0k62")
+skeleton = NodePath("")
