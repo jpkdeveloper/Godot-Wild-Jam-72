@@ -6,6 +6,8 @@ extends Node
 @export var _grid_map_boundary_z: GridMap
 
 var grid_dict: Dictionary = {}
+var astar: AStar3D
+var astar_idx_to_id: Dictionary = {}
 
 func init_grid() -> void:
 	var floor_indicies: Array[Vector3i] = _grid_map_floor.get_used_cells()
@@ -61,6 +63,7 @@ func init_grid() -> void:
 		else:
 			grid_dict[index].z_wall = true
 
+	_build_pathfinding_map()
 
 func set_grid_cell(x: int, z: int) -> void:
 	var key: Vector3i = Vector3i(x, 0, z)
@@ -119,3 +122,27 @@ func _get_boundary_index_offset_from_dir(dir: MapUtility.Direction) -> Vector3i:
 
 func _get_index_offset_from_dir(dir: MapUtility.Direction) -> Vector3:
 	return MapUtility.direction_vectors[dir]
+
+func _build_pathfinding_map():
+	astar = AStar3D.new()
+
+	var next_id = 0
+	for idx in grid_dict:
+		astar_idx_to_id[idx] = next_id
+		astar.add_point(next_id, idx)
+
+	for current_idx in grid_dict:
+		for dir in MapUtility.Direction.values():
+			var adjacent_idx: Vector3i = GameManager.current_level.grid.get_next_index_from_dir(current_idx, dir)
+			var adjacent_cell: GridCell = GameManager.current_level.grid.grid_dict.get(adjacent_idx, null)
+
+			if adjacent_cell == null or not adjacent_cell.ground:
+				continue
+
+			var has_boundary: bool = GameManager.current_level.grid.check_boundary_from_dir(current_idx, dir)
+			if has_boundary:
+				continue
+
+			var current_id = astar_idx_to_id[current_idx]
+			var adjacent_id = astar_idx_to_id[adjacent_idx]
+			astar.connect_points(current_id, adjacent_id, true)
