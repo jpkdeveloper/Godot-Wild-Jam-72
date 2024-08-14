@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bcejrnxvt37ha"
-path="res://.godot/imported/runes icons.glb-cfadf522f1e12933ef12e5d8c788a93c.scn"
+path="res://.godot/imported/runes icons.glb-cf8ef9093a23848d83a7713ce67cce66.scn"
 
 [deps]
 
-source_file="res://Assets/runes icons.glb"
-dest_files=["res://.godot/imported/runes icons.glb-cfadf522f1e12933ef12e5d8c788a93c.scn"]
+source_file="res://Assets/Runes/runes icons.glb"
+dest_files=["res://.godot/imported/runes icons.glb-cf8ef9093a23848d83a7713ce67cce66.scn"]
 
 [params]
 

@@ -32,6 +32,10 @@ gdscript/warnings/unsafe_call_argument=1
 gdscript/warnings/return_value_discarded=1
 gdscript/warnings/narrowing_conversion=0
 
+[display]
+
+mouse_cursor/custom_image="res://icon.svg"
+
 [input]
 
 Forwards={

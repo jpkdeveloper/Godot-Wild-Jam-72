@@ -19,6 +19,12 @@ var target_grid_pos: Vector3i
 
 var spellbook_enabled: bool = true
 
+var pitch: float = 0.0
+var yaw: float = 0.0
+
+@export var spellbook: SpellBook
+@export var staff: Staff
+@export var mouse_sensitivity: float = 0.1
 @export var animation_player: AnimationPlayer
 @export var animation_tree: AnimationTree
 @export var mesh_test: PackedScene
@@ -48,7 +54,7 @@ func _input(event):
 
 	if Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE:
 		# Ignore all other input if the mouse is not captured
-		return
+		pass
 
 	if event is InputEventKey:
 		if Input.is_action_just_pressed("ui_cancel"):
@@ -62,24 +68,35 @@ func _input(event):
 	# Handle mouse movement
 	if event is InputEventMouseMotion:
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
-			rotation_helper.rotate_x(deg_to_rad(event.relative.y * MOUSE_SENSITIVITY * -1))
 
-			self.rotate_y(deg_to_rad(event.relative.x * MOUSE_SENSITIVITY * -1))
-			if facing_dir == MapUtility.Direction.North:
-				self.rotation.y = clamp(self.rotation.y, -0.75, 0.75)
-			elif facing_dir == MapUtility.Direction.East:
-				self.rotation.y = clamp(self.rotation.y, -2.25, -0.75)
-			elif facing_dir == MapUtility.Direction.West:
-				self.rotation.y = clamp(self.rotation.y, 0.75, 2.25)
-			else:
-				var rot = clamp(abs(self.rotation.y), 2.25, 3.15)
-				if self.rotation.y < 0:
-					rot *= -1
-				self.rotation.y = rot
+			var mouse_delta = event.relative
+			yaw -= mouse_delta.x * mouse_sensitivity
+			yaw = clamp(yaw, -45, 45)
+			pitch -= mouse_delta.y * mouse_sensitivity
+			pitch = clamp(pitch, -45, 45)
 
-			var camera_rot = rotation_helper.rotation_degrees
-			camera_rot.x = clamp(camera_rot.x, -45, 45)
-			rotation_helper.rotation_degrees = camera_rot
+			rotation_helper.rotation_degrees.x = pitch
+			rotation_helper.rotation_degrees.y = yaw
+
+			#rotation_helper.rotate_x(deg_to_rad(event.relative.y * MOUSE_SENSITIVITY * -1))
+
+			#rotation_helper.rotate_y(deg_to_rad(event.relative.x * MOUSE_SENSITIVITY * -1))
+			#if facing_dir == MapUtility.Direction.North:
+				#self.rotation.y = clamp(self.rotation.y, -0.75, 0.75)
+			#elif facing_dir == MapUtility.Direction.East:
+				#self.rotation.y = clamp(self.rotation.y, -2.25, -0.75)
+			#elif facing_dir == MapUtility.Direction.West:
+				#self.rotation.y = clamp(self.rotation.y, 0.75, 2.25)
+			#else:
+				#var rot = clamp(abs(self.rotation.y), 2.25, 3.15)
+				#if self.rotation.y < 0:
+					#rot *= -1
+				#self.rotation.y = rot
+
+			#var camera_rot = rotation_helper.rotation_degrees
+			#camera_rot.x = clamp(camera_rot.x, -45, 45)
+			#camera_rot.y = clamp(camera_rot.y, -45, 45)
+			#rotation_helper.rotation_degrees = camera_rot
 
 	if(Input.is_action_just_pressed("Interact")):
 		_interact()
@@ -129,25 +146,41 @@ func _try_raycast() -> Dictionary:
 	var ray_end: Vector3 = ray_origin + ray_direction * ray_length
 
 	var ray_query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
+	ray_query.collide_with_areas = true
+	ray_query.collide_with_bodies = true
 
 	var space_state: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	var result: Dictionary = space_state.intersect_ray(ray_query)
 
 	if result.size() > 0:
 		print("Ray hit at: ", result.position)
-		var mesh: Node3D = mesh_test.instantiate() as Node3D
-		mesh.position = result.position
-		get_tree().root.add_child(mesh)
+		#var mesh: Node3D = mesh_test.instantiate() as Node3D
+		#mesh.position = result.position
+		#get_tree().root.add_child(mesh)
 		print(result.collider)
 		if(_raycast_is_within_cell(result.position)):
 			if(result.collider is Door):
 				var door: Door = result.collider as Door
 				door.destroy()
+			elif(result.collider is Rune):
+				var rune: Rune = result.collider as Rune
+				rune.toggle_rune()
+			elif(result.collider is Staff):
+				var staff: Staff = result.collider as Staff
+				if(staff == self.staff && staff.try_cast_spell()):
+					var state_machine: AnimationNodeStateMachinePlayback
+					if(spellbook_enabled):
+						state_machine = animation_tree["parameters/SpellBook_Enabled_FSM/playback"]
+						state_machine.travel("Shoot_SpellBook_Open_Blend")
+					else:
+						state_machine = animation_tree["parameters/SpellBook_Disabled_FSM/playback"]
+						state_machine.travel("Shoot_SpellBook_Close_Blend")
+
 	return result
 
 func _raycast_is_within_cell(hit_position) -> bool:
 	return abs(hit_position.x - position.x) <= MapUtility.CELL_SIZE / 2 && \
-	abs(hit_position.y - position.y) <= MapUtility.CELL_SIZE / 2 && \
+	abs(hit_position.y - position.y) <= MapUtility.CELL_SIZE && \
 	abs(hit_position.z - position.z) <= MapUtility.CELL_SIZE / 2
 
 func _move_in_dir(dir: MapUtility.Direction):
