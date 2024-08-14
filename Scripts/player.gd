@@ -84,19 +84,6 @@ func _input(event):
 	if(Input.is_action_just_pressed("Interact")):
 		_interact()
 
-	'''
-	if(Input.is_action_just_pressed("Toggle_SpellBook")):
-		if(spellbook_enabled):
-			animation_tree.set("parameters/SpellBook_Transition/transition_request", "SpellBook_Disabled")
-			animation_tree.set("parameters/Toggle_SpellBook_Open/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
-			animation_tree.set("parameters/Toggle_SpellBook_Close/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-			spellbook_enabled = false
-		else:
-			animation_tree.set("parameters/SpellBook_Transition/transition_request", "SpellBook_Enabled")
-			animation_tree.set("parameters/Toggle_SpellBook_Close/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
-			animation_tree.set("parameters/Toggle_SpellBook_Open/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
-			spellbook_enabled = true'''
-
 	if(Input.is_action_just_pressed("Toggle_SpellBook")):
 		if(spellbook_enabled):
 			animation_tree.set("parameters/SpellBook_Transition/transition_request", "SpellBook_Disabled")

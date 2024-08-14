@@ -3,12 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dif02ugygkses"
-valid=false
+uid="uid://j26548b26n4e"
+path="res://.godot/imported/Skeleton_Warrior.glb-f129f45dc3c1a6de57af7e804abb6777.scn"
 
 [deps]
 
-source_file="res://Assets/Characters/Enemy/Skeleton_Arrow_Half.gltf"
+source_file="res://Assets/Characters/Enemies/Skeleton_Warrior.glb"
+dest_files=["res://.godot/imported/Skeleton_Warrior.glb-f129f45dc3c1a6de57af7e804abb6777.scn"]
 
 [params]
 

@@ -3,12 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://d5itux6rgqhv"
-valid=false
+uid="uid://c2hgwfjyxpv0p"
+path="res://.godot/imported/Skeleton_Mage.glb-0e4ecd57ec38c5f77e584d0252ad3d9c.scn"
 
 [deps]
 
-source_file="res://Assets/Characters/Enemy/Skeleton_Shield_Small_A.gltf"
+source_file="res://Assets/Characters/Enemies/Skeleton_Mage.glb"
+dest_files=["res://.godot/imported/Skeleton_Mage.glb-0e4ecd57ec38c5f77e584d0252ad3d9c.scn"]
 
 [params]
 

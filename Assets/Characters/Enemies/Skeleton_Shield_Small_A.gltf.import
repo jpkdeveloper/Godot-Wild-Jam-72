@@ -3,13 +3,12 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dkk1r17puyeug"
-path="res://.godot/imported/Skeleton_Minion.glb-587ffaab3d6449a071f0844a33624c0e.scn"
+uid="uid://d5itux6rgqhv"
+valid=false
 
 [deps]
 
-source_file="res://Assets/Characters/Enemy/Skeleton_Minion.glb"
-dest_files=["res://.godot/imported/Skeleton_Minion.glb-587ffaab3d6449a071f0844a33624c0e.scn"]
+source_file="res://Assets/Characters/Enemies/Skeleton_Shield_Small_A.gltf"
 
 [params]
 

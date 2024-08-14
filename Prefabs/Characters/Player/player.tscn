@@ -42442,7 +42442,7 @@ fadein_time = 0.5
 animation = &"SpellBook_Close_To_Open"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_lkjif"]
-graph_offset = Vector2(-297.361, 282.693)
+graph_offset = Vector2(-237.361, -26.0571)
 nodes/Idle_SpellBook_Close/node = SubResource("AnimationNodeAnimation_rvyff")
 nodes/Idle_SpellBook_Close/position = Vector2(-960, 680)
 nodes/Idle_SpellBook_Open/node = SubResource("AnimationNodeAnimation_rn1s4")
@@ -42487,8 +42487,8 @@ collision_mask = 0
 axis_lock_linear_y = true
 floor_constant_speed = true
 script = ExtResource("1_hpsfh")
-animation_player = NodePath("Model/Mage/AnimationPlayer")
-animation_tree = NodePath("Model/Mage/AnimationTree")
+animation_player = NodePath("Visuals/Model/AnimationPlayer")
+animation_tree = NodePath("Visuals/Model/AnimationTree")
 
 [node name="CollisionShape" type="CollisionShape3D" parent="."]
 process_mode = 4
@@ -42512,16 +42512,16 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Model" type="Node3D" parent="."]
+[node name="Visuals" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 1.36459, 0)
 
-[node name="Mage" type="Node3D" parent="Model"]
+[node name="Model" type="Node3D" parent="Visuals"]
 
-[node name="Rig" type="Node3D" parent="Model/Mage"]
+[node name="Rig" type="Node3D" parent="Visuals/Model"]
 
-[node name="Mage_ArmLeft" type="Node3D" parent="Model/Mage/Rig"]
+[node name="Mage_ArmLeft" type="Node3D" parent="Visuals/Model/Rig"]
 
-[node name="Skeleton3D" type="Skeleton3D" parent="Model/Mage/Rig"]
+[node name="Skeleton3D" type="Skeleton3D" parent="Visuals/Model/Rig"]
 bones/0/name = "root"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 2.0611e-15, 2.40863e-07, -6.18329e-15, 1, 1.71143e-08, -2.40863e-07, -1.71143e-08, 1, 0, 0, 0)
@@ -42533,7 +42533,7 @@ bones/1/name = "hips"
 bones/1/parent = 0
 bones/1/rest = Transform3D(1, -1.92983e-22, -2.06635e-07, 9.18536e-22, 1, 3.51128e-15, 2.06635e-07, -3.51128e-15, 1, -2.1013e-22, 0.405663, 8.88178e-16)
 bones/1/enabled = true
-bones/1/position = Vector3(-4.10488e-22, 0.384244, 1.29943e-15)
+bones/1/position = Vector3(-3.72838e-22, 0.392064, 1.27164e-15)
 bones/1/rotation = Quaternion(-2.13917e-15, 0.0431578, 1.86265e-09, 0.999068)
 bones/1/scale = Vector3(1, 1, 1)
 bones/2/name = "spine"
@@ -42555,91 +42555,91 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(0.0572952, 0.998357, 5.96046e-08, -2.98023e-07, -1.19209e-07, 1, 0.998357, -0.0572953, 2.38419e-07, 0.212007, 0.134132, 8.92131e-08)
 bones/4/enabled = true
 bones/4/position = Vector3(0.212007, 0.134132, 9.82268e-08)
-bones/4/rotation = Quaternion(-0.494287, -0.569064, -0.65711, 0.00730307)
+bones/4/rotation = Quaternion(-0.559906, -0.0608802, -0.643974, 0.517779)
 bones/4/scale = Vector3(1, 1, 1)
 bones/5/name = "lowerarm.l"
 bones/5/parent = 4
 bones/5/rest = Transform3D(0.993885, 0.110424, -1.77241e-07, -0.110424, 0.993885, -4.82524e-07, 1.22875e-07, 4.99145e-07, 1, -3.31295e-09, 0.241897, 4.4799e-09)
 bones/5/enabled = true
 bones/5/position = Vector3(-3.31295e-09, 0.241897, 4.4799e-09)
-bones/5/rotation = Quaternion(0.0934148, 0.522834, -0.406517, 0.743412)
+bones/5/rotation = Quaternion(2.21015e-07, 5.7688e-08, -0.494719, 0.869053)
 bones/5/scale = Vector3(1, 1, 1)
 bones/6/name = "wrist.l"
 bones/6/parent = 5
 bones/6/rest = Transform3D(0.998579, -0.0532972, -3.33198e-09, 0.0532972, 0.998579, 4.71248e-07, -2.1789e-08, -4.70756e-07, 1, 6.74525e-09, 0.260044, -2.16525e-07)
 bones/6/enabled = true
 bones/6/position = Vector3(6.74525e-09, 0.260044, -2.16525e-07)
-bones/6/rotation = Quaternion(0.107823, 0.552639, 0.12287, 0.817232)
+bones/6/rotation = Quaternion(-2.29055e-07, 3.92612e-08, 0.0266581, 0.999645)
 bones/6/scale = Vector3(1, 1, 1)
 bones/7/name = "hand.l"
 bones/7/parent = 6
 bones/7/rest = Transform3D(1, 8.33334e-14, -2.83571e-14, -8.33334e-14, 1, -2.54025e-13, 2.83571e-14, 2.54025e-13, 1, -2.04281e-14, 0.0738259, -1.19209e-07)
 bones/7/enabled = true
-bones/7/position = Vector3(6.70552e-08, 0.0738258, 1.49014e-08)
-bones/7/rotation = Quaternion(0.199552, -0.12273, -0.0346629, 0.971553)
+bones/7/position = Vector3(-7.4506e-09, 0.0738259, -1.11757e-08)
+bones/7/rotation = Quaternion(-0.321065, -0.325319, 0.145726, 0.87741)
 bones/7/scale = Vector3(1, 1, 1)
 bones/8/name = "handslot.l"
 bones/8/parent = 7
 bones/8/rest = Transform3D(0, 1, -2.32809e-07, -1, 0, -6.82762e-08, -6.82761e-08, 2.32809e-07, 1, 8.34841e-10, 0.0961251, -0.0575)
 bones/8/enabled = true
-bones/8/position = Vector3(3.80878e-08, 0.0961252, -0.0575001)
-bones/8/rotation = Quaternion(1.07438e-07, -5.19151e-08, -0.707107, 0.707107)
+bones/8/position = Vector3(6.33078e-10, 0.0961252, -0.0575)
+bones/8/rotation = Quaternion(1.11718e-07, -6.34399e-08, -0.707107, 0.707107)
 bones/8/scale = Vector3(1, 1, 1)
 bones/9/name = "handslot.l.001"
 bones/9/parent = 8
 bones/9/rest = Transform3D(-0.0124069, -0.999913, 0.00456156, 0.999876, -0.0124503, -0.00959944, 0.0096554, 0.00444189, 0.999943, 0.34471, 0.269947, -0.4151)
 bones/9/enabled = true
-bones/9/position = Vector3(-0.1814, -0.267881, 0.035382)
-bones/9/rotation = Quaternion(-0.605265, -0.102506, -0.552353, 0.563961)
+bones/9/position = Vector3(0.34471, 0.269947, -0.4151)
+bones/9/rotation = Quaternion(0.00499558, -0.00181228, 0.711478, 0.702689)
 bones/9/scale = Vector3(1, 1, 1)
 bones/10/name = "handslot.l.002"
 bones/10/parent = 9
 bones/10/rest = Transform3D(0.938808, 0.344439, 0.00128527, -0.344439, 0.938779, 0.00751318, 0.00138125, -0.00749613, 0.999971, 2.56114e-08, 0.0557012, 3.35276e-08)
 bones/10/enabled = true
 bones/10/position = Vector3(2.56114e-08, 0.0557012, 3.35276e-08)
-bones/10/rotation = Quaternion(-0.00381112, -2.43716e-05, -0.174917, 0.984576)
+bones/10/rotation = Quaternion(-0.00381112, -2.43587e-05, -0.174917, 0.984576)
 bones/10/scale = Vector3(1, 1, 1)
 bones/11/name = "handslot.l.003"
 bones/11/parent = 9
 bones/11/rest = Transform3D(-0.971415, 0.237182, 0.00965541, -0.237149, -0.971463, 0.00444197, 0.0104334, 0.00202523, 0.999943, 0.00191035, -0.00484703, -0.00109046)
 bones/11/enabled = true
-bones/11/position = Vector3(0.00191033, -0.00484698, -0.00109051)
-bones/11/rotation = Quaternion(0.00505848, 0.00162847, 0.992827, -0.11944)
+bones/11/position = Vector3(0.00191034, -0.00484699, -0.00109049)
+bones/11/rotation = Quaternion(0.0050585, 0.00162848, 0.992827, -0.11944)
 bones/11/scale = Vector3(0.999998, 1, 1)
 bones/12/name = "upperarm.r"
 bones/12/parent = 3
 bones/12/rest = Transform3D(0.0572954, -0.998357, -1.49012e-07, 2.38419e-07, -1.19209e-07, 1, -0.998357, -0.0572954, 2.38419e-07, -0.212007, 0.134132, 7.46997e-08)
 bones/12/enabled = true
-bones/12/position = Vector3(-0.206885, 0.128338, -0.0106574)
-bones/12/rotation = Quaternion(-0.290106, 0.517868, 0.703977, 0.389958)
+bones/12/position = Vector3(-0.212007, 0.134132, 8.08636e-08)
+bones/12/rotation = Quaternion(-0.618244, 0.0807284, 0.618012, 0.478873)
 bones/12/scale = Vector3(1, 1, 1)
 bones/13/name = "lowerarm.r"
 bones/13/parent = 12
 bones/13/rest = Transform3D(0.993885, -0.110424, 1.06327e-07, 0.110424, 0.993885, -4.82539e-07, -5.23934e-08, 4.91329e-07, 1, 4.03071e-09, 0.241897, 3.62012e-09)
 bones/13/enabled = true
 bones/13/position = Vector3(4.03071e-09, 0.241897, 3.62012e-09)
-bones/13/rotation = Quaternion(-0.236973, 0.335649, 0.147431, 0.899693)
+bones/13/rotation = Quaternion(2.18765e-07, -7.29286e-08, 0.517939, 0.855417)
 bones/13/scale = Vector3(1, 1, 1)
 bones/14/name = "wrist.r"
 bones/14/parent = 13
 bones/14/rest = Transform3D(0.998579, 0.0532972, 3.34959e-09, -0.0532972, 0.998579, 4.71254e-07, 2.17717e-08, -4.70763e-07, 1, -6.74523e-09, 0.260044, -2.1653e-07)
 bones/14/enabled = true
 bones/14/position = Vector3(-6.74523e-09, 0.260044, -2.1653e-07)
-bones/14/rotation = Quaternion(-0.113382, -0.28641, 0.0465207, 0.950237)
+bones/14/rotation = Quaternion(-2.17167e-07, -1.25516e-08, -0.0266581, 0.999645)
 bones/14/scale = Vector3(1, 1, 1)
 bones/15/name = "hand.r"
 bones/15/parent = 14
 bones/15/rest = Transform3D(1, -8.32931e-14, 2.83546e-14, 8.32931e-14, 1, -6.34575e-14, -2.83546e-14, 6.34575e-14, 1, 2.04281e-14, 0.0738259, -1.19209e-07)
 bones/15/enabled = true
 bones/15/position = Vector3(2.04281e-14, 0.0738259, -1.19209e-07)
-bones/15/rotation = Quaternion(-0.0484706, 0.501713, 0.0965525, 0.858261)
+bones/15/rotation = Quaternion(-0.319291, 0.300524, -0.22735, 0.869512)
 bones/15/scale = Vector3(1, 1, 1)
 bones/16/name = "handslot.r"
 bones/16/parent = 15
 bones/16/rest = Transform3D(0, -1, 2.32809e-07, 1, 0, -6.86063e-08, 6.86063e-08, 2.32809e-07, 1, -8.34841e-10, 0.0961251, -0.0575)
 bones/16/enabled = true
-bones/16/position = Vector3(-1.5736e-08, 0.0961252, -0.0575)
-bones/16/rotation = Quaternion(0.204107, -0.0283085, 0.648979, 0.73237)
+bones/16/position = Vector3(-2.06436e-08, 0.0961251, -0.0575)
+bones/16/rotation = Quaternion(1.06567e-07, 5.80547e-08, 0.707107, 0.707107)
 bones/16/scale = Vector3(1, 1, 1)
 bones/17/name = "2H_Staff"
 bones/17/parent = 16
@@ -42674,49 +42674,49 @@ bones/21/parent = 1
 bones/21/rest = Transform3D(1, -1.31243e-07, -1.34242e-07, -1.35828e-07, -0.999396, -0.0347426, -1.29601e-07, 0.0347426, -0.999397, 0.170945, 0.113587, 1.70271e-08)
 bones/21/enabled = true
 bones/21/position = Vector3(0.170945, 0.113587, 2.4869e-08)
-bones/21/rotation = Quaternion(0.989716, 0.0836836, 0.0786414, 0.0852948)
+bones/21/rotation = Quaternion(0.996186, 0.0479137, 0.0566427, -0.045939)
 bones/21/scale = Vector3(1, 1, 1)
 bones/22/name = "lowerleg.l"
 bones/22/parent = 21
 bones/22/rest = Transform3D(1, 1.62704e-07, 1.37175e-07, -1.30054e-07, 0.977432, -0.211252, -1.68451e-07, 0.211252, 0.977432, -1.1194e-08, 0.227077, -2.32076e-08)
 bones/22/enabled = true
 bones/22/position = Vector3(-1.1194e-08, 0.227077, -2.32076e-08)
-bones/22/rotation = Quaternion(0.390283, 6.66102e-08, -2.58823e-07, 0.920695)
+bones/22/rotation = Quaternion(0.165014, 7.29177e-08, -1.13627e-07, 0.986291)
 bones/22/scale = Vector3(1, 1, 1)
 bones/23/name = "foot.l"
 bones/23/parent = 22
 bones/23/rest = Transform3D(1, -6.39488e-14, 1.68587e-07, -1.36667e-07, 0.585513, 0.810663, -9.87102e-08, -0.810663, 0.585513, -1.49012e-08, 0.149437, 3.72566e-09)
 bones/23/enabled = true
 bones/23/position = Vector3(-1.49012e-08, 0.149437, 3.72566e-09)
-bones/23/rotation = Quaternion(-0.619018, -0.201118, 0.0758752, 0.755388)
+bones/23/rotation = Quaternion(-0.533729, -0.260895, -1.73517e-05, 0.804405)
 bones/23/scale = Vector3(1, 1, 1)
 bones/24/name = "toes.l"
 bones/24/parent = 23
 bones/24/rest = Transform3D(-1, 1.21361e-07, 3.37844e-07, -1.58967e-07, 0.694106, -0.719873, -3.21865e-07, -0.719873, -0.694106, -1.6149e-10, 0.16565, 8.79764e-10)
 bones/24/enabled = true
 bones/24/position = Vector3(-1.6149e-10, 0.16565, 8.79764e-10)
-bones/24/rotation = Quaternion(3.31204e-09, 0.920355, -0.391084, 1.85618e-07)
+bones/24/rotation = Quaternion(-9.11576e-09, 0.920355, -0.391084, 1.77129e-07)
 bones/24/scale = Vector3(1, 1, 1)
 bones/25/name = "upperleg.r"
 bones/25/parent = 1
 bones/25/rest = Transform3D(1, 1.31243e-07, 2.02657e-07, 1.38205e-07, -0.999396, -0.0347426, 1.97975e-07, 0.0347426, -0.999397, -0.170945, 0.113587, 5.32468e-09)
 bones/25/enabled = true
 bones/25/position = Vector3(-0.170945, 0.113587, 3.36761e-09)
-bones/25/rotation = Quaternion(0.991603, -0.0332635, 0.0298464, 0.121355)
+bones/25/rotation = Quaternion(0.997322, -0.0294574, 0.0315293, 0.0590483)
 bones/25/scale = Vector3(1, 1, 1)
 bones/26/name = "lowerleg.r"
 bones/26/parent = 25
 bones/26/rest = Transform3D(1, -1.65029e-07, -1.36672e-07, 1.32432e-07, 0.977432, -0.211252, 1.6845e-07, 0.211252, 0.977432, 1.18882e-08, 0.227077, -2.32075e-08)
 bones/26/enabled = true
 bones/26/position = Vector3(1.18882e-08, 0.227077, -2.32075e-08)
-bones/26/rotation = Quaternion(0.434893, -6.53291e-08, 3.05156e-07, 0.900482)
+bones/26/rotation = Quaternion(0.274008, -7.20849e-08, 1.90924e-07, 0.961727)
 bones/26/scale = Vector3(1, 1, 1)
 bones/27/name = "foot.r"
 bones/27/parent = 26
 bones/27/rest = Transform3D(1, 5.68434e-14, 1.68587e-07, -1.36668e-07, 0.585513, 0.810663, -9.87101e-08, -0.810663, 0.585513, 1.49012e-08, 0.149437, 3.72559e-09)
 bones/27/enabled = true
 bones/27/position = Vector3(1.49012e-08, 0.149437, 3.72559e-09)
-bones/27/rotation = Quaternion(-0.645199, 0.112553, -0.0229559, 0.75533)
+bones/27/rotation = Quaternion(-0.559039, 0.114513, -0.00862766, 0.82115)
 bones/27/scale = Vector3(1, 1, 1)
 bones/28/name = "toes.r"
 bones/28/parent = 27
@@ -42736,28 +42736,28 @@ bones/30/name = "control-toe-roll.l"
 bones/30/parent = 0
 bones/30/rest = Transform3D(1, 2.05345e-07, -6.39488e-14, -7.10543e-15, 3.57628e-07, 1, 2.05345e-07, -1, 3.57628e-07, 0.170945, 0.0259902, 0.245789)
 bones/30/enabled = true
-bones/30/position = Vector3(0.202182, 0.0259903, 0.205181)
-bones/30/rotation = Quaternion(-0.707107, -7.26004e-08, -7.26003e-08, 0.707107)
+bones/30/position = Vector3(0.213918, 0.0259903, 0.173866)
+bones/30/rotation = Quaternion(-0.705092, 0.0533355, 0.0533355, 0.705092)
 bones/30/scale = Vector3(1, 1, 1)
 bones/31/name = "control-heel-roll.l"
 bones/31/parent = 30
 bones/31/rest = Transform3D(-1, 1.33759e-14, -1.65812e-07, -1.33759e-14, -1, -4.16075e-15, -1.65812e-07, -4.16075e-15, 1, 1.90583e-08, 0.362833, -9.01383e-10)
 bones/31/enabled = true
-bones/31/position = Vector3(-8.3498e-10, 0.362833, -6.29923e-10)
+bones/31/position = Vector3(1.62132e-09, 0.362833, 4.78112e-10)
 bones/31/rotation = Quaternion(-7.42714e-08, 1.39612e-08, 0.985719, -0.168398)
 bones/31/scale = Vector3(1, 1, 1)
 bones/32/name = "control-foot-roll.l"
 bones/32/parent = 31
 bones/32/rest = Transform3D(-1, -1.44017e-07, -2.51498e-07, -8.10837e-08, -0.694106, 0.719873, -2.7824e-07, 0.719873, 0.694106, -8.85797e-10, 0.213436, -8.66923e-10)
 bones/32/enabled = true
-bones/32/position = Vector3(-4.38029e-08, 0.213436, -1.26468e-08)
-bones/32/rotation = Quaternion(-1.33383e-07, 0.391084, 0.920355, 2.12651e-08)
+bones/32/position = Vector3(2.17653e-08, 0.213436, -4.06199e-09)
+bones/32/rotation = Quaternion(-1.42753e-07, 0.391084, 0.920355, 1.66096e-08)
 bones/32/scale = Vector3(1, 1, 1)
 bones/33/name = "heelIK.l"
 bones/33/parent = 32
 bones/33/rest = Transform3D(1, 1.16602e-07, -2.30213e-08, -6.43617e-08, 0.694106, 0.719873, 9.99178e-08, -0.719873, 0.694106, 7.39534e-10, 0.16565, -5.83864e-09)
 bones/33/enabled = true
-bones/33/position = Vector3(2.55302e-08, 0.16565, 5.08028e-10)
+bones/33/position = Vector3(2.21064e-08, 0.16565, -1.82659e-09)
 bones/33/rotation = Quaternion(-0.391084, -3.33945e-08, -4.91559e-08, 0.920355)
 bones/33/scale = Vector3(1, 1, 1)
 bones/34/name = "IK-foot.l"
@@ -42765,7 +42765,7 @@ bones/34/parent = 32
 bones/34/rest = Transform3D(1, 3.25834e-14, 3.89414e-07, -6.02602e-14, -1, 2.38419e-07, 3.89414e-07, -2.38419e-07, -1, 1.56407e-08, 0.16565, -1.42205e-08)
 bones/34/enabled = true
 bones/34/position = Vector3(1.56407e-08, 0.16565, -1.42205e-08)
-bones/34/rotation = Quaternion(1, -1.45649e-08, 1.98757e-07, -1.03377e-07)
+bones/34/rotation = Quaternion(1, -2.30652e-09, 1.85033e-07, -1.21072e-07)
 bones/34/scale = Vector3(1, 1, 1)
 bones/35/name = "IK-toe.l"
 bones/35/parent = 31
@@ -42834,7 +42834,7 @@ bones/44/name = "handIK.l"
 bones/44/parent = 0
 bones/44/rest = Transform3D(-2.38419e-07, 1, 5.96046e-08, -1.78814e-07, -1.19209e-07, 1, 1, 1.78814e-07, 1.19209e-07, 0.713181, 1.10676, 2.99767e-07)
 bones/44/enabled = true
-bones/44/position = Vector3(0.520841, 0.769244, -0.0576374)
+bones/44/position = Vector3(0.520841, 0.788312, -0.0576374)
 bones/44/rotation = Quaternion(0.794627, -9.68575e-08, 0.607098, -1.30385e-07)
 bones/44/scale = Vector3(1, 1, 1)
 bones/45/name = "elbowIK.r"
@@ -42848,134 +42848,134 @@ bones/46/name = "handIK.r"
 bones/46/parent = 0
 bones/46/rest = Transform3D(0, -1, -5.96046e-08, 1.78814e-07, -1.19209e-07, 1, -1, -5.96046e-08, 1.19209e-07, -0.713182, 1.10676, -6.1348e-08)
 bones/46/enabled = true
-bones/46/position = Vector3(-0.510844, 0.769244, 0.0597369)
+bones/46/position = Vector3(-0.510844, 0.788312, 0.0597369)
 bones/46/rotation = Quaternion(-0.758253, -2.83122e-07, 0.651961, 5.40167e-08)
 bones/46/scale = Vector3(1, 1, 1)
 
-[node name="2H_Staff" type="BoneAttachment3D" parent="Model/Mage/Rig/Skeleton3D"]
-transform = Transform3D(0.096094, -0.711833, 0.0535659, -0.518286, -0.106738, -0.488668, 0.490872, 0.0266499, -0.526444, -0.546284, 0.867868, 0.523488)
+[node name="2H_Staff" type="BoneAttachment3D" parent="Visuals/Model/Rig/Skeleton3D"]
+transform = Transform3D(0.346251, -0.629498, 0.051492, -0.631586, -0.345479, 0.0234861, 0.00417188, -0.0564413, -0.718057, -0.562144, 0.632368, 0.219658)
 bone_name = "2H_Staff"
 bone_idx = 17
 
-[node name="2H_Staff" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D/2H_Staff"]
+[node name="2H_Staff" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D/2H_Staff"]
 mesh = SubResource("ArrayMesh_62ypp")
 skeleton = NodePath("")
 
-[node name="Mage_Hat" type="BoneAttachment3D" parent="Model/Mage/Rig/Skeleton3D"]
-transform = Transform3D(0.99972, -0.00612019, 0.0228409, -4.65081e-10, 0.965926, 0.258819, -0.0236466, -0.258746, 0.965656, -5.22592e-09, 1.76268, -1.19438e-07)
+[node name="Mage_Hat" type="BoneAttachment3D" parent="Visuals/Model/Rig/Skeleton3D"]
+transform = Transform3D(0.99972, -0.00612019, 0.0228409, -4.65081e-10, 0.965926, 0.258819, -0.0236466, -0.258746, 0.965656, -5.22592e-09, 1.7705, -1.19572e-07)
 visible = false
 bone_name = "Mage_Hat"
 bone_idx = 19
 
-[node name="Mage_Hat" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D/Mage_Hat"]
+[node name="Mage_Hat" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D/Mage_Hat"]
 mesh = SubResource("ArrayMesh_01mak")
 skeleton = NodePath("")
 
-[node name="Mage_Cape" type="BoneAttachment3D" parent="Model/Mage/Rig/Skeleton3D"]
-transform = Transform3D(0.996275, -1.53083e-08, 0.0862354, 2.24597e-09, 1, 1.5157e-07, -0.0862354, -1.50812e-07, 0.996275, -1.20105e-08, 1.19445, -1.24231e-07)
+[node name="Mage_Cape" type="BoneAttachment3D" parent="Visuals/Model/Rig/Skeleton3D"]
+transform = Transform3D(0.996275, -1.53083e-08, 0.0862354, 2.24597e-09, 1, 1.5157e-07, -0.0862354, -1.50812e-07, 0.996275, -1.20105e-08, 1.20228, -1.24365e-07)
 bone_name = "Mage_Cape"
 bone_idx = 20
 
-[node name="Mage_Cape" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D/Mage_Cape"]
+[node name="Mage_Cape" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D/Mage_Cape"]
 mesh = SubResource("ArrayMesh_4mr71")
 skeleton = NodePath("")
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Model/Mage/Rig/Skeleton3D"]
-transform = Transform3D(-0.359451, 0.928962, -0.0884565, 0.495854, 0.109838, -0.861432, -0.790522, -0.353504, -0.500111, 0.265425, 1.32084, 0.688982)
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/Model/Rig/Skeleton3D"]
+transform = Transform3D(0.272148, 0.00101312, 0.962255, -0.0124082, -0.999913, 0.00456225, 0.962175, -0.0131816, -0.272112, 0.178226, 0.981415, 0.351048)
 bone_name = "handslot.l.001"
 bone_idx = 9
 
-[node name="Dagaz" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D"]
+[node name="Dagaz" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D"]
 transform = Transform3D(-0.00119165, 0.0969117, -0.0246311, 0.00220415, -0.0246014, -0.0969015, -0.0999686, -0.00169761, -0.00184293, 0.109994, 0.216089, -0.0598438)
 mesh = SubResource("CylinderMesh_aarj3")
 
-[node name="Dagaz" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D/Dagaz" instance=ExtResource("5_y2ym7")]
+[node name="Dagaz" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D/Dagaz" instance=ExtResource("5_y2ym7")]
 transform = Transform3D(1.25, -4.96706e-08, 2.17111e-14, 4.96706e-08, 1.25, -5.46376e-07, 0, 5.46376e-07, 1.25, -0.0225811, 0.110464, 0.00278568)
 
-[node name="Kenaz" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D"]
+[node name="Kenaz" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D"]
 transform = Transform3D(-0.00119174, 0.0969117, -0.024631, 0.00220419, -0.0246013, -0.0969015, -0.0999686, -0.0016977, -0.0018429, 0.0775858, 0.0894988, -0.067312)
 mesh = SubResource("CylinderMesh_aarj3")
 
-[node name="Kaunan" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D/Kenaz" instance=ExtResource("6_ep0f3")]
+[node name="Kaunan" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D/Kenaz" instance=ExtResource("6_ep0f3")]
 transform = Transform3D(-8.9407e-08, 1.49012e-07, -1.25, 0, 1.25, 3.27826e-07, 1.25, 0, 1.78814e-07, -0.00719833, 0.094871, -0.024477)
 
-[node name="Raidho" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D"]
+[node name="Raidho" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D"]
 transform = Transform3D(0.0014272, 0.0985754, 0.0167581, 0.00173342, 0.0167329, -0.0985747, -0.0999748, 0.00169731, -0.00146991, 0.0645563, -0.0578049, -0.0674267)
 mesh = SubResource("CylinderMesh_1bpd7")
 
-[node name="Raido" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D/Raidho" instance=ExtResource("7_igpo7")]
+[node name="Raido" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D/Raidho" instance=ExtResource("7_igpo7")]
 transform = Transform3D(-4.47035e-08, 5.96046e-08, -1.25, -1.78814e-07, 1.25, 3.57628e-07, 1.25, 2.98023e-08, -2.23517e-08, -0.0110645, 0.124408, 0.0131365)
 
-[node name="Eihwaz" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D"]
+[node name="Eihwaz" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D"]
 transform = Transform3D(0.00142718, 0.0985754, 0.0167581, 0.00173341, 0.0167329, -0.0985746, -0.0999748, 0.00169733, -0.00146991, 0.0840185, -0.183145, -0.0725665)
 mesh = SubResource("CylinderMesh_1bpd7")
 
-[node name="Eihwaz" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D/Eihwaz" instance=ExtResource("8_yyv5n")]
+[node name="Eihwaz" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D/Eihwaz" instance=ExtResource("8_yyv5n")]
 transform = Transform3D(-5.68248e-08, -6.19889e-08, -1.3, -4.64916e-08, 1.3, -6.19889e-08, 1.3, 4.64916e-08, -5.68248e-08, -0.0144138, 0.138476, -0.0185394)
 
-[node name="Laguz" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D"]
+[node name="Laguz" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D"]
 transform = Transform3D(-0.00119171, 0.0969118, -0.024631, 0.00220417, -0.0246014, -0.0969015, -0.0999686, -0.00169767, -0.0018429, 0.113327, 0.211936, 0.0897593)
 mesh = SubResource("CylinderMesh_aarj3")
 
-[node name="Laguz" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D/Laguz" instance=ExtResource("9_y370g")]
+[node name="Laguz" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D/Laguz" instance=ExtResource("9_y370g")]
 transform = Transform3D(1.19209e-07, -5.06639e-07, -1.25, 3.57628e-07, 1.25, -5.66244e-07, 1.25, -3.27826e-07, 2.98023e-08, 0.0279732, 0.127895, -0.0179167)
 
-[node name="Thurisaz" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D"]
+[node name="Thurisaz" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D"]
 transform = Transform3D(-0.00119172, 0.0969118, -0.024631, 0.00220418, -0.0246014, -0.0969015, -0.0999686, -0.00169767, -0.0018429, 0.0781567, 0.0871212, 0.0863116)
 mesh = SubResource("CylinderMesh_aarj3")
 
-[node name="Thurisaz" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D/Thurisaz" instance=ExtResource("10_in7y6")]
+[node name="Thurisaz" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D/Thurisaz" instance=ExtResource("10_in7y6")]
 transform = Transform3D(3.8743e-07, -7.15256e-07, -1.25, 2.68221e-07, 1.25, 1.19209e-07, 1.25, 8.9407e-08, 5.96046e-08, 0.0348148, 0.149259, -0.000535488)
 
-[node name="Isa" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D"]
+[node name="Isa" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D"]
 transform = Transform3D(0.0014272, 0.0985753, 0.0167581, 0.00173343, 0.0167329, -0.0985745, -0.0999747, 0.00169735, -0.00146992, 0.0683681, -0.0584676, 0.0839386)
 mesh = SubResource("CylinderMesh_1bpd7")
 
-[node name="Isa" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D/Isa" instance=ExtResource("11_7oadw")]
+[node name="Isa" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D/Isa" instance=ExtResource("11_7oadw")]
 transform = Transform3D(-5.21541e-08, 0, -1.25, -2.98023e-08, 1.25, 0, 1.25, -1.63913e-07, -1.41561e-07, 0.0196152, 0.12094, -0.0143249)
 
-[node name="Perthro" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D"]
+[node name="Perthro" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D"]
 transform = Transform3D(0.0014272, 0.0985753, 0.0167581, 0.00173343, 0.0167329, -0.0985746, -0.0999747, 0.00169735, -0.00146992, 0.0878302, -0.183807, 0.0787988)
 mesh = SubResource("CylinderMesh_1bpd7")
 
-[node name="Pertho" parent="Model/Mage/Rig/Skeleton3D/BoneAttachment3D/Perthro" instance=ExtResource("12_uw0wh")]
+[node name="Pertho" parent="Visuals/Model/Rig/Skeleton3D/BoneAttachment3D/Perthro" instance=ExtResource("12_uw0wh")]
 transform = Transform3D(-1.2666e-07, 0, -1.25, 8.9407e-08, 1.25, 0, 1.25, -1.19209e-07, -8.19564e-08, -0.00232697, 0.13265, -0.0479585)
 
-[node name="Spellbook_open" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D"]
+[node name="Spellbook_open" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D"]
 mesh = SubResource("ArrayMesh_6mx5g")
 skin = SubResource("Skin_cnh5m")
 
-[node name="Mage_ArmLeft" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D"]
+[node name="Mage_ArmLeft" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D"]
 mesh = SubResource("ArrayMesh_dhv71")
 skin = SubResource("Skin_cnh5m")
 
-[node name="Mage_ArmRight" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D"]
+[node name="Mage_ArmRight" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D"]
 mesh = SubResource("ArrayMesh_c4o5y")
 skin = SubResource("Skin_cnh5m")
 
-[node name="Mage_Body" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D"]
+[node name="Mage_Body" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D"]
 mesh = SubResource("ArrayMesh_jhmi6")
 skin = SubResource("Skin_cnh5m")
 
-[node name="Mage_Head" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D"]
+[node name="Mage_Head" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D"]
 visible = false
 mesh = SubResource("ArrayMesh_i3ogl")
 skin = SubResource("Skin_cnh5m")
 
-[node name="Mage_LegLeft" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D"]
+[node name="Mage_LegLeft" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D"]
 mesh = SubResource("ArrayMesh_oufk4")
 skin = SubResource("Skin_cnh5m")
 
-[node name="Mage_LegRight" type="MeshInstance3D" parent="Model/Mage/Rig/Skeleton3D"]
+[node name="Mage_LegRight" type="MeshInstance3D" parent="Visuals/Model/Rig/Skeleton3D"]
 mesh = SubResource("ArrayMesh_2jw63")
 skin = SubResource("Skin_cnh5m")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Model/Mage"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Visuals/Model"]
 libraries = {
 "": SubResource("AnimationLibrary_tgvfn")
 }
 
-[node name="AnimationTree" type="AnimationTree" parent="Model/Mage"]
+[node name="AnimationTree" type="AnimationTree" parent="Visuals/Model"]
 tree_root = SubResource("AnimationNodeBlendTree_lkjif")
 anim_player = NodePath("../AnimationPlayer")
 parameters/Shoot_SpellBook_Close/active = false

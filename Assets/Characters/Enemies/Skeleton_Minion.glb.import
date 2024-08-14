@@ -3,12 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://h7nkivau83i0"
-valid=false
+uid="uid://dkk1r17puyeug"
+path="res://.godot/imported/Skeleton_Minion.glb-17d0d67e3394ee96c0302c4755712f45.scn"
 
 [deps]
 
-source_file="res://Assets/Characters/Enemy/Skeleton_Quiver.gltf"
+source_file="res://Assets/Characters/Enemies/Skeleton_Minion.glb"
+dest_files=["res://.godot/imported/Skeleton_Minion.glb-17d0d67e3394ee96c0302c4755712f45.scn"]
 
 [params]
 

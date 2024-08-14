@@ -3,12 +3,12 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ctdrj3yijyyrd"
+uid="uid://dif02ugygkses"
 valid=false
 
 [deps]
 
-source_file="res://Assets/Characters/Enemy/Skeleton_Shield_Large_A.gltf"
+source_file="res://Assets/Characters/Enemies/Skeleton_Arrow_Half.gltf"
 
 [params]
 

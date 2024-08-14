@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://wv4igfbmoii6"]
 
 [ext_resource type="Script" path="res://Scripts/AutoLoad/prefab_manager.gd" id="1_ydp4d"]
-[ext_resource type="PackedScene" uid="uid://cym630mmqsn2r" path="res://Prefabs/Interactables/jail_door_interactable.tscn" id="2_txlce"]
+[ext_resource type="PackedScene" uid="uid://fr16k2jweu08" path="res://Prefabs/Interactables/jail_door_interactable.tscn" id="2_txlce"]
 [ext_resource type="PackedScene" uid="uid://my74lcw2ya4" path="res://Prefabs/Interactables/wooden_door_interactable.tscn" id="3_rowlf"]
 
 [node name="PrefabManager" type="Node"]

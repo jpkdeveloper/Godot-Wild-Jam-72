@@ -3,12 +3,12 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b25547xotqoat"
+uid="uid://w3y6p0ngunaw"
 valid=false
 
 [deps]
 
-source_file="res://Assets/Characters/Enemy/Skeleton_Staff.gltf"
+source_file="res://Assets/Characters/Enemies/Skeleton_Crossbow.gltf"
 
 [params]
 

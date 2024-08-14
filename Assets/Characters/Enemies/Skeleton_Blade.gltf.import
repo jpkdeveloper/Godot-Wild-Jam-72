@@ -3,12 +3,12 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bg08mrgbnf1ew"
+uid="uid://cii4ekyfch8w7"
 valid=false
 
 [deps]
 
-source_file="res://Assets/Characters/Enemy/Skeleton_Arrow_Broken.gltf"
+source_file="res://Assets/Characters/Enemies/Skeleton_Blade.gltf"
 
 [params]
 

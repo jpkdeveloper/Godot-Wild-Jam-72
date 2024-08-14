@@ -1,0 +1,111 @@
+[gd_resource type="AnimationNodeBlendTree" load_steps=17 format=3 uid="uid://ccft324eybmu7"]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_u1a55"]
+input_0/name = "Stationary"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "Moving"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "Death"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_rk8er"]
+fadein_time = 0.2
+fadeout_time = 0.5
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rquu6"]
+animation = &"1H_Melee_Attack_Jump_Chop"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_jrin5"]
+filter_enabled = true
+filters = ["Rig/Skeleton3D:IK-foot.l", "Rig/Skeleton3D:IK-foot.r", "Rig/Skeleton3D:IK-toe.l", "Rig/Skeleton3D:IK-toe.r", "Rig/Skeleton3D:control-foot-roll.l", "Rig/Skeleton3D:control-foot-roll.r", "Rig/Skeleton3D:control-heel-roll.l", "Rig/Skeleton3D:control-heel-roll.r", "Rig/Skeleton3D:control-toe-roll.l", "Rig/Skeleton3D:control-toe-roll.r", "Rig/Skeleton3D:foot.l", "Rig/Skeleton3D:foot.r", "Rig/Skeleton3D:heelIK.l", "Rig/Skeleton3D:heelIK.r", "Rig/Skeleton3D:kneeIK.l", "Rig/Skeleton3D:kneeIK.r", "Rig/Skeleton3D:lowerleg.l", "Rig/Skeleton3D:lowerleg.r", "Rig/Skeleton3D:toes.l", "Rig/Skeleton3D:toes.r", "Rig/Skeleton3D:upperleg.l", "Rig/Skeleton3D:upperleg.r"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rpii7"]
+animation = &"Walking_D_Skeletons"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_20ffs"]
+animation = &"Running_A"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_iaous"]
+animation = &"Death_A"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_sj07s"]
+fadein_time = 0.2
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_skjpr"]
+animation = &"Hit_B"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5cyon"]
+animation = &"Idle_B"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_wik24"]
+xfade_time = 0.2
+input_0/name = "Walking"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "Chasing"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "Rotating"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_maws6"]
+animation = &"Idle_Combat"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_oaycm"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_q0fhw"]
+filter_enabled = true
+filters = ["", "Rig/Skeleton3D:chest", "Rig/Skeleton3D:elbowIK.l", "Rig/Skeleton3D:elbowIK.r", "Rig/Skeleton3D:hand.l", "Rig/Skeleton3D:hand.r", "Rig/Skeleton3D:handIK.l", "Rig/Skeleton3D:handIK.r", "Rig/Skeleton3D:handslot.l", "Rig/Skeleton3D:handslot.r", "Rig/Skeleton3D:head", "Rig/Skeleton3D:hips", "Rig/Skeleton3D:lowerarm.l", "Rig/Skeleton3D:lowerarm.r", "Rig/Skeleton3D:root", "Rig/Skeleton3D:spine", "Rig/Skeleton3D:upperarm.l", "Rig/Skeleton3D:upperarm.r", "Rig/Skeleton3D:wrist.l", "Rig/Skeleton3D:wrist.r"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ta206"]
+animation = &"Walking_D_Skeletons"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3wt0k"]
+animation = &"Walking_A"
+
+[resource]
+graph_offset = Vector2(206.579, 244.181)
+nodes/Action_State/node = SubResource("AnimationNodeTransition_u1a55")
+nodes/Action_State/position = Vector2(1680, 800)
+nodes/Attack/node = SubResource("AnimationNodeOneShot_rk8er")
+nodes/Attack/position = Vector2(1440, 440)
+nodes/Attack_Animation/node = SubResource("AnimationNodeAnimation_rquu6")
+nodes/Attack_Animation/position = Vector2(1040, 600)
+nodes/Chase_Blend/node = SubResource("AnimationNodeBlend2_jrin5")
+nodes/Chase_Blend/position = Vector2(380, 920)
+nodes/Chasing_1_Animation/node = SubResource("AnimationNodeAnimation_rpii7")
+nodes/Chasing_1_Animation/position = Vector2(-220, 880)
+nodes/Chasing_2_Animation/node = SubResource("AnimationNodeAnimation_20ffs")
+nodes/Chasing_2_Animation/position = Vector2(-40, 1040)
+nodes/Death_Animation/node = SubResource("AnimationNodeAnimation_iaous")
+nodes/Death_Animation/position = Vector2(1518.38, 1143.83)
+nodes/Hit/node = SubResource("AnimationNodeOneShot_sj07s")
+nodes/Hit/position = Vector2(1100, 320)
+nodes/Hit_Animation/node = SubResource("AnimationNodeAnimation_skjpr")
+nodes/Hit_Animation/position = Vector2(780, 400)
+nodes/Idle_Animation/node = SubResource("AnimationNodeAnimation_5cyon")
+nodes/Idle_Animation/position = Vector2(820, 200)
+nodes/Movement_State/node = SubResource("AnimationNodeTransition_wik24")
+nodes/Movement_State/position = Vector2(1140, 940)
+nodes/Rotating_Animation/node = SubResource("AnimationNodeAnimation_maws6")
+nodes/Rotating_Animation/position = Vector2(560, 1180)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_oaycm")
+nodes/TimeScale/position = Vector2(80, 880)
+nodes/Walk_Blend/node = SubResource("AnimationNodeBlend2_q0fhw")
+nodes/Walk_Blend/position = Vector2(740, 740)
+nodes/Walking_1_Animation/node = SubResource("AnimationNodeAnimation_ta206")
+nodes/Walking_1_Animation/position = Vector2(360, 480)
+nodes/Walking_2_Animation/node = SubResource("AnimationNodeAnimation_3wt0k")
+nodes/Walking_2_Animation/position = Vector2(280, 700)
+nodes/output/position = Vector2(2060, 640)
+node_connections = [&"Action_State", 0, &"Attack", &"Action_State", 1, &"Movement_State", &"Action_State", 2, &"Death_Animation", &"Attack", 0, &"Hit", &"Attack", 1, &"Attack_Animation", &"Chase_Blend", 0, &"TimeScale", &"Chase_Blend", 1, &"Chasing_2_Animation", &"Hit", 0, &"Idle_Animation", &"Hit", 1, &"Hit_Animation", &"Movement_State", 0, &"Walk_Blend", &"Movement_State", 1, &"Chase_Blend", &"Movement_State", 2, &"Rotating_Animation", &"TimeScale", 0, &"Chasing_1_Animation", &"Walk_Blend", 0, &"Walking_1_Animation", &"Walk_Blend", 1, &"Walking_2_Animation", &"output", 0, &"Action_State"]

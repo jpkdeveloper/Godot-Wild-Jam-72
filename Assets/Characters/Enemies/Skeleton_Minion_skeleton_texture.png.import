@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2bwi5cricq5y"
-path.s3tc="res://.godot/imported/Skeleton_Rogue_skeleton_texture.png-4d68706786711bc66b7bed4f91370728.s3tc.ctex"
+uid="uid://cgod61x1hdqcd"
+path.s3tc="res://.godot/imported/Skeleton_Minion_skeleton_texture.png-2c975df5a40b2b62259c5c3d11302d11.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://Assets/Characters/Enemy/Skeleton_Rogue_skeleton_texture.png"
-dest_files=["res://.godot/imported/Skeleton_Rogue_skeleton_texture.png-4d68706786711bc66b7bed4f91370728.s3tc.ctex"]
+source_file="res://Assets/Characters/Enemies/Skeleton_Minion_skeleton_texture.png"
+dest_files=["res://.godot/imported/Skeleton_Minion_skeleton_texture.png-2c975df5a40b2b62259c5c3d11302d11.s3tc.ctex"]
 
 [params]
 

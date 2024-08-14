@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4d54i7jtu7xi"
-path="res://.godot/imported/skeleton_texture.png-89e735a5fdb8c63e80f603fe5c841106.ctex"
+path="res://.godot/imported/skeleton_texture.png-a0868797eef7a95b5edd4a691e0d5926.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Characters/Enemy/skeleton_texture.png"
-dest_files=["res://.godot/imported/skeleton_texture.png-89e735a5fdb8c63e80f603fe5c841106.ctex"]
+source_file="res://Assets/Characters/Enemies/skeleton_texture.png"
+dest_files=["res://.godot/imported/skeleton_texture.png-a0868797eef7a95b5edd4a691e0d5926.ctex"]
 
 [params]
 
