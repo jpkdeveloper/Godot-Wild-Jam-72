@@ -117,4 +117,3 @@ data = {
 [node name="PrefabManager" parent="." instance=ExtResource("8_uks2w")]
 
 [editable path="Player"]
-[editable path="Player/Model/Mage"]

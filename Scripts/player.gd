@@ -17,6 +17,10 @@ var moving: bool = false
 var target_position: Vector3
 var target_grid_pos: Vector3i
 
+var spellbook_enabled: bool = true
+
+@export var animation_player: AnimationPlayer
+@export var animation_tree: AnimationTree
 @export var mesh_test: PackedScene
 
 func _ready():
@@ -80,15 +84,37 @@ func _input(event):
 	if(Input.is_action_just_pressed("Interact")):
 		_interact()
 
-	if Input.is_action_just_pressed("Up"):
+	'''
+	if(Input.is_action_just_pressed("Toggle_SpellBook")):
+		if(spellbook_enabled):
+			animation_tree.set("parameters/SpellBook_Transition/transition_request", "SpellBook_Disabled")
+			animation_tree.set("parameters/Toggle_SpellBook_Open/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+			animation_tree.set("parameters/Toggle_SpellBook_Close/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+			spellbook_enabled = false
+		else:
+			animation_tree.set("parameters/SpellBook_Transition/transition_request", "SpellBook_Enabled")
+			animation_tree.set("parameters/Toggle_SpellBook_Close/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+			animation_tree.set("parameters/Toggle_SpellBook_Open/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+			spellbook_enabled = true'''
+
+	if(Input.is_action_just_pressed("Toggle_SpellBook")):
+		if(spellbook_enabled):
+			animation_tree.set("parameters/SpellBook_Transition/transition_request", "SpellBook_Disabled")
+			spellbook_enabled = false
+		else:
+			animation_tree.set("parameters/SpellBook_Transition/transition_request", "SpellBook_Enabled")
+			spellbook_enabled = true
+
+
+	if Input.is_action_just_pressed("Forwards"):
 		_move_in_dir(facing_dir)
-	elif Input.is_action_just_pressed("Down"):
+	elif Input.is_action_just_pressed("Backwards"):
 		_move_in_dir(MapUtility.opposite_direction(facing_dir))
-	elif Input.is_action_just_pressed("Left"):
+	elif Input.is_action_just_pressed("Rotate_Left"):
 		facing_dir = MapUtility.left_direction(facing_dir)
 		look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
 
-	elif Input.is_action_just_pressed("Right"):
+	elif Input.is_action_just_pressed("Rotate_Right"):
 		facing_dir = MapUtility.right_direction(facing_dir)
 		look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
 
