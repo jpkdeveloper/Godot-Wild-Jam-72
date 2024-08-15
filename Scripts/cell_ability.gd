@@ -39,6 +39,7 @@ func init_ability(facing_dir: MapUtility.Direction, cell: Vector3i, primary_cast
 func _single_area_behaviour():
 	look_at(MapUtility.direction_vectors[starting_dir])
 	global_position = GameManager.current_level.grid.grid_index_to_world_position(starting_cell)
+	global_position.y = MapUtility.CELL_CENTER_OFFSET
 	pass
 
 func _cross_area_behaviour():

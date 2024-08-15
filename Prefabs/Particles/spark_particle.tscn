@@ -11,8 +11,8 @@ point_count = 2
 curve = SubResource("Curve_adkp7")
 
 [sub_resource type="Gradient" id="Gradient_tbnmn"]
-offsets = PackedFloat32Array(0, 0.813636)
-colors = PackedColorArray(0.784314, 0, 0, 1, 1, 0.728577, 0.221798, 1)
+offsets = PackedFloat32Array(0.00914634, 0.579268, 0.701219)
+colors = PackedColorArray(0.784314, 0, 0, 1, 0.917374, 0.449471, 0.136831, 1, 1, 0.728577, 0.221798, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_sdcbj"]
 gradient = SubResource("Gradient_tbnmn")
@@ -41,17 +41,17 @@ alpha_curve = SubResource("CurveTexture_53yxh")
 emission_curve = SubResource("CurveTexture_we5kd")
 turbulence_noise_speed_random = 4.0
 
-[sub_resource type="QuadMesh" id="QuadMesh_q8w5i"]
+[sub_resource type="SphereMesh" id="SphereMesh_ratqq"]
 material = ExtResource("1_c542a")
-size = Vector2(0.5, 0.5)
+radius = 0.12
+height = 0.25
 
 [node name="SparkParticle" type="GPUParticles3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 amount = 100
 lifetime = 0.75
 explosiveness = 1.0
 randomness = 0.25
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_dvpcr")
-draw_pass_1 = SubResource("QuadMesh_q8w5i")
+draw_pass_1 = SubResource("SphereMesh_ratqq")
 script = ExtResource("2_jesyr")
