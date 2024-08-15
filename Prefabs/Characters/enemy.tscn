@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bn6o4qwrowm2"]
+
+[ext_resource type="Script" path="res://Scenes/enemy.gd" id="1_17fbf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yl4wi"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_11qwy"]
+
+[node name="Enemy" type="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 62.5)
+script = ExtResource("1_17fbf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_yl4wi")
+
+[node name="Model" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Model"]
+mesh = SubResource("CapsuleMesh_11qwy")
+skeleton = NodePath("../..")

@@ -123,13 +123,21 @@ func _get_boundary_index_offset_from_dir(dir: MapUtility.Direction) -> Vector3i:
 func _get_index_offset_from_dir(dir: MapUtility.Direction) -> Vector3:
 	return MapUtility.direction_vectors[dir]
 
+func get_pathfinding_point_id(cell_idx: Vector3i):
+	return astar_idx_to_id[cell_idx]
+
+func get_grid_path(from_idx: Vector3i, to_idx: Vector3i) -> PackedVector3Array:
+	var from_id = get_pathfinding_point_id(from_idx)
+	var to_id = get_pathfinding_point_id(to_idx)
+	return astar.get_point_path(from_id, to_id)
+
 func _build_pathfinding_map():
 	astar = AStar3D.new()
 
-	var next_id = 0
 	for idx in grid_dict:
-		astar_idx_to_id[idx] = next_id
-		astar.add_point(next_id, idx)
+		var point_id = astar.get_available_point_id()
+		astar_idx_to_id[idx] = point_id
+		astar.add_point(point_id, idx)
 
 	for current_idx in grid_dict:
 		for dir in MapUtility.Direction.values():

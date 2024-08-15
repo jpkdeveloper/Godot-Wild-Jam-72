@@ -1,11 +1,9 @@
 class_name Player
 extends CharacterBody3D
 
-const SPEED = 13.0
 const MOUSE_SENSITIVITY = 0.05
+const SPEED = 13.0
 const MOVEMENT_STOPPING_DISTANCE = 0.025
-var acceleration = 800
-var deceleration = 1000
 
 var camera
 var rotation_helper
