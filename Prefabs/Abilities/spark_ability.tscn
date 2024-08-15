@@ -19,3 +19,4 @@ shape = SubResource("SphereShape3D_gltif")
 shape = SubResource("SphereShape3D_gltif")
 
 [node name="SparkParticle" parent="." instance=ExtResource("2_p6xnm")]
+gi_mode = 0

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bxgww2ujrlyal"]
+
+[ext_resource type="Script" path="res://Scripts/cell_ability.gd" id="1_jxtly"]
+[ext_resource type="PackedScene" uid="uid://bmhwitc654hok" path="res://Prefabs/Particles/chilling_touch_particle.tscn" id="2_jjhpp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gltif"]
+
+[node name="ChillingTouch" type="CharacterBody3D" node_paths=PackedStringArray("hitbox", "primary_particles")]
+script = ExtResource("1_jxtly")
+hitbox = NodePath("Hitbox")
+primary_particles = NodePath("Hitbox/ChillingTouchParticle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_gltif")
+
+[node name="Hitbox" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+shape = SubResource("SphereShape3D_gltif")
+
+[node name="ChillingTouchParticle" parent="Hitbox" instance=ExtResource("2_jjhpp")]

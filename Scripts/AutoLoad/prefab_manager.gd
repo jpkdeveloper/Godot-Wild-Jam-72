@@ -11,8 +11,9 @@ var _ability_dict: Dictionary = {}
 @export var _wooden_door_locked: PackedScene
 @export var _wooden_door_unlocked: PackedScene
 
-@export var _spark_particle: PackedScene
 @export var _spark_ability: PackedScene
+@export var _sap_ability: PackedScene
+@export var _chilling_touch_ability: PackedScene
 
 func _ready():
 	_door_dict = {
@@ -25,7 +26,6 @@ func _ready():
 	_particle_dict = {
 		"Torch_Light_Particle": _jail_door_locked,
 		"Cast_Light_Particle": _jail_door_locked,
-		"Spark_Particle": _spark_particle,
 		"Chilling_Touch_Particle": _jail_door_locked,
 		"Minor_Heal_Particle": _jail_door_locked,
 		"Conjure_Water_Particle": _jail_door_locked,
@@ -35,6 +35,8 @@ func _ready():
 
 	_ability_dict = {
 		"Spark_Ability": _spark_ability,
+		"Sap_Ability": _sap_ability,
+		"Chilling_Touch_Ability": _chilling_touch_ability,
 	}
 
 func try_get_door_prefab(prefab_string: String) -> Door:

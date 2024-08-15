@@ -1,0 +1,78 @@
+[gd_scene load_steps=13 format=3 uid="uid://chylmf4lebfpx"]
+
+[ext_resource type="Material" uid="uid://cmyvqm2qe10u2" path="res://Resources/Materials/sap_material.tres" id="1_00wxt"]
+[ext_resource type="Script" path="res://Scripts/particle.gd" id="2_u4gna"]
+
+[sub_resource type="Curve" id="Curve_adkp7"]
+_data = [Vector2(0.00806452, 0.989011), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_53yxh"]
+curve = SubResource("Curve_adkp7")
+
+[sub_resource type="Gradient" id="Gradient_tbnmn"]
+interpolation_mode = 1
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0.00914634, 0.417683, 0.722561)
+colors = PackedColorArray(0.338088, 0.116748, 0.440314, 1, 0.265679, 0.129902, 0.484571, 1, 0.364259, 0.0656691, 0.396678, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sdcbj"]
+gradient = SubResource("Gradient_tbnmn")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_tifdw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_we5kd"]
+curve = SubResource("Curve_tifdw")
+
+[sub_resource type="Curve" id="Curve_2skr2"]
+_data = [Vector2(0.00280899, 0.0399343), 0.0, 0.0767277, 0, 0, Vector2(0.995833, 0.076923), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dp5sq"]
+curve = SubResource("Curve_2skr2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7cvnd"]
+lifetime_randomness = 0.39
+emission_shape = 1
+emission_sphere_radius = 3.0
+spread = 0.0
+angular_velocity_min = 280.0
+angular_velocity_max = 280.0
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 1.621
+gravity = Vector3(0, 1, 0)
+linear_accel_min = -2.0
+linear_accel_max = 2.0
+radial_accel_min = -77.59
+radial_accel_max = -17.24
+tangential_accel_min = 3.45
+tangential_accel_max = 3.45
+scale_min = 5.0
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_dp5sq")
+color_ramp = SubResource("GradientTexture1D_sdcbj")
+alpha_curve = SubResource("CurveTexture_53yxh")
+emission_curve = SubResource("CurveTexture_we5kd")
+hue_variation_min = -2.23517e-08
+hue_variation_max = 0.09
+turbulence_noise_speed_random = 4.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ikd5p"]
+material = ExtResource("1_00wxt")
+radial_segments = 4
+rings = 1
+
+[node name="SapParticle" type="GPUParticles3D"]
+emitting = false
+amount = 80
+one_shot = true
+explosiveness = 0.09
+randomness = 0.41
+fixed_fps = 60
+collision_base_size = 0.0
+process_material = SubResource("ParticleProcessMaterial_7cvnd")
+draw_pass_1 = SubResource("SphereMesh_ikd5p")
+script = ExtResource("2_u4gna")

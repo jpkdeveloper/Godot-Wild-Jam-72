@@ -3,6 +3,8 @@ extends StaticBody3D
 
 var spell_combinations = {
 	Rune.RuneType.Kenaz | Rune.RuneType.Thurisaz : "Spark_Ability",
+	Rune.RuneType.Laguz | Rune.RuneType.Isa : "Chilling_Touch_Ability",
+	Rune.RuneType.Perthro | Rune.RuneType.Laguz : "Sap_Ability",
 }
 
 func try_cast_spell(cell: Vector3i, direction: MapUtility.Direction, rune_mask: int) -> bool:

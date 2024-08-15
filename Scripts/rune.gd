@@ -9,7 +9,7 @@ enum RuneType {
 	Laguz = 1 << 4,
 	Thurisaz = 1 << 5,
 	Isa = 1 << 6,
-	Pertho = 1 << 7,
+	Perthro = 1 << 7,
 }
 
 var spellbook: SpellBook
