@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://dwxnih68p1voo"]
+
+[ext_resource type="Material" uid="uid://53oow14clart" path="res://Resources/Materials/cast_light_material.tres" id="1_7le6g"]
+[ext_resource type="Script" path="res://Scripts/particle.gd" id="2_drpw8"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3jw6d"]
+direction = Vector3(1, 1, 1)
+spread = 0.0
+angular_velocity_min = 446.89
+angular_velocity_max = 446.89
+gravity = Vector3(0, 0, 0)
+turbulence_noise_speed_random = 4.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_1kwx6"]
+material = ExtResource("1_7le6g")
+radius = 0.25
+height = 0.5
+radial_segments = 12
+rings = 12
+
+[node name="CastLightParticle" type="GPUParticles3D"]
+amount = 1
+lifetime = 30.0
+fixed_fps = 60
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_3jw6d")
+draw_pass_1 = SubResource("SphereMesh_1kwx6")
+script = ExtResource("2_drpw8")

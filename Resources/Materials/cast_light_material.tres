@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://53oow14clart"]
+
+[ext_resource type="Texture2D" uid="uid://bqhikm422o4bw" path="res://Assets/Textures/Noise/Craters/Craters_04-512x512.png" id="1_l8o6m"]
+
+[resource]
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_l8o6m")
+albedo_texture_msdf = true
+emission_enabled = true
+emission = Color(0.938205, 0.793645, 0.814616, 1)
+emission_energy_multiplier = 4.0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false

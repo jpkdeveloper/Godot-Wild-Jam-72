@@ -57,5 +57,5 @@ func get_active_rune_mask() -> int:
 	for rune in _rune_dict.keys():
 		var is_active = _rune_dict[rune]
 		if(is_active):
-			rune_mask = rune_mask | rune.get_rune_type()
+			rune_mask |= rune.get_rune_type()
 	return rune_mask

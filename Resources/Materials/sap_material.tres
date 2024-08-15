@@ -10,6 +10,7 @@ albedo_texture = ExtResource("1_tilhk")
 albedo_texture_msdf = true
 emission_enabled = true
 emission = Color(0.436471, 0.0697504, 0.587187, 1)
+emission_energy_multiplier = 4.41
 rim = 0.92
 rim_tint = 1.0
 clearcoat = 0.0

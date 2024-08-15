@@ -1,11 +1,43 @@
-extends Node
+class_name ProjectileAbility
+extends Ability
 
+@export var _speed: float = 5
+@export var _duration: float = 10
+@export var _pierces: bool = false
 
-# Called when the node enters the scene tree for the first time.
+var _has_reoccured:  = false
+
+var previous_hits = {}
+
 func _ready() -> void:
-	pass # Replace with function body.
+	super()
 
+func init_ability(facing_dir: MapUtility.Direction, cell: Vector3i, primary_cast: bool) -> void:
+	super(facing_dir, cell, primary_cast)
+	_duration = _duration + Time.get_unix_time_from_system()
+
+	look_at(MapUtility.direction_vectors[starting_dir])
+	global_position = GameManager.current_level.grid.grid_index_to_world_position(starting_cell)
+	global_position.y = MapUtility.CELL_CENTER_OFFSET
+	enabled = true
+
+
+
+func _check_hits():
+	pass
+	#var hits: Array[Node3D] = hitbox.get_overlapping_bodies()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _physics_process(delta: float) -> void:
+	if(!enabled):
+		return
+
+	if(_duration < Time.get_unix_time_from_system()):
+		_destroy()
+		return
+
+	velocity = _speed * -global_basis.z
+	move_and_slide()
+	primary_particles.update_orientation(global_position, -global_basis.z)
+
+	_check_hits()

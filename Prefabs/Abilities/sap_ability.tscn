@@ -5,7 +5,7 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_gltif"]
 
-[node name="Sap" type="CharacterBody3D" node_paths=PackedStringArray("hitbox", "primary_particles")]
+[node name="SapAbility" type="CharacterBody3D" node_paths=PackedStringArray("hitbox", "primary_particles")]
 script = ExtResource("1_svi8m")
 hitbox = NodePath("Hitbox")
 primary_particles = NodePath("Hitbox/SapParticle")

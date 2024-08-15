@@ -32,6 +32,7 @@ func _destroy() -> void:
 	if(destroyed):
 		return
 	destroyed = true
+	enabled = false
 	primary_particles.destroy(primary_linger_duration, global_position)
 	_deffered_destroy()
 
