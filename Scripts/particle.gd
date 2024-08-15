@@ -7,15 +7,18 @@ var destroyed: bool = false
 func _ready() -> void:
 	emitting = false
 
-func init_particle(pos: Vector3) -> void:
+func init_particle() -> void:
 	if(destroyed || enabled):
 		return
 
-	global_position = pos
 	emitting = true
 	enabled = true
 
-func destroy(linger_time: float) -> void:
+func destroy(linger_time: float, detach_pos: Vector3) -> void:
+	var root = get_tree().get_root()
+	get_parent().remove_child(self)
+	root.add_child(self)
+	global_position = detach_pos
 	if(destroyed):
 		return
 

@@ -164,17 +164,21 @@ func _try_raycast() -> Dictionary:
 				var rune: Rune = result.collider as Rune
 				rune.toggle_rune()
 			elif(result.collider is Staff):
-				var staff: Staff = result.collider as Staff
-				if(staff == self.staff && staff.try_cast_spell()):
-					var state_machine: AnimationNodeStateMachinePlayback
-					if(spellbook_enabled):
-						state_machine = animation_tree["parameters/SpellBook_Enabled_FSM/playback"]
-						state_machine.travel("Shoot_SpellBook_Open_Blend")
-					else:
-						state_machine = animation_tree["parameters/SpellBook_Disabled_FSM/playback"]
-						state_machine.travel("Shoot_SpellBook_Close_Blend")
+				if(staff == self.staff):
+					_cast_ability()
 
 	return result
+
+func _cast_ability() -> void:
+	var forward_cell: Vector3i = current_grid_location + Vector3i(MapUtility.direction_vectors[facing_dir])
+	if(staff.try_cast_spell(forward_cell, facing_dir, spellbook.get_active_rune_mask())):
+		var state_machine: AnimationNodeStateMachinePlayback
+		if(spellbook_enabled):
+			state_machine = animation_tree["parameters/SpellBook_Enabled_FSM/playback"]
+			state_machine.travel("Shoot_SpellBook_Open_Blend")
+		else:
+			state_machine = animation_tree["parameters/SpellBook_Disabled_FSM/playback"]
+			state_machine.travel("Shoot_SpellBook_Close_Blend")
 
 func _raycast_is_within_cell(hit_position) -> bool:
 	return abs(hit_position.x - position.x) <= MapUtility.CELL_SIZE / 2 && \

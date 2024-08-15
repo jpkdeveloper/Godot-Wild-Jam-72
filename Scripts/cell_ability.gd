@@ -24,11 +24,6 @@ func _ready() -> void:
 func init_ability(facing_dir: MapUtility.Direction, cell: Vector3i, primary_cast: bool) -> void:
 	super(facing_dir, cell, primary_cast)
 
-	look_at(MapUtility.direction_vectors[starting_dir])
-	global_position = GameManager.current_level.grid.grid_index_to_world_position(starting_cell)
-	primary_particles = PrefabManager.try_get_particle_prefab(primary_particles_prefab)
-	get_tree().get_root().add_child(primary_particles)
-
 	if(persists):
 		duration = duration + Time.get_unix_time_from_system()
 
@@ -42,6 +37,8 @@ func init_ability(facing_dir: MapUtility.Direction, cell: Vector3i, primary_cast
 	enabled = true
 
 func _single_area_behaviour():
+	look_at(MapUtility.direction_vectors[starting_dir])
+	global_position = GameManager.current_level.grid.grid_index_to_world_position(starting_cell)
 	pass
 
 func _cross_area_behaviour():
@@ -51,7 +48,8 @@ func _line_area_behaviour():
 	pass
 
 func _apply_hits():
-	var hits: Array[Node3D] = hitbox.Aget_overlapping_bodies()
+	pass
+	#var hits: Array[Node3D] = hitbox.get_overlapping_bodies()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:

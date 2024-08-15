@@ -51,28 +51,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2.5)
 mesh_test = ExtResource("3_w3iua")
 
 [node name="Skeleton3D" parent="Player/Visuals/Model/Rig" index="1"]
-bones/1/position = Vector3(-3.87252e-22, 0.383169, 1.30324e-15)
-bones/12/rotation = Quaternion(-0.290027, 0.5177, 0.704104, 0.390011)
-bones/21/rotation = Quaternion(0.989355, 0.0838169, 0.0788885, 0.0890426)
-bones/22/rotation = Quaternion(0.400696, 6.46369e-08, -2.66008e-07, 0.916211)
-bones/23/rotation = Quaternion(-0.624495, -0.200469, 0.0778007, 0.750843)
-bones/25/rotation = Quaternion(0.991152, -0.0335215, 0.0297431, 0.12494)
-bones/26/rotation = Quaternion(0.444245, -6.70222e-08, 3.13799e-07, 0.895905)
-bones/27/rotation = Quaternion(-0.650279, 0.112367, -0.0238654, 0.75096)
-bones/44/position = Vector3(0.520841, 0.772817, -0.0576374)
-bones/46/position = Vector3(-0.510844, 0.772817, 0.0597369)
+bones/1/position = Vector3(-3.8364e-22, 0.391108, 1.16148e-15)
+bones/12/rotation = Quaternion(-0.291091, 0.519948, 0.702399, 0.389302)
+bones/21/rotation = Quaternion(0.993338, 0.0833386, 0.074699, 0.0274802)
+bones/22/rotation = Quaternion(0.238661, 7.18592e-08, -1.69009e-07, 0.971103)
+bones/23/rotation = Quaternion(-0.539946, -0.208154, 0.0502527, 0.814005)
+bones/25/rotation = Quaternion(0.996489, -0.0301382, 0.0312038, 0.0716059)
+bones/26/rotation = Quaternion(0.306321, -7.10218e-08, 2.13996e-07, 0.951928)
+bones/27/rotation = Quaternion(-0.576225, 0.11428, -0.0113333, 0.809182)
+bones/44/position = Vector3(0.520841, 0.780017, -0.0576374)
+bones/46/position = Vector3(-0.510844, 0.780017, 0.0597369)
 
 [node name="2H_Staff" parent="Player/Visuals/Model/Rig/Skeleton3D" index="0"]
-transform = Transform3D(0.0960939, -0.711833, 0.053566, -0.518512, -0.106751, -0.488425, 0.490633, 0.0266006, -0.52667, -0.546285, 0.866555, 0.52339)
+transform = Transform3D(0.0960943, -0.711833, 0.0535658, -0.515462, -0.106584, -0.491678, 0.493835, 0.0272617, -0.523634, -0.546284, 0.877696, 0.524693)
 
 [node name="Mage_Hat" parent="Player/Visuals/Model/Rig/Skeleton3D" index="1"]
-transform = Transform3D(0.99972, -0.00612019, 0.0228409, -4.65081e-10, 0.965926, 0.258819, -0.0236466, -0.258746, 0.965656, -5.22592e-09, 1.76161, -1.1942e-07)
+transform = Transform3D(0.99972, -0.00612019, 0.0228409, -4.65081e-10, 0.965926, 0.258819, -0.0236466, -0.258746, 0.965656, -5.22592e-09, 1.76955, -1.19556e-07)
 
 [node name="Mage_Cape" parent="Player/Visuals/Model/Rig/Skeleton3D" index="2"]
-transform = Transform3D(0.996275, -1.53083e-08, 0.0862354, 2.24597e-09, 1, 1.5157e-07, -0.0862354, -1.50812e-07, 0.996275, -1.20105e-08, 1.19338, -1.24213e-07)
+transform = Transform3D(0.996275, -1.53083e-08, 0.0862354, 2.24597e-09, 1, 1.5157e-07, -0.0862354, -1.50812e-07, 0.996275, -1.20105e-08, 1.20132, -1.24349e-07)
 
 [node name="Runes" parent="Player/Visuals/Model/Rig/Skeleton3D" index="3"]
-transform = Transform3D(-0.359451, 0.928962, -0.0884565, 0.495854, 0.109838, -0.861432, -0.790522, -0.353504, -0.500111, 0.265425, 1.31977, 0.688982)
+transform = Transform3D(-0.359451, 0.928962, -0.0884565, 0.495854, 0.109838, -0.861432, -0.790522, -0.353504, -0.500111, 0.265425, 1.32771, 0.688982)
 
 [node name="Grid" type="Node" parent="." node_paths=PackedStringArray("_grid_map_floor", "_grid_map_boundary_x", "_grid_map_boundary_z")]
 script = ExtResource("11_fbo5k")

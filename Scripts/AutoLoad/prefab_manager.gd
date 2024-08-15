@@ -4,18 +4,37 @@ extends Node
 
 var _door_dict: Dictionary = {}
 var _particle_dict: Dictionary = {}
+var _ability_dict: Dictionary = {}
 
-@export var jail_door_locked: PackedScene
-@export var jail_door_unlocked: PackedScene
-@export var wooden_door_locked: PackedScene
-@export var wooden_door_unlocked: PackedScene
+@export var _jail_door_locked: PackedScene
+@export var _jail_door_unlocked: PackedScene
+@export var _wooden_door_locked: PackedScene
+@export var _wooden_door_unlocked: PackedScene
+
+@export var _spark_particle: PackedScene
+@export var _spark_ability: PackedScene
 
 func _ready():
 	_door_dict = {
-		"Jail_Door_Locked": jail_door_locked,
-		"Jail_Door_Unlocked": jail_door_unlocked,
-		"Wooden_Door_Locked": wooden_door_locked,
-		"Wooden_Door_Unlocked": wooden_door_unlocked
+		"Jail_Door_Locked": _jail_door_locked,
+		"Jail_Door_Unlocked": _jail_door_unlocked,
+		"Wooden_Door_Locked": _wooden_door_locked,
+		"Wooden_Door_Unlocked": _wooden_door_unlocked
+	}
+
+	_particle_dict = {
+		"Torch_Light_Particle": _jail_door_locked,
+		"Cast_Light_Particle": _jail_door_locked,
+		"Spark_Particle": _spark_particle,
+		"Chilling_Touch_Particle": _jail_door_locked,
+		"Minor_Heal_Particle": _jail_door_locked,
+		"Conjure_Water_Particle": _jail_door_locked,
+		"Gust_Particle": _jail_door_locked,
+		"Shocking_Touch_Particle": _jail_door_locked
+	}
+
+	_ability_dict = {
+		"Spark_Ability": _spark_ability,
 	}
 
 func try_get_door_prefab(prefab_string: String) -> Door:
@@ -25,6 +44,7 @@ func try_get_door_prefab(prefab_string: String) -> Door:
 		door_obj = door_scene.instantiate() as Door
 		return door_obj
 	else:
+		push_error(prefab_string, " is not a valid door prefab")
 		return null
 
 func try_get_particle_prefab(prefab_string: String) -> Particle:
@@ -34,4 +54,15 @@ func try_get_particle_prefab(prefab_string: String) -> Particle:
 			particle_obj = particle_scene.instantiate() as Particle
 			return particle_obj
 		else:
+			push_error(prefab_string, " is not a valid particle prefab")
+			return null
+
+func try_get_ability_prefab(prefab_string: String) -> Ability:
+		if(_ability_dict.has(prefab_string)):
+			var ability_scene: PackedScene = _ability_dict[prefab_string]
+			var ability_obj: Ability
+			ability_obj = ability_scene.instantiate() as Ability
+			return ability_obj
+		else:
+			push_error(prefab_string, " is not a valid ability prefab")
 			return null

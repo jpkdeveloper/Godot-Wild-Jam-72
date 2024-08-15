@@ -1,12 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://wv4igfbmoii6"]
+[gd_scene load_steps=5 format=3 uid="uid://wv4igfbmoii6"]
 
 [ext_resource type="Script" path="res://Scripts/AutoLoad/prefab_manager.gd" id="1_ydp4d"]
 [ext_resource type="PackedScene" uid="uid://fr16k2jweu08" path="res://Prefabs/Interactables/jail_door_interactable.tscn" id="2_txlce"]
-[ext_resource type="PackedScene" uid="uid://my74lcw2ya4" path="res://Prefabs/Interactables/wooden_door_interactable.tscn" id="3_rowlf"]
+[ext_resource type="PackedScene" uid="uid://8ycrn6rhab8i" path="res://Prefabs/Particles/spark_particle.tscn" id="3_hmbe1"]
+[ext_resource type="PackedScene" uid="uid://da1rm7ww8itny" path="res://Prefabs/Abilities/spark_ability.tscn" id="4_rudjw"]
 
 [node name="PrefabManager" type="Node"]
 script = ExtResource("1_ydp4d")
-jail_door_locked = ExtResource("2_txlce")
-jail_door_unlocked = ExtResource("2_txlce")
-wooden_door_locked = ExtResource("3_rowlf")
-wooden_door_unlocked = ExtResource("3_rowlf")
+_jail_door_locked = ExtResource("2_txlce")
+_jail_door_unlocked = ExtResource("2_txlce")
+_wooden_door_locked = ExtResource("2_txlce")
+_wooden_door_unlocked = ExtResource("2_txlce")
+_spark_particle = ExtResource("3_hmbe1")
+_spark_ability = ExtResource("4_rudjw")

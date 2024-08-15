@@ -1,0 +1,57 @@
+[gd_scene load_steps=13 format=3 uid="uid://8ycrn6rhab8i"]
+
+[ext_resource type="Material" uid="uid://66hn5dtkkubx" path="res://Resources/Materials/spark_material.tres" id="1_c542a"]
+[ext_resource type="Script" path="res://Scripts/particle.gd" id="2_jesyr"]
+
+[sub_resource type="Curve" id="Curve_adkp7"]
+_data = [Vector2(0.00806452, 0.989011), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_53yxh"]
+curve = SubResource("Curve_adkp7")
+
+[sub_resource type="Gradient" id="Gradient_tbnmn"]
+offsets = PackedFloat32Array(0, 0.813636)
+colors = PackedColorArray(0.784314, 0, 0, 1, 1, 0.728577, 0.221798, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sdcbj"]
+gradient = SubResource("Gradient_tbnmn")
+
+[sub_resource type="Curve" id="Curve_tifdw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_we5kd"]
+curve = SubResource("Curve_tifdw")
+
+[sub_resource type="Curve" id="Curve_6uaxi"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.164835), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vix0n"]
+curve = SubResource("Curve_6uaxi")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dvpcr"]
+spread = 0.0
+radial_velocity_min = -2.23517e-05
+radial_velocity_max = 9.99998
+scale_curve = SubResource("CurveTexture_vix0n")
+color_ramp = SubResource("GradientTexture1D_sdcbj")
+alpha_curve = SubResource("CurveTexture_53yxh")
+emission_curve = SubResource("CurveTexture_we5kd")
+turbulence_noise_speed_random = 4.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_q8w5i"]
+material = ExtResource("1_c542a")
+size = Vector2(0.5, 0.5)
+
+[node name="SparkParticle" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+amount = 100
+lifetime = 0.75
+explosiveness = 1.0
+randomness = 0.25
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_dvpcr")
+draw_pass_1 = SubResource("QuadMesh_q8w5i")
+script = ExtResource("2_jesyr")
