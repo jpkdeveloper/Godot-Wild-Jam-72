@@ -33,6 +33,7 @@ func init_grid() -> void:
 		var cell_mesh_name: String = boundary_x_mesh_library.get_item_name(cell_mesh_index)
 		var cell_mesh_transform: Transform3D = boundary_x_mesh_library.get_item_mesh_transform(cell_mesh_index)
 		var door_prefab: Door = PrefabManager.try_get_door_prefab(cell_mesh_name)
+		add_child(door_prefab)
 		if(door_prefab != null):
 			door_prefab.init(grid_dict[index], Door.DoorAxis.x)
 			grid_dict[index].x_door = door_prefab
@@ -52,6 +53,7 @@ func init_grid() -> void:
 		var cell_mesh_name: String = boundary_z_mesh_library.get_item_name(cell_mesh_index)
 		var cell_mesh_transform: Transform3D = boundary_z_mesh_library.get_item_mesh_transform(cell_mesh_index)
 		var door_prefab: Door = PrefabManager.try_get_door_prefab(cell_mesh_name)
+		add_child(door_prefab)
 		if(door_prefab != null):
 			door_prefab.init(grid_dict[index], Door.DoorAxis.z)
 			grid_dict[index].z_door = door_prefab
@@ -91,16 +93,12 @@ func grid_index_to_world_position(grid_position: Vector3i) -> Vector3:
 		(grid_position.z * MapUtility.CELL_SIZE) + MapUtility.CELL_CENTER_OFFSET
 	)
 
-func get_floor_index_from_world_pos(world_pos: Vector3) -> Vector3i:
-	world_pos = Vector3(world_pos.x, 0, world_pos.z)
-	return _grid_map_floor.local_to_map(world_pos);
-
 func get_next_index_from_dir(current_index: Vector3i, dir: MapUtility.Direction) -> Vector3i:
-	var index_offset: Vector3i = _get_index_offset_from_dir(dir)
+	var index_offset: Vector3i = get_index_offset_from_dir(dir)
 	return current_index + index_offset
 
 func check_boundary_from_dir(current_index: Vector3i, dir: MapUtility.Direction) -> bool:
-	var index_offset: Vector3i = _get_boundary_index_offset_from_dir(dir)
+	var index_offset: Vector3i = get_boundary_index_offset_from_dir(dir)
 	var grid_cell: GridCell = grid_dict.get(current_index + index_offset, null)
 
 	if(grid_cell == null):
@@ -114,13 +112,13 @@ func check_boundary_from_dir(current_index: Vector3i, dir: MapUtility.Direction)
 			return true
 	return false
 
-func _get_boundary_index_offset_from_dir(dir: MapUtility.Direction) -> Vector3i:
+func get_boundary_index_offset_from_dir(dir: MapUtility.Direction) -> Vector3i:
 	if(dir == MapUtility.Direction.North || dir == MapUtility.Direction.West):
 		return Vector3.ZERO
 	else:
 		return MapUtility.direction_vectors[dir]
 
-func _get_index_offset_from_dir(dir: MapUtility.Direction) -> Vector3:
+func get_index_offset_from_dir(dir: MapUtility.Direction) -> Vector3:
 	return MapUtility.direction_vectors[dir]
 
 func get_pathfinding_point_id(cell_idx: Vector3i):

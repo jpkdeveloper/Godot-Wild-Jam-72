@@ -1,5 +1,5 @@
 class_name Player
-extends CharacterBody3D
+extends Entity
 
 const MOUSE_SENSITIVITY = 0.05
 const SPEED = 13.0
@@ -164,17 +164,20 @@ func _try_raycast() -> Dictionary:
 				var rune: Rune = result.collider as Rune
 				rune.toggle_rune()
 			elif(result.collider is Staff):
-				var staff: Staff = result.collider as Staff
-				if(staff == self.staff && staff.try_cast_spell()):
-					var state_machine: AnimationNodeStateMachinePlayback
-					if(spellbook_enabled):
-						state_machine = animation_tree["parameters/SpellBook_Enabled_FSM/playback"]
-						state_machine.travel("Shoot_SpellBook_Open_Blend")
-					else:
-						state_machine = animation_tree["parameters/SpellBook_Disabled_FSM/playback"]
-						state_machine.travel("Shoot_SpellBook_Close_Blend")
+				if(staff == self.staff):
+					_cast_ability()
 
 	return result
+
+func _cast_ability() -> void:
+	if(staff.try_cast_spell(self, current_grid_location, facing_dir, spellbook.get_active_rune_mask())):
+		var state_machine: AnimationNodeStateMachinePlayback
+		if(spellbook_enabled):
+			state_machine = animation_tree["parameters/SpellBook_Enabled_FSM/playback"]
+			state_machine.travel("Shoot_SpellBook_Open_Blend")
+		else:
+			state_machine = animation_tree["parameters/SpellBook_Disabled_FSM/playback"]
+			state_machine.travel("Shoot_SpellBook_Close_Blend")
 
 func _raycast_is_within_cell(hit_position) -> bool:
 	return abs(hit_position.x - position.x) <= MapUtility.CELL_SIZE / 2 && \

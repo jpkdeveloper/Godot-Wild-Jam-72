@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://p0usbonoodb"]
+
+[ext_resource type="Script" path="res://Scripts/Ability/cell_ability.gd" id="1_svi8m"]
+[ext_resource type="PackedScene" uid="uid://chylmf4lebfpx" path="res://Prefabs/Particles/sap_particle.tscn" id="2_7p1v1"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gltif"]
+
+[node name="SapAbility" type="CharacterBody3D" node_paths=PackedStringArray("_hitbox", "_primary_particles")]
+collision_layer = 524288
+collision_mask = 0
+script = ExtResource("1_svi8m")
+_hitbox = NodePath("Hitbox")
+_primary_particles = NodePath("SapParticle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_gltif")
+
+[node name="Hitbox" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+shape = SubResource("SphereShape3D_gltif")
+
+[node name="SapParticle" parent="." instance=ExtResource("2_7p1v1")]
