@@ -85,19 +85,69 @@ var stunned: bool:
 			+ Time.get_unix_time_from_system()
 		_update_move_speed()
 
+var _hasted_duration: float = 0
+var _hasted: bool = false
+var hasted: bool:
+	get:
+		return _hasted
+	set(value):
+		_hasted = value
+		if(value == true):
+			_hasted_duration = EffectUtility.HASTED_DURATION \
+			+ Time.get_unix_time_from_system()
+		_update_move_speed()
+
+var _cloaked_duration: float = 0
+var _cloaked: bool = false
+var cloaked: bool:
+	get:
+		return _cloaked
+	set(value):
+		_cloaked = value
+		if(value == true):
+			_cloaked_duration = EffectUtility.CLOAKED_DURATION \
+			+ Time.get_unix_time_from_system()
+
+var _rejuvenating_duration: float = 0
+var _rejuvenating_interval_duration: float = 0
+var _rejuvenating: bool = false
+var rejuvenating: bool:
+	get:
+		return _rejuvenating
+	set(value):
+		if(value == true):
+			_rejuvenating_duration = EffectUtility.REJUVENATING_DURATION \
+			+ Time.get_unix_time_from_system()
+		if(_rejuvenating == false):
+			_rejuvenating_interval_duration = EffectUtility.REJUVENATING_DURATION \
+			+ Time.get_unix_time_from_system()
+		_rejuvenating = value
+
+var _intengible_duration: float = 0
+var _intengible: bool = false
+var intengible: bool:
+	get:
+		return _intengible
+	set(value):
+		_intengible = value
+		if(value == true):
+			_intengible_duration = EffectUtility.INTANGIBLE_DURATION \
+			+ Time.get_unix_time_from_system()
+
 var _max_health: int
 var _current_health: int
 
 func get_current_health() -> int:
 	return _current_health
 
-func get_current_mana() -> int:
-	return _current_mana
-
 func add_health(amount: int):
 	_current_health += amount
 	if(_current_health > _max_health):
 		_current_health = _max_health
+
+func add_max_health(amount: int):
+	_max_health += amount
+	_current_health += amount
 
 func reduce_health(amount: int):
 	_current_health -= amount
@@ -108,10 +158,17 @@ func reduce_health(amount: int):
 var _max_mana: int
 var _current_mana: int
 
+func get_current_mana() -> int:
+	return _current_mana
+
 func add_mana(amount: int):
 	_current_mana += amount
 	if(_current_mana > _max_mana):
 		_current_mana = _max_mana
+
+func add_max_mana(amount: int):
+	_max_mana += amount
+	_current_mana += amount
 
 func reduce_mana(amount: int):
 	_current_mana -= amount
@@ -127,7 +184,12 @@ func _update_move_speed():
 	var new_movespeed: float = _default_move_speed
 	if(_stunned || _frozen):
 		new_movespeed = 0
-	elif(_chilled):
+		return
+
+	if(_hasted):
+		new_movespeed += (new_movespeed * EffectUtility.HASTED_INCREASE_PERCENT)
+
+	if(_chilled):
 		new_movespeed += -(new_movespeed * EffectUtility.CHILL_SLOW_PERCENT)
 
 func _resolve_effect_durations():
@@ -157,4 +219,20 @@ func _resolve_effect_durations():
 	if(stunned):
 		if(_stunned_duration < Time.get_unix_time_from_system()):
 			stunned = false
+	if(hasted):
+		if(_hasted_duration < Time.get_unix_time_from_system()):
+			hasted = false
+	if(cloaked):
+		if(_cloaked_duration < Time.get_unix_time_from_system()):
+			cloaked = false
+	if(rejuvenating):
+		if(_rejuvenating_duration < Time.get_unix_time_from_system()):
+			rejuvenating = false
+		elif(_rejuvenating_interval_duration > Time.get_unix_time_from_system()):
+			add_health(EffectUtility.REJUVENATING_AMOUNT)
+			_rejuvenating_interval_duration = EffectUtility.REJUVENATING_DURATION \
+			+ Time.get_unix_time_from_system()
+	if(intengible):
+		if(_intengible_duration < Time.get_unix_time_from_system()):
+			intengible = false
 	pass
