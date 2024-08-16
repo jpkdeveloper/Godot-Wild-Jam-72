@@ -9,7 +9,12 @@ var spell_combinations = {
 	Rune.RuneType.Dagaz | Rune.RuneType.Laguz : "Conjure_Water_Ability",
 }
 
-func try_cast_spell(cell: Vector3i, direction: MapUtility.Direction, rune_mask: int) -> bool:
+func try_cast_spell(
+	entity: Entity,
+	cell: Vector3i,
+	direction: MapUtility.Direction,
+	rune_mask: int) -> bool:
+
 	if(spell_combinations.has(rune_mask)):
 
 		'''
@@ -25,7 +30,7 @@ func try_cast_spell(cell: Vector3i, direction: MapUtility.Direction, rune_mask: 
 		get_tree().get_root().add_child(ability)
 		print("CELL IS: ", cell)
 		print("direction IS: ", direction)
-		ability.init_ability(direction, cell, true)
+		ability.init_ability(entity, direction, cell, true)
 
 		return true
 	return false

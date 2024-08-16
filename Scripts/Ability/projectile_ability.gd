@@ -7,19 +7,23 @@ extends Ability
 
 var _has_reoccured:  = false
 
-var previous_hits = {}
+var _previous_hits = {}
 
 func _ready() -> void:
 	super()
 
-func init_ability(facing_dir: MapUtility.Direction, cell: Vector3i, primary_cast: bool) -> void:
-	super(facing_dir, cell, primary_cast)
+func init_ability(
+	entity: Entity,
+	facing_dir: MapUtility.Direction,
+	cell: Vector3i,
+	primary_cast: bool) -> void:
+	super(entity, facing_dir, cell, primary_cast)
 	_duration = _duration + Time.get_unix_time_from_system()
 
-	look_at(MapUtility.direction_vectors[starting_dir])
-	global_position = GameManager.current_level.grid.grid_index_to_world_position(starting_cell)
+	look_at(MapUtility.direction_vectors[_starting_dir])
+	global_position = GameManager.current_level.grid.grid_index_to_world_position(_starting_cell)
 	global_position.y = MapUtility.CELL_CENTER_OFFSET
-	enabled = true
+	_enabled = true
 
 
 
@@ -29,7 +33,7 @@ func _check_hits():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if(!enabled):
+	if(!_enabled):
 		return
 
 	if(_duration < Time.get_unix_time_from_system()):
@@ -38,6 +42,6 @@ func _physics_process(delta: float) -> void:
 
 	velocity = _speed * -global_basis.z
 	move_and_slide()
-	primary_particles.update_orientation(global_position, -global_basis.z)
+	_primary_particles.update_orientation(global_position, -global_basis.z)
 
 	_check_hits()

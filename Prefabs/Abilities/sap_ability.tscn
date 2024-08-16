@@ -5,10 +5,12 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_gltif"]
 
-[node name="SapAbility" type="CharacterBody3D" node_paths=PackedStringArray("hitbox", "primary_particles")]
+[node name="SapAbility" type="CharacterBody3D" node_paths=PackedStringArray("_hitbox", "_primary_particles")]
+collision_layer = 524288
+collision_mask = 0
 script = ExtResource("1_svi8m")
-hitbox = NodePath("Hitbox")
-primary_particles = NodePath("Hitbox/SapParticle")
+_hitbox = NodePath("Hitbox")
+_primary_particles = NodePath("SapParticle")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("SphereShape3D_gltif")
@@ -18,4 +20,4 @@ shape = SubResource("SphereShape3D_gltif")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
 shape = SubResource("SphereShape3D_gltif")
 
-[node name="SapParticle" parent="Hitbox" instance=ExtResource("2_7p1v1")]
+[node name="SapParticle" parent="." instance=ExtResource("2_7p1v1")]

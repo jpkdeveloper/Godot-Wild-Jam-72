@@ -170,7 +170,7 @@ func _try_raycast() -> Dictionary:
 	return result
 
 func _cast_ability() -> void:
-	if(staff.try_cast_spell(current_grid_location, facing_dir, spellbook.get_active_rune_mask())):
+	if(staff.try_cast_spell(self, current_grid_location, facing_dir, spellbook.get_active_rune_mask())):
 		var state_machine: AnimationNodeStateMachinePlayback
 		if(spellbook_enabled):
 			state_machine = animation_tree["parameters/SpellBook_Enabled_FSM/playback"]

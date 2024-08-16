@@ -84,6 +84,18 @@ Toggle_SpellBook={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="Wall"
+3d_physics/layer_2="Door"
+3d_physics/layer_3="Blockade"
+3d_physics/layer_12="Player"
+3d_physics/layer_13="Enemy"
+3d_physics/layer_20="Ability"
+3d_physics/layer_21="Item"
+3d_physics/layer_22="SpellBook"
+3d_physics/layer_23="Staff"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

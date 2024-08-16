@@ -7,38 +7,42 @@ enum Area {
 	Line = 2,
 }
 
-@export var area_type: Area
+@export var _area_type: Area
 
 @export_group("Cell Persistence")
-@export var persists: bool = false
-@export var duration: float = 0
-@export var tick_interval: float = 0
+@export var _persists: bool = false
+@export var _duration: float = 0
+@export var _tick_interval: float = 0
 
-var current_duration: float = 0
-var tick_cooldown: float = 0
-var has_reoccured:  = false
+var _current_duration: float = 0
+var _tick_cooldown: float = 0
+var _has_reoccured:  = false
 
 func _ready() -> void:
 	super()
 
-func init_ability(facing_dir: MapUtility.Direction, cell: Vector3i, primary_cast: bool) -> void:
-	super(facing_dir, cell, primary_cast)
+func init_ability(
+	entity: Entity,
+	facing_dir: MapUtility.Direction,
+	cell: Vector3i,
+	primary_cast: bool) -> void:
+	super(entity, facing_dir, cell, primary_cast)
 
-	if(persists):
-		duration = duration + Time.get_unix_time_from_system()
+	if(_persists):
+		_duration += Time.get_unix_time_from_system()
 
-	if(!primary_cast || area_type == Area.Single):
+	if(!primary_cast || _area_type == Area.Single):
 		_single_area_behaviour()
-	elif(area_type == Area.Cross):
+	elif(_area_type == Area.Cross):
 		_cross_area_behaviour()
 	else:
 		_line_area_behaviour()
 
-	enabled = true
+	_enabled = true
 
 func _single_area_behaviour():
-	look_at(MapUtility.direction_vectors[starting_dir])
-	global_position = GameManager.current_level.grid.grid_index_to_world_position(starting_cell)
+	look_at(MapUtility.direction_vectors[_starting_dir])
+	global_position = GameManager.current_level.grid.grid_index_to_world_position(_starting_cell)
 	global_position.y = MapUtility.CELL_CENTER_OFFSET
 	pass
 
@@ -54,16 +58,16 @@ func _apply_hits():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if(!enabled):
+	if(!_enabled):
 		return
 
-	if(persists):
-		if(duration < Time.get_unix_time_from_system()):
+	if(_persists):
+		if(_duration < Time.get_unix_time_from_system()):
 			_destroy()
 			return
 
-		elif(tick_cooldown < Time.get_unix_time_from_system()):
-			tick_cooldown = tick_interval + Time.get_unix_time_from_system()
+		elif(_tick_cooldown < Time.get_unix_time_from_system()):
+			_tick_cooldown = _tick_interval + Time.get_unix_time_from_system()
 			_apply_hits()
 
 	else:
