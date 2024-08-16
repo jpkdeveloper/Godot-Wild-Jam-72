@@ -7,7 +7,7 @@ extends Ability
 
 var _has_reoccured:  = false
 
-var _previous_hits = {}
+var _previous_hits: Array[Entity]
 
 func _ready() -> void:
 	super()
@@ -28,8 +28,16 @@ func init_ability(
 
 
 func _check_hits():
-	pass
-	#var hits: Array[Node3D] = hitbox.get_overlapping_bodies()
+	var hits: Array[Node3D] = _hitbox.get_overlapping_bodies()
+	if(hits != null && hits.size() > 0):
+		for hit in hits:
+			if(hit is Entity && !_previous_hits.has(hit)):
+				hit.reduce_health(_damage)
+				hit.set_effect(effect_type_set)
+				hit.unset_effect(effect_type_unset)
+				_entity.add_mana(_mana_drain)
+				_previous_hits.append(hit)
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:

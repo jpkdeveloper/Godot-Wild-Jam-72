@@ -4,6 +4,7 @@ extends Node
 
 enum EffectType
 {
+	None,
 	Burning,
 	Poisoned,
 	Drenched,

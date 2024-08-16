@@ -71,7 +71,6 @@ var frozen: bool:
 		if(value == true):
 			_chilled_duration = EffectUtility.FROZEN_DURATION \
 			+ Time.get_unix_time_from_system()
-		_update_move_speed()
 
 var _stunned_duration: float = 0
 var _stunned: bool = false
@@ -83,7 +82,6 @@ var stunned: bool:
 		if(value == true):
 			_stunned_duration = EffectUtility.STUN_DURATION \
 			+ Time.get_unix_time_from_system()
-		_update_move_speed()
 
 var _hasted_duration: float = 0
 var _hasted: bool = false
@@ -122,17 +120,6 @@ var rejuvenating: bool:
 			_rejuvenating_interval_duration = EffectUtility.REJUVENATING_DURATION \
 			+ Time.get_unix_time_from_system()
 		_rejuvenating = value
-
-var _intengible_duration: float = 0
-var _intengible: bool = false
-var intengible: bool:
-	get:
-		return _intengible
-	set(value):
-		_intengible = value
-		if(value == true):
-			_intengible_duration = EffectUtility.INTANGIBLE_DURATION \
-			+ Time.get_unix_time_from_system()
 
 var _max_health: int
 var _current_health: int
@@ -192,6 +179,66 @@ func _update_move_speed():
 	if(_chilled):
 		new_movespeed += -(new_movespeed * EffectUtility.CHILL_SLOW_PERCENT)
 
+func set_effect(effect: EffectUtility.EffectType):
+	match effect:
+		EffectUtility.BURNING:
+			if(frozen || chilled || drenched):
+				frozen = false
+				chilled = false
+				return
+			else:
+				burning = true
+		EffectUtility.POISONED:
+			if(rejuvenating):
+				return
+			else:
+				poisoned = true
+		EffectUtility.DRENCHED:
+			drenched = true
+			burning = false
+		EffectUtility.CHILLED:
+			burning = false
+			if(drenched):
+				frozen = true
+				return
+			else:
+				chilled = true
+		EffectUtility.FROZEN:
+			frozen = true
+			chilled = false
+			drenched = false
+			burning = false
+		EffectUtility.STUNNED:
+			stunned = true
+		EffectUtility.HASTED:
+			hasted = true
+		EffectUtility.CLOAKED:
+			cloaked = true
+		EffectUtility.REJUVENATING:
+			poisoned = false
+			rejuvenating = true
+
+func remove_effect(effect: EffectUtility.EffectType):
+	match effect:
+		EffectUtility.BURNING:
+			burning = false
+		EffectUtility.POISONED:
+			poisoned = false
+		EffectUtility.DRENCHED:
+			drenched = false
+		EffectUtility.CHILLED:
+			chilled = false
+		EffectUtility.FROZEN:
+			frozen = false
+		EffectUtility.STUNNED:
+			stunned = false
+		EffectUtility.HASTED:
+			hasted = false
+		EffectUtility.CLOAKED:
+			cloaked = false
+		EffectUtility.REJUVENATING:
+			rejuvenating = false
+
 func _resolve_effect_durations():
 	if(burning):
 		if(_burning_duration < Time.get_unix_time_from_system()):
@@ -232,7 +279,3 @@ func _resolve_effect_durations():
 			add_health(EffectUtility.REJUVENATING_AMOUNT)
 			_rejuvenating_interval_duration = EffectUtility.REJUVENATING_DURATION \
 			+ Time.get_unix_time_from_system()
-	if(intengible):
-		if(_intengible_duration < Time.get_unix_time_from_system()):
-			intengible = false
-	pass

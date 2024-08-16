@@ -50,25 +50,25 @@ func try_get_door_prefab(prefab_string: String) -> Door:
 		door_obj = door_scene.instantiate() as Door
 		return door_obj
 	else:
-		push_error(prefab_string, " is not a valid door prefab")
+		#push_error(prefab_string, " is not a valid door prefab")
 		return null
 
 func try_get_particle_prefab(prefab_string: String) -> Particle:
-		if(_particle_dict.has(prefab_string)):
-			var particle_scene: PackedScene = _particle_dict[prefab_string]
-			var particle_obj: Particle
-			particle_obj = particle_scene.instantiate() as Particle
-			return particle_obj
-		else:
-			push_error(prefab_string, " is not a valid particle prefab")
-			return null
+	if(_particle_dict.has(prefab_string)):
+		var particle_scene: PackedScene = _particle_dict[prefab_string]
+		var particle_obj: Particle
+		particle_obj = particle_scene.instantiate() as Particle
+		return particle_obj
+	else:
+		#push_error(prefab_string, " is not a valid particle prefab")
+		return null
 
 func try_get_ability_prefab(prefab_string: String) -> Ability:
-		if(_ability_dict.has(prefab_string)):
-			var ability_scene: PackedScene = _ability_dict[prefab_string]
-			var ability_obj: Ability
-			ability_obj = ability_scene.instantiate() as Ability
-			return ability_obj
-		else:
-			push_error(prefab_string, " is not a valid ability prefab")
-			return null
+	if(_ability_dict.has(prefab_string)):
+		var ability_scene: PackedScene = _ability_dict[prefab_string]
+		var ability_obj: Ability
+		ability_obj = ability_scene.instantiate() as Ability
+		return ability_obj
+	else:
+		push_error(prefab_string, " is not a valid ability prefab")
+		return null

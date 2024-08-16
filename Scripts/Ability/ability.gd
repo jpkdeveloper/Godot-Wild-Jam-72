@@ -5,11 +5,16 @@ enum CastPoint {
 	Forward,
 	Self,
 }
+
 @export var _hitbox: Area3D
 
 @export_group("Variables")
 @export var _cast_point: CastPoint = CastPoint.Forward
+@export var _mana_cost: int = 1
 @export var _damage: int = 1
+@export var _mana_drain: int = 1
+@export var effect_type_set: EffectUtility.EffectType
+@export var effect_type_unset: EffectUtility.EffectType
 
 @export_group("Particles")
 @export var _primary_particles: Particle

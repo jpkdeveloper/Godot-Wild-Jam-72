@@ -33,8 +33,8 @@ func init_grid() -> void:
 		var cell_mesh_name: String = boundary_x_mesh_library.get_item_name(cell_mesh_index)
 		var cell_mesh_transform: Transform3D = boundary_x_mesh_library.get_item_mesh_transform(cell_mesh_index)
 		var door_prefab: Door = PrefabManager.try_get_door_prefab(cell_mesh_name)
-		add_child(door_prefab)
 		if(door_prefab != null):
+			add_child(door_prefab)
 			door_prefab.init(grid_dict[index], Door.DoorAxis.x)
 			grid_dict[index].x_door = door_prefab
 			door_prefab.transform = cell_mesh_transform
@@ -53,8 +53,8 @@ func init_grid() -> void:
 		var cell_mesh_name: String = boundary_z_mesh_library.get_item_name(cell_mesh_index)
 		var cell_mesh_transform: Transform3D = boundary_z_mesh_library.get_item_mesh_transform(cell_mesh_index)
 		var door_prefab: Door = PrefabManager.try_get_door_prefab(cell_mesh_name)
-		add_child(door_prefab)
 		if(door_prefab != null):
+			add_child(door_prefab)
 			door_prefab.init(grid_dict[index], Door.DoorAxis.z)
 			grid_dict[index].z_door = door_prefab
 			door_prefab.transform = cell_mesh_transform
