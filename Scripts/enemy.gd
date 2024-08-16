@@ -84,10 +84,11 @@ func _physics_process(delta):
 				movement_state = MovementState.Moving
 				#print("State: Moving")
 		else:
-		#
-		# TODO: Rotate over time
-		#
-			look_at(target_position, Vector3.UP, true)
+			if position != target_position and (position - target_position).normalized() != Vector3.UP:
+				#
+				# TODO: Rotate over time
+				#
+				look_at(target_position, Vector3.UP, true)
 			rotation_delay_remaining = ROTATION_DELAY_SECS
 
 	if movement_state == MovementState.Moving:
