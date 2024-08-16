@@ -13,8 +13,8 @@ curve = SubResource("Curve_adkp7")
 [sub_resource type="Gradient" id="Gradient_tbnmn"]
 interpolation_mode = 1
 interpolation_color_space = 2
-offsets = PackedFloat32Array(0.00914634, 0.417683, 0.722561)
-colors = PackedColorArray(0.338088, 0.116748, 0.440314, 1, 0.265679, 0.129902, 0.484571, 1, 0.364259, 0.0656691, 0.396678, 1)
+offsets = PackedFloat32Array(0.00914634, 0.417683, 0.729412)
+colors = PackedColorArray(0.207843, 0.192157, 0.482353, 0.835294, 0.0784314, 0.235294, 0.407843, 0.8, 0.0313726, 0.254902, 0.333333, 0.878431)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_sdcbj"]
 gradient = SubResource("Gradient_tbnmn")
@@ -27,29 +27,26 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_we5kd"]
 curve = SubResource("Curve_tifdw")
 
-[sub_resource type="Curve" id="Curve_2skr2"]
-_data = [Vector2(0.00280899, 0.0399343), 0.0, 0.0767277, 0, 0, Vector2(0.995833, 0.076923), 0.0, 0.0, 0, 0]
-point_count = 2
+[sub_resource type="Curve" id="Curve_jw1yq"]
+_data = [Vector2(0, 0.0101672), 0.0, 0.0767277, 0, 0, Vector2(0.508238, 0.0512879), 0.0, 0.0, 0, 0, Vector2(1, 0.00135565), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_dp5sq"]
-curve = SubResource("Curve_2skr2")
+curve = SubResource("Curve_jw1yq")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pom5j"]
-lifetime_randomness = 0.39
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g7iom"]
+lifetime_randomness = 0.54
+emission_shape_offset = Vector3(0, 2, 0)
 emission_shape = 1
-emission_sphere_radius = 3.0
+emission_sphere_radius = 2.5
 spread = 0.0
-angular_velocity_min = 280.0
+angular_velocity_min = -280.0
 angular_velocity_max = 280.0
-orbit_velocity_min = 9.49949e-08
-orbit_velocity_max = 1.621
-gravity = Vector3(0, 1, 0)
+gravity = Vector3(0, -15, 0)
 linear_accel_min = -2.0
 linear_accel_max = 2.0
-radial_accel_min = -77.59
-radial_accel_max = -17.24
-tangential_accel_min = 3.45
-tangential_accel_max = 3.45
+tangential_accel_min = -5.0
+tangential_accel_max = 5.0
 scale_min = 5.0
 scale_max = 5.0
 scale_curve = SubResource("CurveTexture_dp5sq")
@@ -60,19 +57,18 @@ hue_variation_min = -2.23517e-08
 hue_variation_max = 0.05
 turbulence_noise_speed_random = 4.0
 
-[sub_resource type="SphereMesh" id="SphereMesh_0dixr"]
+[sub_resource type="SphereMesh" id="SphereMesh_t07x5"]
 material = ExtResource("1_hd42v")
-radial_segments = 4
-rings = 1
+radius = 0.25
+height = 0.5
 
 [node name="ConjureWaterParticle" type="GPUParticles3D"]
-emitting = false
-amount = 80
-one_shot = true
-explosiveness = 0.09
-randomness = 0.41
+amount = 300
+lifetime = 1.03
+explosiveness = 0.05
+randomness = 0.62
 fixed_fps = 60
 collision_base_size = 0.0
-process_material = SubResource("ParticleProcessMaterial_pom5j")
-draw_pass_1 = SubResource("SphereMesh_0dixr")
+process_material = SubResource("ParticleProcessMaterial_g7iom")
+draw_pass_1 = SubResource("SphereMesh_t07x5")
 script = ExtResource("2_mrae1")

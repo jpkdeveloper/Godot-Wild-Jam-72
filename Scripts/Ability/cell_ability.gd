@@ -61,6 +61,7 @@ func _physics_process(delta: float) -> void:
 		if(duration < Time.get_unix_time_from_system()):
 			_destroy()
 			return
+
 		elif(tick_cooldown < Time.get_unix_time_from_system()):
 			tick_cooldown = tick_interval + Time.get_unix_time_from_system()
 			_apply_hits()

@@ -22,6 +22,7 @@ func destroy(linger_time: float, detach_pos: Vector3) -> void:
 	if(destroyed):
 		return
 
+	emitting = false
 	destroyed = true
 	enabled = false
 	await get_tree().create_timer(linger_time).timeout

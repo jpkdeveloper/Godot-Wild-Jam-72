@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://da1rm7ww8itny"]
 
-[ext_resource type="Script" path="res://Scripts/cell_ability.gd" id="1_ey5g7"]
+[ext_resource type="Script" path="res://Scripts/Ability/cell_ability.gd" id="1_ey5g7"]
 [ext_resource type="PackedScene" uid="uid://8ycrn6rhab8i" path="res://Prefabs/Particles/spark_particle.tscn" id="2_p6xnm"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_gltif"]

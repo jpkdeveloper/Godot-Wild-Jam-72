@@ -1,5 +1,5 @@
 class_name Player
-extends CharacterBody3D
+extends Entity
 
 const MOUSE_SENSITIVITY = 0.05
 const SPEED = 13.0
@@ -170,8 +170,7 @@ func _try_raycast() -> Dictionary:
 	return result
 
 func _cast_ability() -> void:
-	var forward_cell: Vector3i = current_grid_location + Vector3i(MapUtility.direction_vectors[facing_dir])
-	if(staff.try_cast_spell(forward_cell, facing_dir, spellbook.get_active_rune_mask())):
+	if(staff.try_cast_spell(current_grid_location, facing_dir, spellbook.get_active_rune_mask())):
 		var state_machine: AnimationNodeStateMachinePlayback
 		if(spellbook_enabled):
 			state_machine = animation_tree["parameters/SpellBook_Enabled_FSM/playback"]
