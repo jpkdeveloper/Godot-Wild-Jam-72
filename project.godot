@@ -21,6 +21,7 @@ MapUtility="*res://Scripts/AutoLoad/map_utility.gd"
 EffectUtility="*res://Scripts/AutoLoad/effect_utility.gd"
 PrefabManager="*res://Prefabs/AutoLoad/prefab_manager.tscn"
 GameManager="*res://Prefabs/AutoLoad/game_manager.tscn"
+DrawLine3D="*res://Scripts/AutoLoad/DrawLine3D.gd"
 
 [debug]
 
@@ -89,6 +90,7 @@ Toggle_SpellBook={
 3d_physics/layer_1="Wall"
 3d_physics/layer_2="Door"
 3d_physics/layer_3="Blockade"
+3d_physics/layer_4="Layer 4"
 3d_physics/layer_12="Player"
 3d_physics/layer_13="Enemy"
 3d_physics/layer_20="Ability"

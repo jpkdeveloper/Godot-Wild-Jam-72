@@ -9,6 +9,7 @@ const MOVEMENT_DELAY_SECS = 0.6
 const ROTATION_DELAY_SECS = 0.4
 const AGGRO_RANGE_SQUARES = 2
 const ATTACK_DELAY_SECS = 1
+const ENEMY_LAYER_BIT = 12
 
 enum MovementState {
 	None,
@@ -63,12 +64,31 @@ func _player_in_aggro_range() -> bool:
 	return current_grid_location.distance_to(player.current_grid_location) <= AGGRO_RANGE_SQUARES
 
 func _player_in_los() -> bool:
-	# TODO: Raycast from enemy to player
-	return true
+	var ray_length = 1000
+	var from = Vector3(position.x, 1, position.z)
+	var to = Vector3(player.position.x, 1, player.position.z)
+	return _raycast_hit_player(from, to, ray_length)
 
 func _player_in_direct_los() -> bool:
-	# TODO: Raycast from enemy in the direction we're facing
-	# and check for the player
+	var ray_length = 1000
+	var from = Vector3(position.x, 1, position.z)
+	var to = from + (global_transform.basis.z * ray_length)
+	return _raycast_hit_player(from, to, ray_length)
+
+func _raycast_hit_player(from: Vector3, to: Vector3, length: float) -> bool:
+	var ray_origin: Vector3 = from
+	var ray_end: Vector3 = to
+	var ray_query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
+	ray_query.collide_with_bodies = true
+	ray_query.collision_mask = ~(1 << ENEMY_LAYER_BIT)
+	var space_state: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var result: Dictionary = space_state.intersect_ray(ray_query)
+
+	DrawLine3D.DrawLine(from, result.position, Color(0, 0, 1), 1.5)
+
+	if result.size() > 0:
+		if result.collider is Player:
+			return true
 	return false
 
 func _get_next_patrol_point() -> Vector3i:
