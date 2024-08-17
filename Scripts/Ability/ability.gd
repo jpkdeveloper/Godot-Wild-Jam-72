@@ -51,7 +51,12 @@ func init_ability(
 
 	_starting_dir = facing_dir
 	_is_primary_cast = primary_cast
-	_primary_particles.init_particle()
+
+	if(_primary_particles != null):
+		_primary_particles.init_particle()
+
+	if(_trail_particles != null):
+		_trail_particles.init_particle()
 
 func _destroy() -> void:
 	if(_destroyed):

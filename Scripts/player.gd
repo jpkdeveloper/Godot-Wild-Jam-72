@@ -25,7 +25,8 @@ var yaw: float = 0.0
 @export var mouse_sensitivity: float = 0.1
 @export var animation_player: AnimationPlayer
 @export var animation_tree: AnimationTree
-@export var mesh_test: PackedScene
+@export var health_bar: ProgressBar
+@export var mana_bar: ProgressBar
 
 func _ready():
 	camera = $RotationHelper/Camera
@@ -35,6 +36,9 @@ func _ready():
 	look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
 	var new_pos: Vector3 = Vector3(position.x, 0, position.z)
 	current_grid_location = GameManager.current_level.grid.world_to_grid_index(new_pos)
+	health_bar.min_value = _default_health
+	health_bar.max_value = _default_health
+
 
 func _physics_process(delta):
 	if moving:
@@ -198,3 +202,15 @@ func _move_in_dir(dir: MapUtility.Direction):
 			moving = true
 			target_position = new_pos
 			target_grid_pos = next_index
+
+func add_health(amount: int):
+	super(amount)
+	health_bar.min_value = get_current_health()
+
+func add_max_health(amount: int):
+	super(amount)
+	health_bar.max_value = get_max_health()
+
+func reduce_health(amount: int):
+	super(amount)
+	health_bar.min_value = get_current_health()

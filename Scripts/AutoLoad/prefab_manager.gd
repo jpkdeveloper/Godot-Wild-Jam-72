@@ -16,6 +16,7 @@ var _ability_dict: Dictionary = {}
 @export var _chilling_touch_ability: PackedScene
 @export var _cast_light_ability: PackedScene
 @export var _conjure_water_ability: PackedScene
+@export var _fireball_ability: PackedScene
 
 func _ready():
 	_door_dict = {
@@ -41,6 +42,7 @@ func _ready():
 		"Chilling_Touch_Ability": _chilling_touch_ability,
 		"Cast_Light_Ability": _cast_light_ability,
 		"Conjure_Water_Ability": _conjure_water_ability,
+		"Fireball_Ability": _fireball_ability,
 	}
 
 func try_get_door_prefab(prefab_string: String) -> Door:

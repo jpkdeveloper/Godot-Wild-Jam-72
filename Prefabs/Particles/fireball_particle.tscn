@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://2dicmv7fi74t"]
+
+[ext_resource type="Texture2D" uid="uid://cy8exw4vy4xh" path="res://Assets/Textures/Noise/Swirl/Swirl_11-512x512.png" id="1_n3gnm"]
+[ext_resource type="Script" path="res://Scripts/particle.gd" id="2_84dtt"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_538uo"]
+direction = Vector3(1, 1, 1)
+spread = 0.0
+angular_velocity_min = 446.89
+angular_velocity_max = 446.89
+gravity = Vector3(0, 0, 0)
+turbulence_noise_speed_random = 4.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n3uur"]
+transparency = 1
+blend_mode = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.866721, 0.387088, 1.73271e-06, 1)
+albedo_texture = ExtResource("1_n3gnm")
+albedo_texture_msdf = true
+metallic_specular = 0.04
+roughness = 0.32
+emission_enabled = true
+emission = Color(0.75022, 0.191477, 9.62615e-08, 1)
+emission_energy_multiplier = 2.67
+rim = 0.72
+rim_tint = 0.07
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="SphereMesh" id="SphereMesh_jvywc"]
+material = SubResource("StandardMaterial3D_n3uur")
+radius = 0.375
+height = 0.75
+radial_segments = 12
+rings = 12
+
+[node name="FireballParticle" type="GPUParticles3D"]
+amount = 1
+lifetime = 30.0
+fixed_fps = 60
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_538uo")
+draw_pass_1 = SubResource("SphereMesh_jvywc")
+script = ExtResource("2_84dtt")

@@ -80,11 +80,12 @@ func is_grid_cell_set(x: int, z: int) -> bool:
 	return grid_dict.has(key)
 
 func world_to_grid_index(world_position: Vector3) -> Vector3i:
-	return Vector3i(
-		(world_position.x - MapUtility.CELL_CENTER_OFFSET) / MapUtility.CELL_SIZE,
+	var vector: Vector3 = Vector3(
+		(world_position.x) / MapUtility.CELL_SIZE,
 		0,
-		(world_position.z - MapUtility.CELL_CENTER_OFFSET) / MapUtility.CELL_SIZE
-	)
+		(world_position.z) / MapUtility.CELL_SIZE)
+
+	return Vector3i(floor(vector.x), 0, floor(vector.z))
 
 func grid_index_to_world_position(grid_position: Vector3i) -> Vector3:
 	return Vector3(

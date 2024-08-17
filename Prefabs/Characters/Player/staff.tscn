@@ -1,11 +1,11 @@
-[gd_scene load_steps=5 format=4 uid="uid://d0nw6h162jhre"]
+[gd_scene load_steps=5 format=4 uid="uid://4amxhxtqaooy"]
 
-[ext_resource type="Texture2D" uid="uid://nekkxd888sfc" path="res://Assets/Doodadas/staff_mage_texture.png" id="1_cavny"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yv03t"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq0mj"]
 resource_name = "mage_texture.001"
 cull_mode = 2
-albedo_texture = ExtResource("1_cavny")
+albedo_texture = SubResource("CompressedTexture2D_yv03t")
 roughness = 0.5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_errds"]
