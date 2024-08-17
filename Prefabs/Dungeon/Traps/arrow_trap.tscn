@@ -1,13 +1,13 @@
 [gd_scene load_steps=3 format=3 uid="uid://10b55i8qrim7"]
 
-[ext_resource type="Script" path="res://Scripts/Trap/ProjectileTrap.gd" id="1_hji2s"]
+[ext_resource type="Script" path="res://Scripts/Trap/projectile_trap.gd" id="1_vjlpp"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_tgxf2"]
 
 [node name="ArrowTrap" type="CharacterBody3D"]
 collision_layer = 0
 collision_mask = 0
-script = ExtResource("1_hji2s")
+script = ExtResource("1_vjlpp")
 _ability = "Fireball_Ability"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]

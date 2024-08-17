@@ -18,6 +18,7 @@ emission_energy_multiplier = 0.67
 rim = 0.72
 rim_tint = 0.07
 billboard_mode = 3
+billboard_keep_scale = true
 particles_anim_h_frames = 1
 particles_anim_v_frames = 1
 particles_anim_loop = false

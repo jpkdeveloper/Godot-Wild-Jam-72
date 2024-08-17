@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=4 uid="uid://nj5kidlos4no"]
 
-[ext_resource type="Material" uid="uid://c7thldnyy7c08" path="res://Resources/Materials/dungeonMaterial.tres" id="1_lphph"]
+[ext_resource type="Material" uid="uid://c7thldnyy7c08" path="res://Resources/Materials/dungeonMaterial.tres" id="1_g5mht"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u21h8"]
 resource_name = "Material #53"
@@ -44,8 +44,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_prtsb")
 
-[node name="Floor_Fire_Trap" type="MeshInstance3D"]
+[node name="Floor_Fire" type="MeshInstance3D"]
 transform = Transform3D(1, 0, 0, 0, 1, -1.62921e-07, 0, 1.62921e-07, 1, 0, 0, 0)
 mesh = SubResource("ArrayMesh_k5wp2")
 skeleton = NodePath("")
-surface_material_override/0 = ExtResource("1_lphph")
+surface_material_override/0 = ExtResource("1_g5mht")

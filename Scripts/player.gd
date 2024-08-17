@@ -29,6 +29,7 @@ var yaw: float = 0.0
 @export var mana_bar: ProgressBar
 
 func _ready():
+	super()
 	camera = $RotationHelper/Camera
 	rotation_helper = $RotationHelper
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -36,8 +37,8 @@ func _ready():
 	look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
 	var new_pos: Vector3 = Vector3(position.x, 0, position.z)
 	current_grid_location = GameManager.current_level.grid.world_to_grid_index(new_pos)
-	health_bar.min_value = _default_health
 	health_bar.max_value = _default_health
+	health_bar.value = _default_health
 
 
 func _physics_process(delta):
@@ -205,7 +206,7 @@ func _move_in_dir(dir: MapUtility.Direction):
 
 func add_health(amount: int):
 	super(amount)
-	health_bar.min_value = get_current_health()
+	health_bar.value = get_current_health()
 
 func add_max_health(amount: int):
 	super(amount)
@@ -213,4 +214,4 @@ func add_max_health(amount: int):
 
 func reduce_health(amount: int):
 	super(amount)
-	health_bar.min_value = get_current_health()
+	health_bar.value = get_current_health()

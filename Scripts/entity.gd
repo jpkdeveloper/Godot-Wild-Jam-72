@@ -2,9 +2,13 @@ class_name Entity
 extends CharacterBody3D
 
 @export_group("Entity Stats")
-@export var _default_health: int = 10
+@export var _default_health: int = 100
 @export var _default_mana: int = 10
 @export var _default_move_speed: float = 10
+
+func _ready() -> void:
+	_max_health = _default_health
+	_current_health = _default_health
 
 var _burning_duration: float = 0
 var _burning_interval_duration: float = 0
@@ -187,62 +191,62 @@ func _update_move_speed():
 
 func set_effect(effect: EffectUtility.EffectType):
 	match effect:
-		EffectUtility.BURNING:
+		EffectUtility.EffectType.BURNING:
 			if(frozen || chilled || drenched):
 				frozen = false
 				chilled = false
 				return
 			else:
 				burning = true
-		EffectUtility.POISONED:
+		EffectUtility.EffectType.POISONED:
 			if(rejuvenating):
 				return
 			else:
 				poisoned = true
-		EffectUtility.DRENCHED:
+		EffectUtility.EffectType.DRENCHED:
 			drenched = true
 			burning = false
-		EffectUtility.CHILLED:
+		EffectUtility.EffectType.CHILLED:
 			burning = false
 			if(drenched):
 				frozen = true
 				return
 			else:
 				chilled = true
-		EffectUtility.FROZEN:
+		EffectUtility.EffectType.FROZEN:
 			frozen = true
 			chilled = false
 			drenched = false
 			burning = false
-		EffectUtility.STUNNED:
+		EffectUtility.EffectType.STUNNED:
 			stunned = true
-		EffectUtility.HASTED:
+		EffectUtility.EffectType.HASTED:
 			hasted = true
-		EffectUtility.CLOAKED:
+		EffectUtility.EffectType.CLOAKED:
 			cloaked = true
-		EffectUtility.REJUVENATING:
+		EffectUtility.EffectType.REJUVENATING:
 			poisoned = false
 			rejuvenating = true
 
 func remove_effect(effect: EffectUtility.EffectType):
 	match effect:
-		EffectUtility.BURNING:
+		EffectUtility.EffectType.BURNING:
 			burning = false
-		EffectUtility.POISONED:
+		EffectUtility.EffectType.POISONED:
 			poisoned = false
-		EffectUtility.DRENCHED:
+		EffectUtility.EffectType.DRENCHED:
 			drenched = false
-		EffectUtility.CHILLED:
+		EffectUtility.EffectType.CHILLED:
 			chilled = false
-		EffectUtility.FROZEN:
+		EffectUtility.EffectType.FROZEN:
 			frozen = false
-		EffectUtility.STUNNED:
+		EffectUtility.EffectType.STUNNED:
 			stunned = false
-		EffectUtility.HASTED:
+		EffectUtility.EffectType.HASTED:
 			hasted = false
-		EffectUtility.CLOAKED:
+		EffectUtility.EffectType.CLOAKED:
 			cloaked = false
-		EffectUtility.REJUVENATING:
+		EffectUtility.EffectType.REJUVENATING:
 			rejuvenating = false
 
 func _resolve_effect_durations():

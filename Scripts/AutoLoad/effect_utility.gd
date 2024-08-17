@@ -4,17 +4,17 @@ extends Node
 
 enum EffectType
 {
-	None,
-	Burning,
-	Poisoned,
-	Drenched,
-	Chilled,
-	Frozen,
-	Stunned,
-	Hasted,
-	Cloaked,
-	Rejuvenating,
-	Intangible,
+	NONE,
+	BURNING,
+	POISONED,
+	DRENCHED,
+	CHILLED,
+	FROZEN,
+	STUNNED,
+	HASTED,
+	CLOAKED,
+	REJUVENATING,
+	INTANGIBLE,
 }
 
 const BURNING_DURATION: float = 16
