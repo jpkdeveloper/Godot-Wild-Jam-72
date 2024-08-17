@@ -168,7 +168,7 @@ func _physics_process(delta):
 		if attack_delay_remaining > 0:
 			attack_delay_remaining -= delta
 		if attack_delay_remaining <= 0:
-			if _manhattan_distance(current_grid_location, player.current_grid_location) > 1:
+			if _manhattan_distance(current_grid_location, player.current_grid_location) > 1 or not _player_in_los():
 				just_lost_aggro =  true
 				moving_to_last_player_pos = true
 				movement_state = MovementState.None
