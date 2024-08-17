@@ -95,8 +95,6 @@ func _manhattan_distance(a: Vector3i, b: Vector3i):
 
 func _physics_process(delta):
 	if movement_state == MovementState.None:
-		print(player.current_grid_location)
-
 		var can_see_player = (_player_in_aggro_range() and _player_in_los()) or _player_in_direct_los()
 		if chasing_player:
 			if not can_see_player:
@@ -161,7 +159,7 @@ func _physics_process(delta):
 			attack_delay_remaining -= delta
 		if attack_delay_remaining <= 0:
 			if _manhattan_distance(current_grid_location, player.current_grid_location) > 1:
-				movement_state == MovementState.None
+				movement_state = MovementState.None
 			else:
 				#
 				print("TODO: Attack player")
