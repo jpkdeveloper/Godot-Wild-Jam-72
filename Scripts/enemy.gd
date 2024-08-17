@@ -99,7 +99,7 @@ func _physics_process(delta):
 		if chasing_player:
 			if not can_see_player:
 				chasing_player = false
-		else:
+		elif can_see_player:
 			chasing_player = true
 			_set_path_to(player.current_grid_location)
 			last_player_pos = player.current_grid_location
