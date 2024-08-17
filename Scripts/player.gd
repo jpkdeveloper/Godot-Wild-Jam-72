@@ -191,10 +191,11 @@ func _move_in_dir(dir: MapUtility.Direction):
 	if(grid_cell != null && grid_cell.ground == true):
 		var has_boundary: bool = GameManager.current_level.grid.check_boundary_from_dir(current_grid_location, dir)
 
-		if(!has_boundary):
-			var new_pos: Vector3 = next_index * MapUtility.CELL_SIZE
-			new_pos.x += MapUtility.CELL_SIZE / 2
-			new_pos.z += MapUtility.CELL_SIZE / 2
-			moving = true
-			target_position = new_pos
-			target_grid_pos = next_index
+		if has_boundary:
+			return
+		var new_pos: Vector3 = next_index * MapUtility.CELL_SIZE
+		new_pos.x += MapUtility.CELL_SIZE / 2
+		new_pos.z += MapUtility.CELL_SIZE / 2
+		moving = true
+		target_position = new_pos
+		target_grid_pos = next_index
