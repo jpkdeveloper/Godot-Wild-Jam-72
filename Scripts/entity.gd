@@ -127,6 +127,9 @@ var _current_health: int
 func get_current_health() -> int:
 	return _current_health
 
+func get_max_health() -> int:
+	return _max_health
+
 func add_health(amount: int):
 	_current_health += amount
 	if(_current_health > _max_health):
@@ -147,6 +150,9 @@ var _current_mana: int
 
 func get_current_mana() -> int:
 	return _current_mana
+
+func get_max_mana() -> int:
+	return _max_health
 
 func add_mana(amount: int):
 	_current_mana += amount

@@ -1,0 +1,47 @@
+[gd_scene load_steps=9 format=3 uid="uid://d11udo027yrks"]
+
+[ext_resource type="Material" uid="uid://cr2itp8gx83dq" path="res://Resources/Materials/fireball_trail_material.tres" id="1_fhaqu"]
+[ext_resource type="Script" path="res://Scripts/particle.gd" id="2_48mcg"]
+
+[sub_resource type="Curve" id="Curve_n3qpd"]
+_data = [Vector2(0, 0.21978), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(0.994286, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_r32cs"]
+curve = SubResource("Curve_n3qpd")
+
+[sub_resource type="Gradient" id="Gradient_4s0yo"]
+offsets = PackedFloat32Array(0, 0.988024, 1)
+colors = PackedColorArray(0.0846899, 0.0846899, 0.0846899, 1, 0.948794, 0.948794, 0.948794, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sf1br"]
+gradient = SubResource("Gradient_4s0yo")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nyuhj"]
+lifetime_randomness = 0.17
+emission_shape = 1
+emission_sphere_radius = 0.25
+direction = Vector3(0, 0, 1)
+spread = 20.953
+initial_velocity_min = 2.0
+initial_velocity_max = 2.0
+angular_velocity_min = 16.84
+angular_velocity_max = 67.37
+gravity = Vector3(0, -0.1, 0)
+color_ramp = SubResource("GradientTexture1D_sf1br")
+alpha_curve = SubResource("CurveTexture_r32cs")
+turbulence_noise_speed_random = 4.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_2hn72"]
+material = ExtResource("1_fhaqu")
+size = Vector2(0.5, 0.5)
+
+[node name="FireballTrailParticle" type="GPUParticles3D"]
+amount = 100
+preprocess = 0.37
+randomness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_nyuhj")
+draw_pass_1 = SubResource("QuadMesh_2hn72")
+script = ExtResource("2_48mcg")

@@ -7,6 +7,7 @@ var spell_combinations = {
 	Rune.RuneType.Perthro | Rune.RuneType.Laguz : "Sap_Ability",
 	Rune.RuneType.Dagaz | Rune.RuneType.Raidho : "Cast_Light_Ability",
 	Rune.RuneType.Dagaz | Rune.RuneType.Laguz : "Conjure_Water_Ability",
+	Rune.RuneType.Thurisaz | Rune.RuneType.Raidho | Rune.RuneType.Kenaz : "Fireball_Ability",
 }
 
 func try_cast_spell(
