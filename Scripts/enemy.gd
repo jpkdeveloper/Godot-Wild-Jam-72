@@ -3,18 +3,23 @@ extends CharacterBody3D
 
 const MOVEMENT_SPEED = 13.0
 const MOVEMENT_STOPPING_DISTANCE = 0.025
-const MOVEMENT_DELAY_SECS = 0.8
-const ROTATION_SPEED = 1.0
-#const ROTATION_STOPPING_ANGLE = 2
-const ROTATION_DELAY_SECS = 0.5
+const MOVEMENT_DELAY_SECS = 0.6
+#const ROTATION_SPEED = 1.0
+#const ROTATION_STOPPING_ANGLE = 4
+const ROTATION_DELAY_SECS = 0.4
+const AGGRO_RANGE_SQUARES = 2
+const ATTACK_DELAY_SECS = 1
 
 enum MovementState {
 	None,
 	Rotating,
 	Moving,
+	Attacking,
 }
 var movement_state: MovementState = MovementState.None
 var last_movement_state: MovementState = MovementState.None
+
+@onready var player: Player = get_parent().get_node("Player")
 
 var facing_dir: MapUtility.Direction
 
@@ -35,6 +40,13 @@ var target_grid_pos: Vector3i
 var target_position: Vector3
 var movement_delay_remaining: float = 0
 var rotation_delay_remaining: float = 0
+var attack_delay_remaining: float = 0
+
+var chasing_player: bool = false
+var attacking_player: bool = false
+var just_lost_aggro: bool = false
+var moving_to_last_player_pos: bool = false
+var last_player_pos: Vector3i = Vector3i(-1, -1, -1)
 
 @export var animation_player: AnimationPlayer
 @export var animation_tree: AnimationTree
@@ -47,11 +59,67 @@ func _ready() -> void:
 	var new_pos: Vector3 = Vector3(position.x, 0, position.z)
 	current_grid_location = GameManager.current_level.grid.world_to_grid_index(new_pos)
 
+func _player_in_aggro_range() -> bool:
+	return current_grid_location.distance_to(player.current_grid_location) <= AGGRO_RANGE_SQUARES
+
+func _player_in_los() -> bool:
+	# TODO: Raycast from enemy to player
+	return true
+
+func _player_in_direct_los() -> bool:
+	# TODO: Raycast from enemy in the direction we're facing
+	# and check for the player
+	return false
+
+func _get_next_patrol_point() -> Vector3i:
+	var current_patrol_point = Vector3i(patrol_points[next_patrol_point_idx])
+	next_patrol_point_idx = (next_patrol_point_idx + 1) % len(patrol_points)
+	if current_patrol_point == current_grid_location:
+		current_patrol_point =  Vector3i(patrol_points[next_patrol_point_idx])
+		next_patrol_point_idx = (next_patrol_point_idx + 1) % len(patrol_points)
+	return current_patrol_point
+
+func _set_path_to(target: Vector3i):
+	point_path = GameManager.current_level.grid.get_grid_path(current_grid_location, target)
+	#print("path_target=%s path_len=%d" % [str(current_patrol_point), len(point_path)])
+	next_point_path_idx = 0
+	has_path = true
+
+func _set_next_path_target():
+	target_grid_pos = point_path[next_point_path_idx]
+	#print("target_node_idx=%d target_node_pos=%s" % [next_point_path_idx, str(target_grid_pos)])
+	next_point_path_idx += 1
+	target_position = GameManager.current_level.grid.grid_index_to_world_position(target_grid_pos)
+
+func _manhattan_distance(a: Vector3i, b: Vector3i):
+	return abs(a.x - b.x) + abs(a.z - b.z)
+
 func _physics_process(delta):
 	if movement_state == MovementState.None:
-		var can_see_player = false
-		if can_see_player:
-			pass
+		var can_see_player = (_player_in_aggro_range() and _player_in_los()) or _player_in_direct_los()
+		if chasing_player:
+			if not can_see_player:
+				chasing_player = false
+		elif can_see_player:
+			chasing_player = true
+			_set_path_to(player.current_grid_location)
+			last_player_pos = player.current_grid_location
+
+		if chasing_player:
+			if player.current_grid_location != last_player_pos:
+				_set_path_to(player.current_grid_location)
+				last_player_pos = player.current_grid_location
+			_set_next_path_target()
+			movement_state = MovementState.Rotating
+		elif moving_to_last_player_pos:
+			if just_lost_aggro:
+				_set_path_to(last_player_pos)
+				just_lost_aggro = false
+			elif next_point_path_idx >= len(point_path):
+				moving_to_last_player_pos = false
+			else:
+				_set_next_path_target()
+				movement_state = MovementState.Rotating
 		elif patrol_points:
 			if has_path:
 				if next_point_path_idx >= len(point_path):
@@ -59,30 +127,22 @@ func _physics_process(delta):
 					has_path = false
 			if not has_path:
 				#print("Getting a new path...")
-				var current_patrol_point = patrol_points[next_patrol_point_idx]
-				next_patrol_point_idx = (next_patrol_point_idx + 1) % len(patrol_points)
-				if Vector3i(current_patrol_point) == current_grid_location:
-					current_patrol_point = patrol_points[next_patrol_point_idx]
-					next_patrol_point_idx = (next_patrol_point_idx + 1) % len(patrol_points)
-				point_path = GameManager.current_level.grid.get_grid_path(current_grid_location, current_patrol_point)
-				#print("path_target=%s path_len=%d" % [str(current_patrol_point), len(point_path)])
-				next_point_path_idx = 0
-				has_path = true
-			target_grid_pos = point_path[next_point_path_idx]
-			#print("target_node_idx=%d target_node_pos=%s" % [next_point_path_idx, str(target_grid_pos)])
-			next_point_path_idx += 1
-			target_position = GameManager.current_level.grid.grid_index_to_world_position(target_grid_pos)
+				var next_patrol_point = _get_next_patrol_point()
+				_set_path_to(next_patrol_point)
+			_set_next_path_target()
 			movement_state = MovementState.Rotating
 			#print("State: Rotating")
-		else:
-			return
 
 	if movement_state == MovementState.Rotating:
 		if rotation_delay_remaining > 0:
 			rotation_delay_remaining -= delta
 			if rotation_delay_remaining <= 0:
-				movement_state = MovementState.Moving
-				#print("State: Moving")
+				if chasing_player and _manhattan_distance(current_grid_location, player.current_grid_location) <= 1:
+					movement_state = MovementState.Attacking
+					#print("State: Attacking")
+				else:
+					movement_state = MovementState.Moving
+					#print("State: Moving")
 		else:
 			if position != target_position and (position - target_position).normalized() != Vector3.UP:
 				#
@@ -103,6 +163,20 @@ func _physics_process(delta):
 			else:
 				movement_delay_remaining = MOVEMENT_DELAY_SECS
 				current_grid_location = target_grid_pos
+
+	if movement_state == MovementState.Attacking:
+		if attack_delay_remaining > 0:
+			attack_delay_remaining -= delta
+		if attack_delay_remaining <= 0:
+			if _manhattan_distance(current_grid_location, player.current_grid_location) > 1 or not _player_in_los():
+				just_lost_aggro =  true
+				moving_to_last_player_pos = true
+				movement_state = MovementState.None
+			else:
+				#
+				print("TODO: Attack player")
+				#
+				attack_delay_remaining = ATTACK_DELAY_SECS
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
