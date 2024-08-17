@@ -34,7 +34,7 @@ func _check_hits():
 			if(hit is Entity && !_previous_hits.has(hit)):
 				hit.reduce_health(_damage)
 				hit.set_effect(effect_type_set)
-				hit.unset_effect(effect_type_unset)
+				hit.remove_effect(effect_type_unset)
 				_entity.add_mana(_mana_drain)
 				_previous_hits.append(hit)
 
