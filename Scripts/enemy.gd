@@ -44,7 +44,8 @@ var attack_delay_remaining: float = 0
 
 var chasing_player: bool = false
 var attacking_player: bool = false
-#var moving_to_last_player_pos: bool = false
+var just_lost_aggro: bool = false
+var moving_to_last_player_pos: bool = false
 var last_player_pos: Vector3i = Vector3i(-1, -1, -1)
 
 @export var animation_player: AnimationPlayer
@@ -110,6 +111,15 @@ func _physics_process(delta):
 				last_player_pos = player.current_grid_location
 			_set_next_path_target()
 			movement_state = MovementState.Rotating
+		elif moving_to_last_player_pos:
+			if just_lost_aggro:
+				_set_path_to(last_player_pos)
+				just_lost_aggro = false
+			elif next_point_path_idx >= len(point_path):
+				moving_to_last_player_pos = false
+			else:
+				_set_next_path_target()
+				movement_state = MovementState.Rotating
 		elif patrol_points:
 			if has_path:
 				if next_point_path_idx >= len(point_path):
@@ -159,6 +169,8 @@ func _physics_process(delta):
 			attack_delay_remaining -= delta
 		if attack_delay_remaining <= 0:
 			if _manhattan_distance(current_grid_location, player.current_grid_location) > 1:
+				just_lost_aggro =  true
+				moving_to_last_player_pos = true
 				movement_state = MovementState.None
 			else:
 				#
