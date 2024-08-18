@@ -17,8 +17,8 @@ func _ready() -> void:
 
 func _deffered_ready() -> void:
 	current_level = _levels[0].instantiate() as Level
-	get_tree().root.add_child(_current_level)
 	current_level.grid.init_grid()
+	get_tree().root.add_child(_current_level)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
