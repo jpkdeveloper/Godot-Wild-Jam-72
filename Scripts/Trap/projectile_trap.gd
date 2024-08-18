@@ -1,13 +1,11 @@
 class_name ProjectileTrap
 extends Trap
 
-@export var _ability: String
-@export var _fire_direction: MapUtility.Direction
-
 func _physics_process(delta: float) -> void:
 	if(_current_cooldown < Time.get_unix_time_from_system()):
 		var cell: Vector3i = GameManager.current_level.grid.world_to_grid_index(global_position)
-		var ability: Ability = PrefabManager.try_get_ability_prefab(_ability)
+		var direction: MapUtility.Direction = MapUtility.get_closest_direction(-global_transform.basis.z)
+		var ability: Ability = _ability.instantiate() as Ability
 		get_tree().get_root().add_child(ability)
-		ability.init_ability(self, _fire_direction, cell, true)
+		ability.init_ability(self, direction, cell, true)
 		_current_cooldown = _cooldown + Time.get_unix_time_from_system()

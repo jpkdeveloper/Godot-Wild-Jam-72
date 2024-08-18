@@ -19,6 +19,20 @@ var direction_vectors: Dictionary = {
 	Direction.West: Vector3.LEFT
 }
 
+func get_closest_direction(direction: Vector3) -> Direction:
+	direction = direction.normalized()
+	var closest_direction: Direction
+	var max_dot: float = -INF
+
+	for key in direction_vectors.keys():
+		var direction_vector = direction_vectors[key]
+		var dot = direction.dot(direction_vector)
+		if dot > max_dot:
+			max_dot = dot
+			closest_direction = key
+
+	return closest_direction
+
 # Function to get new direction when rotating left
 func left_direction(current_direction: Direction) -> Direction:
 	var new_index = (current_direction - 1 + 4) % 4
