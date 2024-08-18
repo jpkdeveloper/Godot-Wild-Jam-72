@@ -35,14 +35,14 @@ func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	facing_dir = MapUtility.Direction.South
 	look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
-	var new_pos: Vector3 = Vector3(position.x, 0, position.z)
-	current_grid_location = GameManager.current_level.grid.world_to_grid_index(new_pos)
 	health_bar.max_value = _default_health
 	health_bar.value = _default_health
 
+	var new_pos: Vector3 = Vector3(position.x, 0, position.z)
+	current_grid_location = GameManager.current_level.grid.world_to_grid_index(new_pos)
 	# TODO: Figure out why get_grid_cell fails here
-	#var cell: GridCell = GameManager.current_level.grid.get_grid_cell(current_grid_location.x, current_grid_location.z)
-	#cell.occupied = true
+	var cell: GridCell = GameManager.current_level.grid.get_grid_cell(current_grid_location.x, current_grid_location.z)
+	cell.occupied = true
 
 func _physics_process(delta):
 	if moving:
