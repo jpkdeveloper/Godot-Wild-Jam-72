@@ -6,7 +6,7 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_gltif"]
 
-[node name="FireballAbility" type="CharacterBody3D" node_paths=PackedStringArray("_hitbox", "_primary_particles", "_trail_particles")]
+[node name="TrapFireballAbility" type="CharacterBody3D" node_paths=PackedStringArray("_hitbox", "_primary_particles", "_trail_particles")]
 collision_layer = 524288
 collision_mask = 7
 script = ExtResource("1_l3u7g")
@@ -14,6 +14,7 @@ _speed = 10.0
 _duration = 15.0
 _pierces = true
 _hitbox = NodePath("Hitbox")
+_cast_point = 1
 _damage = 25
 _primary_particles = NodePath("FireballParticle")
 _trail_particles = NodePath("FireballTrailParticle")

@@ -1,6 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://10b55i8qrim7"]
+[gd_scene load_steps=13 format=3 uid="uid://10b55i8qrim7"]
 
 [ext_resource type="Script" path="res://Scripts/Trap/projectile_trap.gd" id="1_t8ba7"]
+[ext_resource type="PackedScene" uid="uid://dhskj82rjccht" path="res://Prefabs/Abilities/trap_fireball_ability.tscn" id="2_f7vpv"]
 [ext_resource type="PackedScene" uid="uid://tg8ajuvwt5om" path="res://Prefabs/Dungeon/stand.tscn" id="2_u3d78"]
 [ext_resource type="Material" uid="uid://cr2itp8gx83dq" path="res://Resources/Materials/fireball_trail_material.tres" id="3_s3av2"]
 
@@ -41,11 +42,12 @@ alpha_curve = SubResource("CurveTexture_yqhv8")
 [sub_resource type="QuadMesh" id="QuadMesh_wp1at"]
 material = ExtResource("3_s3av2")
 
-[node name="ArrowTrap" type="CharacterBody3D"]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4.8066, 0)
-collision_layer = 0
-collision_mask = 0
+[sub_resource type="SphereMesh" id="SphereMesh_umw24"]
+
+[node name="FireballTrap" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.38927, 0)
 script = ExtResource("1_t8ba7")
+_ability = ExtResource("2_f7vpv")
 
 [node name="Stand" parent="." instance=ExtResource("2_u3d78")]
 transform = Transform3D(1, 0, 0, 0, 1, -1.62921e-07, 0, 1.62921e-07, 1, 0, -1.56502, 0)
@@ -62,7 +64,7 @@ process_material = SubResource("ParticleProcessMaterial_ykhdg")
 draw_pass_1 = SubResource("QuadMesh_wp1at")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="."]
-transform = Transform3D(-2.18557e-08, -0.5, -2.18557e-08, 0, -2.18557e-08, 0.5, -0.5, 2.18557e-08, 9.55343e-16, 0, -0.0279694, 0.0522766)
+transform = Transform3D(-4.37114e-08, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, 4.37114e-08, 1.91069e-15, 0, -0.0279694, 0.0522766)
 light_color = Color(0.820771, 0.242741, 0, 1)
 light_energy = 2.0
 light_indirect_energy = 0.0
@@ -71,3 +73,7 @@ light_specular = 1.0
 spot_range = 3.618
 spot_attenuation = -2.0
 spot_angle = 140.58
+
+[node name="Direction" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, -1.23686)
+mesh = SubResource("SphereMesh_umw24")
