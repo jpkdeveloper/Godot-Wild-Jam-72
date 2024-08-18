@@ -60,6 +60,9 @@ func _ready() -> void:
 	var new_pos: Vector3 = Vector3(position.x, 0, position.z)
 	current_grid_location = GameManager.current_level.grid.world_to_grid_index(new_pos)
 
+	var cell: GridCell = GameManager.current_level.grid.get_grid_cell(current_grid_location.x, current_grid_location.z)
+	cell.occupied = true
+
 func _player_in_aggro_range() -> bool:
 	return current_grid_location.distance_to(player.current_grid_location) <= AGGRO_RANGE_SQUARES
 
@@ -161,6 +164,8 @@ func _physics_process(delta):
 					movement_state = MovementState.Attacking
 					#print("State: Attacking")
 				else:
+					var cell: GridCell = GameManager.current_level.grid.get_grid_cell(target_grid_pos.x, target_grid_pos.z)
+					cell.occupied = true
 					movement_state = MovementState.Moving
 					#print("State: Moving")
 		else:
@@ -178,11 +183,15 @@ func _physics_process(delta):
 				movement_state = MovementState.None
 				#print("State: None")
 		else:
+			if GameManager.current_level.grid.world_to_grid_index(position) != current_grid_location:
+				var cell: GridCell = GameManager.current_level.grid.get_grid_cell(current_grid_location.x, current_grid_location.z)
+				cell.occupied = false
+				#print("Enemy moved from %s to %s" % [str(current_grid_location), str(target_grid_pos)])
+				current_grid_location = target_grid_pos
 			if position.distance_to(target_position) > MOVEMENT_STOPPING_DISTANCE:
 				position = position.move_toward(target_position, MOVEMENT_SPEED * delta)
 			else:
 				movement_delay_remaining = MOVEMENT_DELAY_SECS
-				current_grid_location = target_grid_pos
 
 	if movement_state == MovementState.Attacking:
 		if attack_delay_remaining > 0:

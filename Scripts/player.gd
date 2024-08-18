@@ -40,9 +40,17 @@ func _ready():
 	health_bar.max_value = _default_health
 	health_bar.value = _default_health
 
+	# TODO: Figure out why get_grid_cell fails here
+	#var cell: GridCell = GameManager.current_level.grid.get_grid_cell(current_grid_location.x, current_grid_location.z)
+	#cell.occupied = true
 
 func _physics_process(delta):
 	if moving:
+		if GameManager.current_level.grid.world_to_grid_index(position) != current_grid_location:
+			var cell: GridCell = GameManager.current_level.grid.get_grid_cell(current_grid_location.x, current_grid_location.z)
+			cell.occupied = false
+			#print("Player moved from %s to %s" % [str(current_grid_location), str(target_grid_pos)])
+			current_grid_location = target_grid_pos
 		if position.distance_to(target_position) > MOVEMENT_STOPPING_DISTANCE:
 			position = position.move_toward(target_position, SPEED * delta)
 		else:
@@ -200,9 +208,11 @@ func _move_in_dir(dir: MapUtility.Direction):
 			var new_pos: Vector3 = next_index * MapUtility.CELL_SIZE
 			new_pos.x += MapUtility.CELL_SIZE / 2
 			new_pos.z += MapUtility.CELL_SIZE / 2
-			moving = true
 			target_position = new_pos
 			target_grid_pos = next_index
+			var cell: GridCell = GameManager.current_level.grid.get_grid_cell(target_grid_pos.x, target_grid_pos.z)
+			cell.occupied = true
+			moving = true
 
 func add_health(amount: int):
 	super(amount)
