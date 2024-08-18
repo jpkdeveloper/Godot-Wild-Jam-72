@@ -21,3 +21,9 @@ _chilling_touch_ability = ExtResource("4_ge7us")
 _cast_light_ability = ExtResource("6_2ectp")
 _conjure_water_ability = ExtResource("7_6p1rc")
 _fireball_ability = ExtResource("8_0ednt")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

@@ -13,19 +13,17 @@ func _ready() -> void:
 	super()
 
 func init_ability(
-	entity: Entity,
+	node: Node3D,
 	facing_dir: MapUtility.Direction,
 	cell: Vector3i,
 	primary_cast: bool) -> void:
-	super(entity, facing_dir, cell, primary_cast)
+	super(node, facing_dir, cell, primary_cast)
 	_duration = _duration + Time.get_unix_time_from_system()
 
 	look_at(MapUtility.direction_vectors[_starting_dir])
 	global_position = GameManager.current_level.grid.grid_index_to_world_position(_starting_cell)
 	global_position.y = MapUtility.CELL_CENTER_OFFSET
 	_enabled = true
-
-
 
 func _check_hits():
 	var hits: Array[Node3D] = _hitbox.get_overlapping_bodies()
@@ -35,9 +33,11 @@ func _check_hits():
 				hit.reduce_health(_damage)
 				hit.set_effect(effect_type_set)
 				hit.remove_effect(effect_type_unset)
-				_entity.add_mana(_mana_drain)
-				_previous_hits.append(hit)
 
+				if(_node is Entity):
+					var entity = _node as Entity
+					entity.add_mana(_mana_drain)
+				_previous_hits.append(hit)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:

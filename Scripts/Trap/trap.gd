@@ -1,6 +1,7 @@
 class_name Trap
-extends Entity
+extends Node3D
 
+@export var _ability: PackedScene
 @export var _cooldown: float = 5
 @export var _start_delay: float = 5
 var _current_cooldown: float = 0

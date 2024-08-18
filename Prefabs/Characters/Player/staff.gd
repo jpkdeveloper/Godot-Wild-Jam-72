@@ -2,13 +2,20 @@ class_name Staff
 extends StaticBody3D
 
 var spell_combinations = {
-	Rune.RuneType.Kenaz | Rune.RuneType.Thurisaz : "Spark_Ability",
-	Rune.RuneType.Laguz | Rune.RuneType.Isa : "Chilling_Touch_Ability",
-	Rune.RuneType.Perthro | Rune.RuneType.Laguz : "Sap_Ability",
-	Rune.RuneType.Dagaz | Rune.RuneType.Raidho : "Cast_Light_Ability",
-	Rune.RuneType.Dagaz | Rune.RuneType.Laguz : "Conjure_Water_Ability",
-	Rune.RuneType.Thurisaz | Rune.RuneType.Raidho | Rune.RuneType.Kenaz : "Fireball_Ability",
+	Rune.RuneType.Kenaz | Rune.RuneType.Thurisaz : spark_ability,
+	Rune.RuneType.Laguz | Rune.RuneType.Isa : chilling_touch_ability,
+	Rune.RuneType.Perthro | Rune.RuneType.Laguz : sap_ability,
+	Rune.RuneType.Dagaz | Rune.RuneType.Raidho : cast_light_ability,
+	Rune.RuneType.Dagaz | Rune.RuneType.Laguz : conjure_water_ability,
+	Rune.RuneType.Thurisaz | Rune.RuneType.Raidho | Rune.RuneType.Kenaz : fireball_ability,
 }
+
+@export var spark_ability: PackedScene
+@export var chilling_touch_ability: PackedScene
+@export var sap_ability: PackedScene
+@export var cast_light_ability: PackedScene
+@export var conjure_water_ability: PackedScene
+@export var fireball_ability: PackedScene
 
 func try_cast_spell(
 	entity: Entity,
@@ -23,7 +30,7 @@ func try_cast_spell(
 			print("Key: ", key)
 		'''
 
-		var ability: Ability = PrefabManager.try_get_ability_prefab(spell_combinations[rune_mask])
+		var ability: Ability = spell_combinations[rune_mask].instantiate() as Ability
 
 		if(ability == null):
 			return false

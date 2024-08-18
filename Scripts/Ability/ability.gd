@@ -24,7 +24,7 @@ enum CastPoint {
 @export var _trail_linger_duration: float = 2
 @export var _hit_linger_duration: float = 2
 
-var _entity: Entity
+var _node: Node3D
 
 var _starting_cell: Vector3i
 var _starting_dir: MapUtility.Direction
@@ -37,12 +37,12 @@ func _ready() -> void:
 	pass
 
 func init_ability(
-	entity: Entity,
+	node: Node3D,
 	facing_dir: MapUtility.Direction,
 	cell: Vector3i,
 	primary_cast: bool) -> void:
 
-	_entity = entity
+	_node = node
 
 	if(_cast_point == CastPoint.Forward):
 		_starting_cell = cell + Vector3i(MapUtility.direction_vectors[facing_dir])

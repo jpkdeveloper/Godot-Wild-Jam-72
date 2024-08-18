@@ -1,4 +1,4 @@
-class_name CellAbility
+class_name AreaAbility
 extends Ability
 
 enum Area {
@@ -9,7 +9,7 @@ enum Area {
 
 @export var _area_type: Area
 
-@export_group("Cell Persistence")
+@export_group("Area Persistence")
 @export var _persists: bool = false
 @export var _duration: float = 0
 @export var _tick_interval: float = 0
@@ -22,11 +22,11 @@ func _ready() -> void:
 	super()
 
 func init_ability(
-	entity: Entity,
+	node: Node3D,
 	facing_dir: MapUtility.Direction,
 	cell: Vector3i,
 	primary_cast: bool) -> void:
-	super(entity, facing_dir, cell, primary_cast)
+	super(node, facing_dir, cell, primary_cast)
 
 	if(_persists):
 		_duration += Time.get_unix_time_from_system()
