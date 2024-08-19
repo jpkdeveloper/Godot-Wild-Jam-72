@@ -35,10 +35,12 @@ func init_ability(node: Node3D, ability_data: AbilityData) -> void:
 	if(_ability_data.primary_particles != null):
 		_primary_particles = _ability_data.primary_particles.instantiate() as Particle
 		_body.add_child(_primary_particles)
+		_primary_particles.position += _ability_data.primary_particles_offset
 
 	if(_ability_data.trail_particles != null):
 		_trail_particles = _ability_data.trail_particles.instantiate() as Particle
 		_body.add_child(_trail_particles)
+		_trail_particles.position += _ability_data.trail_particles_offset
 
 func _destroy() -> void:
 	if(_destroyed):

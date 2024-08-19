@@ -49,9 +49,17 @@ func _cross_area_behaviour():
 func _line_area_behaviour():
 	pass
 
-func _apply_hits():
-	pass
-	#var hits: Array[Node3D] = hitbox.get_overlapping_bodies()
+func _check_hits():
+	var hits: Array[Node3D] = _area_body.get_overlapping_bodies()
+	if(hits != null && hits.size() > 0):
+		for hit in hits:
+			if(hit is Entity):
+				hit.reduce_health(_ability_data.damage)
+				hit.set_effect(_ability_data.effect_type_set)
+				hit.remove_effect(_ability_data.effect_type_unset)
+
+				var entity = hit as Entity
+				entity.add_mana(_ability_data.mana_drain)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -65,8 +73,8 @@ func _physics_process(delta: float) -> void:
 
 		elif(_current_tick_duration < Time.get_unix_time_from_system()):
 			_current_tick_duration = _area_ability_data.tick_interval + Time.get_unix_time_from_system()
-			_apply_hits()
+			_check_hits()
 
 	else:
-		_apply_hits()
+		_check_hits()
 		_destroy()

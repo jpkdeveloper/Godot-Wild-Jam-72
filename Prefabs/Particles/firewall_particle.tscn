@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://p20bsxajok0w"]
+[gd_scene load_steps=9 format=3 uid="uid://p20bsxajok0w"]
 
-[ext_resource type="Material" uid="uid://cr2itp8gx83dq" path="res://Resources/Materials/fireball_trail_material.tres" id="1_o1j65"]
+[ext_resource type="Material" uid="uid://cr2itp8gx83dq" path="res://Resources/Materials/fireball_trail_material.tres" id="1_rxvfv"]
+[ext_resource type="Script" path="res://Scripts/particle.gd" id="2_b6i6i"]
 
 [sub_resource type="Curve" id="Curve_5ukxm"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.244813, 1), 0.0, 0.0, 0, 0, Vector2(0.738589, 0.736264), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -27,12 +28,12 @@ scale_curve = SubResource("CurveTexture_nneas")
 alpha_curve = SubResource("CurveTexture_4amva")
 
 [sub_resource type="QuadMesh" id="QuadMesh_fko26"]
-material = ExtResource("1_o1j65")
+material = ExtResource("1_rxvfv")
 
-[node name="FireTrapParticle" type="GPUParticles3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0993916, -1.6193e-08)
+[node name="FirewallParticle" type="GPUParticles3D"]
 amount = 200
 speed_scale = 1.25
 randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_a1vrv")
 draw_pass_1 = SubResource("QuadMesh_fko26")
+script = ExtResource("2_b6i6i")

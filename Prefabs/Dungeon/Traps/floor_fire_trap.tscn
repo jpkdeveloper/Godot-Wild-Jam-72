@@ -8,6 +8,10 @@
 transform = Transform3D(1.2, 0, 0, 0, 1, -1.95505e-07, 0, 1.62921e-07, 1.2, 0, 0, 0)
 script = ExtResource("2_8cav5")
 _area_ability_data = ExtResource("2_tawmh")
+_cooldown = 10.0
+
+[node name="ParticleOffset" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, -1.42109e-14, 1, 0, 0, 0)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 2.03475, 0.0522764)

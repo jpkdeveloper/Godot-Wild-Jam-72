@@ -6,7 +6,7 @@ extends Ability
 var _projectile_data: ProjectileAbilityData:
 	get:
 		return _ability_data as ProjectileAbilityData
-var _has_reoccured:  = false
+var _has_reoccured: bool  = false
 var _duration: float
 var _character_body: CharacterBody3D
 
@@ -19,8 +19,6 @@ func _ready() -> void:
 func init_ability(node: Node3D, ability_data: AbilityData) -> void:
 
 	super(node, ability_data)
-	print(_ability_data)
-	print(_projectile_data)
 	_duration = _projectile_data._duration + Time.get_unix_time_from_system()
 
 	_character_body.look_at(MapUtility.direction_vectors[_starting_dir])
@@ -36,12 +34,12 @@ func _check_hits():
 		for hit in hits:
 			if(hit is Entity && !_previous_hits.has(hit)):
 				hit.reduce_health(_ability_data.damage)
+				print(_ability_data.damage)
 				hit.set_effect(_ability_data.effect_type_set)
 				hit.remove_effect(_ability_data.effect_type_unset)
 
-				if(hit is Entity):
-					var entity = hit as Entity
-					entity.add_mana(_ability_data.mana_drain)
+				var entity = hit as Entity
+				entity.add_mana(_ability_data.mana_drain)
 				_previous_hits.append(hit)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
