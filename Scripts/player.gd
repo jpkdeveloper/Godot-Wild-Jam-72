@@ -203,17 +203,21 @@ func _move_in_dir(dir: MapUtility.Direction) -> void:
 	var grid_cell: GridCell = GameManager.current_level.grid.grid_dict.get(next_index, null)
 
 	if(grid_cell != null && grid_cell.ground == true):
-		var has_boundary: bool = GameManager.current_level.grid.check_boundary_from_dir(current_grid_location, dir)
+		var target_cell: GridCell = GameManager.current_level.grid.get_grid_cell(next_index.x, next_index.z)
+		if target_cell.occupied:
+			return
 
-		if(!has_boundary):
-			var new_pos: Vector3 = next_index * MapUtility.CELL_SIZE
-			new_pos.x += MapUtility.CELL_SIZE / 2
-			new_pos.z += MapUtility.CELL_SIZE / 2
-			target_position = new_pos
-			target_grid_pos = next_index
-			var cell: GridCell = GameManager.current_level.grid.get_grid_cell(target_grid_pos.x, target_grid_pos.z)
-			cell.occupied = true
-			moving = true
+		var has_boundary: bool = GameManager.current_level.grid.check_boundary_from_dir(current_grid_location, dir)
+		if has_boundary:
+			return
+
+		var new_pos: Vector3 = next_index * MapUtility.CELL_SIZE
+		new_pos.x += MapUtility.CELL_SIZE / 2
+		new_pos.z += MapUtility.CELL_SIZE / 2
+		target_position = new_pos
+		target_grid_pos = next_index
+		target_cell.occupied = true
+		moving = true
 
 func add_health(amount: int) -> void:
 	super(amount)
