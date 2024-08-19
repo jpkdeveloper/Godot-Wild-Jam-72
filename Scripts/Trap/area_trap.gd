@@ -1,8 +1,6 @@
 class_name AreaTrap
 extends Trap
 
-@export var _particles: GPUParticles3D
-@export var _hitbox: Area3D
 var _attack_cooldown: float
 
 func _physics_process(delta: float) -> void:

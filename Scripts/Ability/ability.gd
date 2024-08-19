@@ -1,62 +1,43 @@
 class_name Ability
-extends CharacterBody3D
+extends Node
 
 enum CastPoint {
 	Forward,
 	Self,
 }
 
-@export var _hitbox: Area3D
-
-@export_group("Variables")
-@export var _cast_point: CastPoint = CastPoint.Forward
-@export var _mana_cost: int = 1
-@export var _damage: int = 1
-@export var _mana_drain: int = 1
-@export var effect_type_set: EffectUtility.EffectType
-@export var effect_type_unset: EffectUtility.EffectType
-
-@export_group("Particles")
-@export var _primary_particles: Particle
-@export var _trail_particles: Particle
-@export var _hit_particles_prefab: String
-@export var _primary_linger_duration: float = 2
-@export var _trail_linger_duration: float = 2
-@export var _hit_linger_duration: float = 2
-
-var _node: Node3D
+@export var _body: Node3D
 
 var _starting_cell: Vector3i
 var _starting_dir: MapUtility.Direction
+var _ability_data: AbilityData
+
+var _primary_particles: Particle
+var _trail_particles: Particle
 
 var _enabled: bool = false
 var _destroyed: bool = false
-var _is_primary_cast: = false
 
 func _ready() -> void:
+	#_ability_data.primary_particles.update_orientation(_body.global_position, -_body.global_basis.z)
 	pass
 
-func init_ability(
-	node: Node3D,
-	facing_dir: MapUtility.Direction,
-	cell: Vector3i,
-	primary_cast: bool) -> void:
+func init_ability(node: Node3D, ability_data: AbilityData) -> void:
 
-	_node = node
+	_ability_data = ability_data
+	_body = node
 
-	if(_cast_point == CastPoint.Forward):
-		_starting_cell = cell + Vector3i(MapUtility.direction_vectors[facing_dir])
-	else:
-		_starting_cell = cell
+	_starting_cell = MapUtility.world_to_grid_index(node.global_position)
+	_starting_dir = MapUtility.get_closest_direction(-node.basis.z)
 
-	_starting_dir = facing_dir
-	_is_primary_cast = primary_cast
+	if(_ability_data.cast_point == CastPoint.Forward):
+		_starting_cell = _starting_cell + Vector3i(MapUtility.direction_vectors[_starting_dir])
 
-	if(_primary_particles != null):
-		_primary_particles.init_particle()
+	if(_ability_data.primary_particles != null):
+		_primary_particles = _ability_data.primary_particles.initialize() as Particle
 
-	if(_trail_particles != null):
-		_trail_particles.init_particle()
+	if(_ability_data.trail_particles != null):
+		_trail_particles = _ability_data.trail_particles.initialize() as Particle
 
 func _destroy() -> void:
 	if(_destroyed):
@@ -65,10 +46,10 @@ func _destroy() -> void:
 	_enabled = false
 
 	if(_primary_particles != null):
-		_primary_particles.destroy(_primary_linger_duration, global_position)
+		_primary_particles.destroy(_ability_data.primary_linger_duration)
 
 	if(_trail_particles != null):
-		_trail_particles.destroy(_trail_linger_duration, global_position)
+		_trail_particles.destroy(_ability_data.trail_linger_duration)
 
 	_deffered_destroy()
 
@@ -79,4 +60,3 @@ func _deffered_destroy() -> void:
 func _process(delta: float) -> void:
 	if(!_enabled):
 		return
-	_primary_particles.update_orientation(self.global_position, -self.global_basis.z)

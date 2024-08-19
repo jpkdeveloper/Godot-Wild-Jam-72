@@ -1,42 +1,43 @@
 class_name ProjectileAbility
 extends Ability
 
-@export var _speed: float = 5
-@export var _duration: float = 10
-@export var _pierces: bool = false
+@export var _area: Area3D
 
+var _projectile_data: ProjectileAbilityData:
+	get:
+		return _ability_data as ProjectileAbilityData
 var _has_reoccured:  = false
+var _duration: float
+var _character_body: CharacterBody3D
 
 var _previous_hits: Array[Entity]
 
 func _ready() -> void:
 	super()
+	_character_body = _body as CharacterBody3D
 
-func init_ability(
-	node: Node3D,
-	facing_dir: MapUtility.Direction,
-	cell: Vector3i,
-	primary_cast: bool) -> void:
-	super(node, facing_dir, cell, primary_cast)
-	_duration = _duration + Time.get_unix_time_from_system()
+func init_ability(node: Node3D, ability_data: AbilityData) -> void:
 
-	look_at(MapUtility.direction_vectors[_starting_dir])
-	global_position = GameManager.current_level.grid.grid_index_to_world_position(_starting_cell)
-	global_position.y = MapUtility.CELL_CENTER_OFFSET
+	super(node, ability_data)
+	_duration = _projectile_data._duration + Time.get_unix_time_from_system()
+
+	_character_body.look_at(MapUtility.direction_vectors[_starting_dir])
+	_character_body.global_position = MapUtility.cell_to_world_position(_starting_cell)
+	_character_body.global_position.y = MapUtility.CELL_CENTER_OFFSET
 	_enabled = true
 
 func _check_hits():
-	var hits: Array[Node3D] = _hitbox.get_overlapping_bodies()
+	var hits: Array[Node3D] = _area.get_overlapping_bodies()
 	if(hits != null && hits.size() > 0):
 		for hit in hits:
 			if(hit is Entity && !_previous_hits.has(hit)):
-				hit.reduce_health(_damage)
-				hit.set_effect(effect_type_set)
-				hit.remove_effect(effect_type_unset)
+				hit.reduce_health(_ability_data.damage)
+				hit.set_effect(_ability_data.effect_type_set)
+				hit.remove_effect(_ability_data.effect_type_unset)
 
-				if(_node is Entity):
-					var entity = _node as Entity
-					entity.add_mana(_mana_drain)
+				if(hit is Entity):
+					var entity = hit as Entity
+					entity.add_mana(_ability_data.mana_drain)
 				_previous_hits.append(hit)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -48,8 +49,8 @@ func _physics_process(delta: float) -> void:
 		_destroy()
 		return
 
-	velocity = _speed * -global_basis.z
-	move_and_slide()
-	_primary_particles.update_orientation(global_position, -global_basis.z)
+	_character_body.velocity = _projectile_data.speed * -_character_body.global_basis.z
+	_character_body.move_and_slide()
+	#_primary_particles.update_orientation(_character_body.global_position, -_character_body.global_basis.z)
 
 	_check_hits()

@@ -1,11 +1,9 @@
-[gd_scene load_steps=13 format=3 uid="uid://10b55i8qrim7"]
+[gd_scene load_steps=12 format=3 uid="uid://10b55i8qrim7"]
 
 [ext_resource type="Script" path="res://Scripts/Trap/projectile_trap.gd" id="1_t8ba7"]
-[ext_resource type="PackedScene" uid="uid://dhskj82rjccht" path="res://Prefabs/Abilities/trap_fireball_ability.tscn" id="2_f7vpv"]
+[ext_resource type="PackedScene" uid="uid://de5b77ftu7yim" path="res://Prefabs/Abilities/ProjectileAbilities/fireball_trap_ability.tscn" id="2_1ib7m"]
 [ext_resource type="PackedScene" uid="uid://tg8ajuvwt5om" path="res://Prefabs/Dungeon/stand.tscn" id="2_u3d78"]
 [ext_resource type="Material" uid="uid://cr2itp8gx83dq" path="res://Resources/Materials/fireball_trail_material.tres" id="3_s3av2"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_4susl"]
 
 [sub_resource type="Curve" id="Curve_e14t8"]
 _data = [Vector2(0, 0.527472), 0.0, 0.0, 0, 0, Vector2(0.0539419, 1), 0.0, 0.0, 0, 0, Vector2(0.514523, 1), 0.0, 0.0, 0, 0, Vector2(0.796681, 0.78022), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -47,16 +45,12 @@ material = ExtResource("3_s3av2")
 [node name="FireballTrap" type="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.38927, 0)
 script = ExtResource("1_t8ba7")
-_ability = ExtResource("2_f7vpv")
+_ability = ExtResource("2_1ib7m")
 
 [node name="Stand" parent="." instance=ExtResource("2_u3d78")]
 transform = Transform3D(1, 0, 0, 0, 1, -1.62921e-07, 0, 1.62921e-07, 1, 0, -1.56502, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-visible = false
-mesh = SubResource("SphereMesh_4susl")
-
-[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+[node name="FlameParticles" type="GPUParticles3D" parent="."]
 amount = 20
 lifetime = 2.0
 randomness = 1.0

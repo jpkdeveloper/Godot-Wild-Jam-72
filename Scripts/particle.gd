@@ -7,16 +7,10 @@ var enabled: bool = false
 var destroyed: bool = false
 
 func _ready() -> void:
-	emitting = false
-
-func init_particle() -> void:
-	if(destroyed || enabled):
-		return
-
 	emitting = true
 	enabled = true
 
-func destroy(linger_time: float, detach_pos: Vector3) -> void:
+func destroy(linger_time: float) -> void:
 	if(destroyed):
 		return
 	destroyed = true

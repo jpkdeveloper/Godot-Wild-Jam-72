@@ -33,6 +33,21 @@ func get_closest_direction(direction: Vector3) -> Direction:
 
 	return closest_direction
 
+func world_to_cell(world_position: Vector3) -> Vector3i:
+	var vector: Vector3 = Vector3(
+		(world_position.x) / CELL_SIZE,
+		0,
+		(world_position.z) /CELL_SIZE)
+
+	return Vector3i(floor(vector.x), 0, floor(vector.z))
+
+func cell_to_world_position(cell_position: Vector3i) -> Vector3:
+	return Vector3(
+		(cell_position.x * CELL_SIZE) + CELL_CENTER_OFFSET,
+		0,
+		(cell_position.z * CELL_SIZE) + CELL_CENTER_OFFSET
+	)
+
 # Function to get new direction when rotating left
 func left_direction(current_direction: Direction) -> Direction:
 	var new_index = (current_direction - 1 + 4) % 4

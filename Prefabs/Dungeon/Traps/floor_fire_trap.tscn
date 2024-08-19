@@ -1,63 +1,13 @@
-[gd_scene load_steps=12 format=3 uid="uid://d3sw22prpu56s"]
+[gd_scene load_steps=4 format=3 uid="uid://d3sw22prpu56s"]
 
 [ext_resource type="Script" path="res://Scripts/Trap/area_trap.gd" id="2_8cav5"]
-[ext_resource type="PackedScene" uid="uid://dhskj82rjccht" path="res://Prefabs/Abilities/trap_fireball_ability.tscn" id="2_xmd0t"]
-[ext_resource type="PackedScene" uid="uid://nj5kidlos4no" path="res://Prefabs/Dungeon/floor_fire.tscn" id="3_ib5bc"]
-[ext_resource type="Material" uid="uid://cr2itp8gx83dq" path="res://Resources/Materials/fireball_trail_material.tres" id="3_wjrsx"]
+[ext_resource type="PackedScene" uid="uid://blxy2bexaju3i" path="res://Prefabs/Abilities/AreaAbilities/chilling_touch_ability.tscn" id="2_8tkmv"]
+[ext_resource type="PackedScene" uid="uid://nj5kidlos4no" path="res://Prefabs/Dungeon/floor_venting_trap.tscn" id="3_ib5bc"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_i127c"]
-size = Vector3(2, 1, 2)
-
-[sub_resource type="Curve" id="Curve_5ukxm"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.244813, 1), 0.0, 0.0, 0, 0, Vector2(0.738589, 0.736264), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 4
-
-[sub_resource type="CurveTexture" id="CurveTexture_4amva"]
-curve = SubResource("Curve_5ukxm")
-
-[sub_resource type="Curve" id="Curve_aaq2a"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.356847, 0.538462), 0.0, 0.0, 0, 0, Vector2(0.543568, 1), 0.0, 0.0, 0, 0, Vector2(0.871369, 0.879121), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 5
-
-[sub_resource type="CurveTexture" id="CurveTexture_nneas"]
-curve = SubResource("Curve_aaq2a")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a1vrv"]
-emission_shape_scale = Vector3(1, 0, 1)
-emission_shape = 3
-emission_box_extents = Vector3(1, 1, 1)
-spread = 180.0
-gravity = Vector3(0, 3, 0)
-scale_min = 0.0
-scale_curve = SubResource("CurveTexture_nneas")
-alpha_curve = SubResource("CurveTexture_4amva")
-
-[sub_resource type="QuadMesh" id="QuadMesh_fko26"]
-material = ExtResource("3_wjrsx")
-
-[node name="FloorFireTrap" type="Node3D" node_paths=PackedStringArray("_particles", "_hitbox")]
+[node name="FloorFireTrap" type="Node3D"]
 transform = Transform3D(1.2, 0, 0, 0, 1, -1.95505e-07, 0, 1.62921e-07, 1.2, 0, 0, 0)
 script = ExtResource("2_8cav5")
-_particles = NodePath("FireParticles")
-_hitbox = NodePath("Area3D")
-_ability = ExtResource("2_xmd0t")
-
-[node name="Area3D" type="Area3D" parent="."]
-collision_layer = 0
-collision_mask = 6144
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.646752, -1.05369e-07)
-shape = SubResource("BoxShape3D_i127c")
-
-[node name="FireParticles" type="GPUParticles3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0993916, -1.6193e-08)
-amount = 200
-lifetime = 1.5
-speed_scale = 1.25
-randomness = 1.0
-process_material = SubResource("ParticleProcessMaterial_a1vrv")
-draw_pass_1 = SubResource("QuadMesh_fko26")
+_ability = ExtResource("2_8tkmv")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="."]
 transform = Transform3D(0.970296, 0.0747583, -0.230082, -1.66288e-07, 0.951057, 0.309017, 0.241922, -0.299838, 0.922806, 0, 0.848114, 0.0522765)
