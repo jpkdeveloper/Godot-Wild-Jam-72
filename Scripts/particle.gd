@@ -21,8 +21,8 @@ func destroy(linger_time: float) -> void:
 	await get_tree().create_timer(DESTROY_DELAY).timeout
 	queue_free()
 
-func update_position(world_pos: Vector3):
+func update_position(world_pos: Vector3) -> void:
 	global_position = world_pos
 
-func update_direction(dir: Vector3):
+func update_direction(dir: Vector3) -> void:
 	look_at(dir)

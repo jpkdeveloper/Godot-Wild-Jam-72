@@ -54,8 +54,8 @@ func toggle_bound_rune(rune: Rune) -> bool:
 
 func get_active_rune_mask() -> int:
 	var rune_mask: int = 0
-	for rune in _rune_dict.keys():
-		var is_active = _rune_dict[rune]
+	for rune: Rune in _rune_dict.keys():
+		var is_active: bool = _rune_dict[rune]
 		if(is_active):
 			rune_mask |= rune.get_rune_type()
 	return rune_mask

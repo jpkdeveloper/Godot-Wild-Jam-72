@@ -1,12 +1,12 @@
 class_name Player
 extends Entity
 
-const MOUSE_SENSITIVITY = 0.05
-const SPEED = 13.0
-const MOVEMENT_STOPPING_DISTANCE = 0.025
+const MOUSE_SENSITIVITY: float = 0.05
+const SPEED: float = 13.0
+const MOVEMENT_STOPPING_DISTANCE: float = 0.025
 
-var camera
-var rotation_helper
+var camera: Camera3D
+var rotation_helper: Node3D
 var facing_dir: MapUtility.Direction
 
 var current_grid_location: Vector3i
@@ -28,7 +28,7 @@ var yaw: float = 0.0
 @export var health_bar: ProgressBar
 @export var mana_bar: ProgressBar
 
-func _ready():
+func _ready() -> void:
 	super()
 	camera = $RotationHelper/Camera
 	rotation_helper = $RotationHelper
@@ -44,20 +44,21 @@ func _ready():
 	var cell: GridCell = GameManager.current_level.grid.get_grid_cell(current_grid_location.x, current_grid_location.z)
 	cell.occupied = true
 
-func _physics_process(delta):
+func _physics_process(delta: float) -> void:
 	if moving:
 		if GameManager.current_level.grid.world_to_grid_index(position) != current_grid_location:
 			var cell: GridCell = GameManager.current_level.grid.get_grid_cell(current_grid_location.x, current_grid_location.z)
 			cell.occupied = false
 			#print("Player moved from %s to %s" % [str(current_grid_location), str(target_grid_pos)])
 			current_grid_location = target_grid_pos
+			print(current_grid_location)
 		if position.distance_to(target_position) > MOVEMENT_STOPPING_DISTANCE:
 			position = position.move_toward(target_position, SPEED * delta)
 		else:
 			moving = false
 			current_grid_location = target_grid_pos
 
-func _input(event):
+func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE:
 		# Re-capture mouse when the window is clicked
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -80,7 +81,7 @@ func _input(event):
 	if event is InputEventMouseMotion:
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 
-			var mouse_delta = event.relative
+			var mouse_delta: Vector2 = event.relative
 			yaw -= mouse_delta.x * mouse_sensitivity
 			yaw = clamp(yaw, -45, 45)
 			pitch -= mouse_delta.y * mouse_sensitivity
@@ -134,7 +135,7 @@ func _input(event):
 		look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
 
 
-func _get_facing_dir():
+func _get_facing_dir() -> MapUtility.Direction:
 	if self.rotation.y < 0.75 and self.rotation.y >= -0.75:
 		return MapUtility.Direction.North
 	elif self.rotation.y < -0.75 and self.rotation.y >= -2.25:
@@ -144,7 +145,7 @@ func _get_facing_dir():
 	else:
 		return MapUtility.Direction.South
 
-func _interact():
+func _interact() -> void:
 	var result: Dictionary = _try_raycast()
 	if(result == null):
 		return
@@ -192,12 +193,12 @@ func _cast_ability() -> void:
 			state_machine = animation_tree["parameters/SpellBook_Disabled_FSM/playback"]
 			state_machine.travel("Shoot_SpellBook_Close_Blend")
 
-func _raycast_is_within_cell(hit_position) -> bool:
+func _raycast_is_within_cell(hit_position: Vector3) -> bool:
 	return abs(hit_position.x - position.x) <= MapUtility.CELL_SIZE / 2 && \
 	abs(hit_position.y - position.y) <= MapUtility.CELL_SIZE && \
 	abs(hit_position.z - position.z) <= MapUtility.CELL_SIZE / 2
 
-func _move_in_dir(dir: MapUtility.Direction):
+func _move_in_dir(dir: MapUtility.Direction) -> void:
 	var next_index: Vector3i = GameManager.current_level.grid.get_next_index_from_dir(current_grid_location, dir)
 	var grid_cell: GridCell = GameManager.current_level.grid.grid_dict.get(next_index, null)
 
@@ -214,14 +215,14 @@ func _move_in_dir(dir: MapUtility.Direction):
 			cell.occupied = true
 			moving = true
 
-func add_health(amount: int):
+func add_health(amount: int) -> void:
 	super(amount)
 	health_bar.value = get_current_health()
 
-func add_max_health(amount: int):
+func add_max_health(amount: int) -> void:
 	super(amount)
 	health_bar.max_value = get_max_health()
 
-func reduce_health(amount: int):
+func reduce_health(amount: int) -> void:
 	super(amount)
 	health_bar.value = get_current_health()

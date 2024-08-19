@@ -14,7 +14,7 @@ func init_grid() -> void:
 	var boundary_x_indicies: Array[Vector3i] = _grid_map_boundary_x.get_used_cells()
 	var boundary_z_indicies: Array[Vector3i] = _grid_map_boundary_z.get_used_cells()
 
-	for index in floor_indicies:
+	for index: Vector3i in floor_indicies:
 		if(!is_grid_cell_set(index.x, index.z)):
 			set_grid_cell(index.x, index.z)
 		grid_dict[index].ground = true
@@ -22,11 +22,11 @@ func init_grid() -> void:
 	var boundary_x_mesh_library: MeshLibrary = _grid_map_boundary_x.mesh_library
 	var item_list: PackedInt32Array = boundary_x_mesh_library.get_item_list()
 
-	for item in item_list:
+	for item: int in item_list:
 		pass
 		#print(item)
 
-	for index in boundary_x_indicies:
+	for index: Vector3i in boundary_x_indicies:
 		if(!is_grid_cell_set(index.x, index.z)):
 			set_grid_cell(index.x, index.z)
 		var cell_mesh_index: int = _grid_map_boundary_x.get_cell_item(index)
@@ -46,7 +46,7 @@ func init_grid() -> void:
 			grid_dict[index].x_wall = true
 
 	var boundary_z_mesh_library: MeshLibrary = _grid_map_boundary_z.mesh_library
-	for index in boundary_z_indicies:
+	for index: Vector3i in boundary_z_indicies:
 		if(!is_grid_cell_set(index.x, index.z)):
 			set_grid_cell(index.x, index.z)
 		var cell_mesh_index: int = _grid_map_boundary_z.get_cell_item(index)
@@ -122,24 +122,24 @@ func get_boundary_index_offset_from_dir(dir: MapUtility.Direction) -> Vector3i:
 func get_index_offset_from_dir(dir: MapUtility.Direction) -> Vector3:
 	return MapUtility.direction_vectors[dir]
 
-func get_pathfinding_point_id(cell_idx: Vector3i):
+func get_pathfinding_point_id(cell_idx: Vector3i) -> int:
 	return astar_idx_to_id[cell_idx]
 
 func get_grid_path(from_idx: Vector3i, to_idx: Vector3i) -> PackedVector3Array:
-	var from_id = get_pathfinding_point_id(from_idx)
-	var to_id = get_pathfinding_point_id(to_idx)
+	var from_id: int = get_pathfinding_point_id(from_idx)
+	var to_id: int = get_pathfinding_point_id(to_idx)
 	return astar.get_point_path(from_id, to_id)
 
-func _build_pathfinding_map():
+func _build_pathfinding_map() -> void:
 	astar = AStar3D.new()
 
-	for idx in grid_dict:
-		var point_id = astar.get_available_point_id()
+	for idx: Vector3i in grid_dict:
+		var point_id: int = astar.get_available_point_id()
 		astar_idx_to_id[idx] = point_id
 		astar.add_point(point_id, idx)
 
-	for current_idx in grid_dict:
-		for dir in MapUtility.Direction.values():
+	for current_idx: Vector3i in grid_dict:
+		for dir: MapUtility.Direction in MapUtility.Direction.values():
 			var adjacent_idx: Vector3i = GameManager.current_level.grid.get_next_index_from_dir(current_idx, dir)
 			var adjacent_cell: GridCell = GameManager.current_level.grid.grid_dict.get(adjacent_idx, null)
 
@@ -150,7 +150,7 @@ func _build_pathfinding_map():
 			if has_boundary:
 				continue
 
-			var current_id = astar_idx_to_id[current_idx]
-			var adjacent_id = astar_idx_to_id[adjacent_idx]
+			var current_id: int = astar_idx_to_id[current_idx]
+			var adjacent_id: int = astar_idx_to_id[adjacent_idx]
 			if not astar.are_points_connected(current_id, adjacent_id):
 				astar.connect_points(current_id, adjacent_id)

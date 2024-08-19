@@ -134,16 +134,16 @@ func get_current_health() -> int:
 func get_max_health() -> int:
 	return _max_health
 
-func add_health(amount: int):
+func add_health(amount: int) -> void:
 	_current_health += amount
 	if(_current_health > _max_health):
 		_current_health = _max_health
 
-func add_max_health(amount: int):
+func add_max_health(amount: int) -> void:
 	_max_health += amount
 	_current_health += amount
 
-func reduce_health(amount: int):
+func reduce_health(amount: int) -> void:
 	_current_health -= amount
 	if(_current_health <= 0):
 		#die
@@ -158,16 +158,16 @@ func get_current_mana() -> int:
 func get_max_mana() -> int:
 	return _max_health
 
-func add_mana(amount: int):
+func add_mana(amount: int) -> void:
 	_current_mana += amount
 	if(_current_mana > _max_mana):
 		_current_mana = _max_mana
 
-func add_max_mana(amount: int):
+func add_max_mana(amount: int) -> void:
 	_max_mana += amount
 	_current_mana += amount
 
-func reduce_mana(amount: int):
+func reduce_mana(amount: int) -> void:
 	_current_mana -= amount
 	if(_current_mana <= 0):
 		_current_mana = 0
@@ -177,7 +177,7 @@ var _move_speed: float = 1
 func get_move_speed() -> float:
 	return _move_speed
 
-func _update_move_speed():
+func _update_move_speed() -> void:
 	var new_movespeed: float = _default_move_speed
 	if(_stunned || _frozen):
 		new_movespeed = 0
@@ -189,7 +189,7 @@ func _update_move_speed():
 	if(_chilled):
 		new_movespeed += -(new_movespeed * EffectUtility.CHILL_SLOW_PERCENT)
 
-func set_effect(effect: EffectUtility.EffectType):
+func set_effect(effect: EffectUtility.EffectType) -> void:
 	match effect:
 		EffectUtility.EffectType.BURNING:
 			if(frozen || chilled || drenched):
@@ -228,7 +228,7 @@ func set_effect(effect: EffectUtility.EffectType):
 			poisoned = false
 			rejuvenating = true
 
-func remove_effect(effect: EffectUtility.EffectType):
+func remove_effect(effect: EffectUtility.EffectType) -> void:
 	match effect:
 		EffectUtility.EffectType.BURNING:
 			burning = false
@@ -249,7 +249,7 @@ func remove_effect(effect: EffectUtility.EffectType):
 		EffectUtility.EffectType.REJUVENATING:
 			rejuvenating = false
 
-func _resolve_effect_durations():
+func _resolve_effect_durations() -> void:
 	if(burning):
 		if(_burning_duration < Time.get_unix_time_from_system()):
 			burning = false
