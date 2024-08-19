@@ -9,8 +9,8 @@ var _door_dict: Dictionary = {}
 @export var _wooden_door_locked: PackedScene
 @export var _wooden_door_unlocked: PackedScene
 
-@export var _area_ability_prefab_scene: PackedScene
-@export var _projectile_ability_prefab_scene: PackedScene
+@export var _area_ability_scene: PackedScene
+@export var _projectile_ability_scene: PackedScene
 
 func _ready():
 	_door_dict = {
@@ -31,7 +31,7 @@ func try_get_door_prefab(prefab_string: String) -> Door:
 		return null
 
 func get_area_ability_prefab() -> AreaAbility:
-	return _area_ability_prefab_scene.instantiate()
+	return _area_ability_scene.instantiate()
 
 func get_projectile_ability_prefab() -> ProjectileAbility:
-	return _projectile_ability_prefab_scene.instantiate()
+	return _projectile_ability_scene.instantiate()

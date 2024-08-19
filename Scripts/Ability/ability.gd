@@ -25,19 +25,20 @@ func _ready() -> void:
 func init_ability(node: Node3D, ability_data: AbilityData) -> void:
 
 	_ability_data = ability_data
-	_body = node
 
-	_starting_cell = MapUtility.world_to_grid_index(node.global_position)
+	_starting_cell = MapUtility.world_to_cell(node.global_position)
 	_starting_dir = MapUtility.get_closest_direction(-node.basis.z)
 
 	if(_ability_data.cast_point == CastPoint.Forward):
 		_starting_cell = _starting_cell + Vector3i(MapUtility.direction_vectors[_starting_dir])
 
 	if(_ability_data.primary_particles != null):
-		_primary_particles = _ability_data.primary_particles.initialize() as Particle
+		_primary_particles = _ability_data.primary_particles.instantiate() as Particle
+		_body.add_child(_primary_particles)
 
 	if(_ability_data.trail_particles != null):
-		_trail_particles = _ability_data.trail_particles.initialize() as Particle
+		_trail_particles = _ability_data.trail_particles.instantiate() as Particle
+		_body.add_child(_trail_particles)
 
 func _destroy() -> void:
 	if(_destroyed):

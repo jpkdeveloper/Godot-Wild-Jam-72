@@ -24,6 +24,8 @@ func init_ability(node: Node3D, ability_data: AbilityData) -> void:
 	_character_body.look_at(MapUtility.direction_vectors[_starting_dir])
 	_character_body.global_position = MapUtility.cell_to_world_position(_starting_cell)
 	_character_body.global_position.y = MapUtility.CELL_CENTER_OFFSET
+	_primary_particles.update_orientation(_character_body.global_position, -_character_body.global_basis.z)
+	_trail_particles.update_orientation(_character_body.global_position, -_character_body.global_basis.z)
 	_enabled = true
 
 func _check_hits():

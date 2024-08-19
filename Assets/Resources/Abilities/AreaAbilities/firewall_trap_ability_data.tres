@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AreaAbilityData" load_steps=3 format=3 uid="uid://4k4q27mdic56"]
+
+[ext_resource type="Script" path="res://Scripts/Ability/area_ability_data.gd" id="1_padqu"]
+[ext_resource type="PackedScene" uid="uid://chylmf4lebfpx" path="res://Prefabs/Particles/sap_particle.tscn" id="1_uqy6n"]
+
+[resource]
+script = ExtResource("1_padqu")
+_area_type = 0
+_persists = false
+_duration = 0.0
+_tick_interval = 0.0
+_cast_point = 1
+_mana_cost = 1
+_damage = 1
+_mana_drain = 1
+effect_type_set = 0
+effect_type_unset = 0
+_primary_particles = ExtResource("1_uqy6n")
+_primary_linger_duration = 2.0
+_trail_linger_duration = 2.0
+_hit_linger_duration = 2.0
