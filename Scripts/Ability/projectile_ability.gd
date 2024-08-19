@@ -6,6 +6,7 @@ extends Ability
 var _projectile_data: ProjectileAbilityData:
 	get:
 		return _ability_data as ProjectileAbilityData
+
 var _has_reoccured: bool  = false
 var _duration: float
 var _character_body: CharacterBody3D
@@ -28,10 +29,10 @@ func init_ability(node: Node3D, ability_data: AbilityData) -> void:
 	_trail_particles.update_position(_character_body.global_position)
 	_enabled = true
 
-func _check_hits():
+func _check_hits() -> void:
 	var hits: Array[Node3D] = _area.get_overlapping_bodies()
 	if(hits != null && hits.size() > 0):
-		for hit in hits:
+		for hit: Node3D in hits:
 			if(hit is Entity && !_previous_hits.has(hit)):
 				hit.reduce_health(_ability_data.damage)
 				print(_ability_data.damage)
@@ -43,7 +44,7 @@ func _check_hits():
 				_previous_hits.append(hit)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if(!_enabled):
 		return
 

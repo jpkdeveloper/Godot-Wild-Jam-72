@@ -10,5 +10,5 @@ var z_door: Door = null;
 
 var occupied: bool = false;
 
-func _init():
+func _init() -> void:
 	pass

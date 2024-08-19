@@ -37,16 +37,16 @@ func init_ability(node: Node3D, ability_data: AbilityData) -> void:
 
 	_enabled = true
 
-func _single_area_behaviour():
+func _single_area_behaviour() -> void:
 	_area_body.look_at(MapUtility.direction_vectors[_starting_dir])
 	_area_body.global_position = GameManager.current_level.grid.grid_index_to_world_position(_starting_cell)
 	_area_body.global_position.y = MapUtility.CELL_CENTER_OFFSET
 	pass
 
-func _cross_area_behaviour():
+func _cross_area_behaviour() -> void:
 	pass
 
-func _line_area_behaviour():
+func _line_area_behaviour() -> void:
 	pass
 
 func _check_hits():
@@ -62,7 +62,7 @@ func _check_hits():
 				entity.add_mana(_ability_data.mana_drain)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if(!_enabled):
 		return
 

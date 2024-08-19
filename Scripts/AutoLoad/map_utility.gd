@@ -2,8 +2,8 @@
 #MapUtility
 extends Node
 
-const CELL_SIZE = 5.0
-const CELL_CENTER_OFFSET = CELL_SIZE / 2
+const CELL_SIZE: float = 5.0
+const CELL_CENTER_OFFSET: float = CELL_SIZE / 2
 
 enum Direction {
 	North = 0, # -Z
@@ -24,9 +24,9 @@ func get_closest_direction(direction: Vector3) -> Direction:
 	var closest_direction: Direction
 	var max_dot: float = -INF
 
-	for key in direction_vectors.keys():
-		var direction_vector = direction_vectors[key]
-		var dot = direction.dot(direction_vector)
+	for key: Direction in direction_vectors.keys():
+		var direction_vector: Vector3 = direction_vectors[key]
+		var dot: float = direction.dot(direction_vector)
 		if dot > max_dot:
 			max_dot = dot
 			closest_direction = key
@@ -50,14 +50,14 @@ func cell_to_world_position(cell_position: Vector3i) -> Vector3:
 
 # Function to get new direction when rotating left
 func left_direction(current_direction: Direction) -> Direction:
-	var new_index = (current_direction - 1 + 4) % 4
+	var new_index: int = (current_direction - 1 + 4) % 4
 	return Direction.values()[new_index]
 
 # Function to get new direction when rotating right
 func right_direction(current_direction: Direction) -> Direction:
-	var new_index = (current_direction + 1) % 4
+	var new_index: int = (current_direction + 1) % 4
 	return Direction.values()[new_index]
 
-func opposite_direction(current_direction: Direction):
-	var new_index = (current_direction + 2) % 4
+func opposite_direction(current_direction: Direction) -> Direction:
+	var new_index: int = (current_direction + 2) % 4
 	return Direction.values()[new_index]

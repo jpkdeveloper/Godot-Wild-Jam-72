@@ -1,15 +1,15 @@
 class_name Enemy
 extends CharacterBody3D
 
-const MOVEMENT_SPEED = 13.0
-const MOVEMENT_STOPPING_DISTANCE = 0.025
-const MOVEMENT_DELAY_SECS = 0.6
-#const ROTATION_SPEED = 1.0
-#const ROTATION_STOPPING_ANGLE = 4
-const ROTATION_DELAY_SECS = 0.4
-const AGGRO_RANGE_SQUARES = 2
-const ATTACK_DELAY_SECS = 1
-const ENEMY_LAYER_BIT = 12
+const MOVEMENT_SPEED: float = 13.0
+const MOVEMENT_STOPPING_DISTANCE: float = 0.025
+const MOVEMENT_DELAY_SECS: float = 0.6
+#const ROTATION_SPEED: float = 1.0
+#const ROTATION_STOPPING_ANGLE: float = 4
+const ROTATION_DELAY_SECS: float = 0.4
+const AGGRO_RANGE_SQUARES: int = 2
+const ATTACK_DELAY_SECS: float = 1
+const ENEMY_LAYER_BIT: int = 12
 
 enum MovementState {
 	None,
@@ -26,10 +26,8 @@ var facing_dir: MapUtility.Direction
 
 var current_grid_location: Vector3i
 var patrol_points: PackedVector3Array = [
-	Vector3(-1, 0, 12),
-	Vector3( 3, 0, 12),
-	Vector3( 3, 0, 9),
-	Vector3(-1, 0, 9),
+	Vector3(2, 0, 2),
+	Vector3(-3, 0, 2),
 ]
 var next_patrol_point_idx: int = 0
 
@@ -67,15 +65,15 @@ func _player_in_aggro_range() -> bool:
 	return current_grid_location.distance_to(player.current_grid_location) <= AGGRO_RANGE_SQUARES
 
 func _player_in_los() -> bool:
-	var ray_length = 1000
-	var from = Vector3(position.x, 1, position.z)
-	var to = Vector3(player.position.x, 1, player.position.z)
+	var ray_length: float = 1000
+	var from: Vector3 = Vector3(position.x, 1, position.z)
+	var to: Vector3 = Vector3(player.position.x, 1, player.position.z)
 	return _raycast_hit_player(from, to, ray_length)
 
 func _player_in_direct_los() -> bool:
-	var ray_length = 1000
-	var from = Vector3(position.x, 1, position.z)
-	var to = from + (global_transform.basis.z * ray_length)
+	var ray_length: float = 1000
+	var from: Vector3 = Vector3(position.x, 1, position.z)
+	var to: Vector3 = from + (global_transform.basis.z * ray_length)
 	return _raycast_hit_player(from, to, ray_length)
 
 func _raycast_hit_player(from: Vector3, to: Vector3, length: float) -> bool:
@@ -87,39 +85,38 @@ func _raycast_hit_player(from: Vector3, to: Vector3, length: float) -> bool:
 	var space_state: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	var result: Dictionary = space_state.intersect_ray(ray_query)
 
-	DrawLine3D.DrawLine(from, result.position, Color(0, 0, 1), 1.5)
-
 	if result.size() > 0:
+		DrawLine3D.DrawLine(from, result.position, Color(0, 0, 1), 1.5)
 		if result.collider is Player:
 			return true
 	return false
 
 func _get_next_patrol_point() -> Vector3i:
-	var current_patrol_point = Vector3i(patrol_points[next_patrol_point_idx])
+	var current_patrol_point: Vector3i = Vector3i(patrol_points[next_patrol_point_idx])
 	next_patrol_point_idx = (next_patrol_point_idx + 1) % len(patrol_points)
 	if current_patrol_point == current_grid_location:
 		current_patrol_point =  Vector3i(patrol_points[next_patrol_point_idx])
 		next_patrol_point_idx = (next_patrol_point_idx + 1) % len(patrol_points)
 	return current_patrol_point
 
-func _set_path_to(target: Vector3i):
+func _set_path_to(target: Vector3i) -> void:
 	point_path = GameManager.current_level.grid.get_grid_path(current_grid_location, target)
 	#print("path_target=%s path_len=%d" % [str(current_patrol_point), len(point_path)])
 	next_point_path_idx = 0
 	has_path = true
 
-func _set_next_path_target():
+func _set_next_path_target() -> void:
 	target_grid_pos = point_path[next_point_path_idx]
 	#print("target_node_idx=%d target_node_pos=%s" % [next_point_path_idx, str(target_grid_pos)])
 	next_point_path_idx += 1
 	target_position = GameManager.current_level.grid.grid_index_to_world_position(target_grid_pos)
 
-func _manhattan_distance(a: Vector3i, b: Vector3i):
+func _manhattan_distance(a: Vector3i, b: Vector3i) -> float:
 	return abs(a.x - b.x) + abs(a.z - b.z)
 
-func _physics_process(delta):
+func _physics_process(delta: float) -> void:
 	if movement_state == MovementState.None:
-		var can_see_player = (_player_in_aggro_range() and _player_in_los()) or _player_in_direct_los()
+		var can_see_player: bool = (_player_in_aggro_range() and _player_in_los()) or _player_in_direct_los()
 		if chasing_player:
 			if not can_see_player:
 				chasing_player = false
@@ -150,7 +147,7 @@ func _physics_process(delta):
 					has_path = false
 			if not has_path:
 				#print("Getting a new path...")
-				var next_patrol_point = _get_next_patrol_point()
+				var next_patrol_point: Vector3 = _get_next_patrol_point()
 				_set_path_to(next_patrol_point)
 			_set_next_path_target()
 			movement_state = MovementState.Rotating
@@ -165,9 +162,13 @@ func _physics_process(delta):
 					#print("State: Attacking")
 				else:
 					var cell: GridCell = GameManager.current_level.grid.get_grid_cell(target_grid_pos.x, target_grid_pos.z)
-					cell.occupied = true
-					movement_state = MovementState.Moving
-					#print("State: Moving")
+					if cell.occupied:
+						movement_state = MovementState.None
+						#print("State: None")
+					else:
+						cell.occupied = true
+						movement_state = MovementState.Moving
+						#print("State: Moving")
 		else:
 			if position != target_position and (position - target_position).normalized() != Vector3.UP:
 				#
@@ -208,27 +209,27 @@ func _physics_process(delta):
 				attack_delay_remaining = ATTACK_DELAY_SECS
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
-func _idle_animation():
+func _idle_animation() -> void:
 	animation_tree.set("parameters/Action_State/transition_request", "Stationary")
 
-func _attack_animation():
+func _attack_animation() -> void:
 	animation_tree.set("parameters/Action_State/transition_request", "Stationary")
 	animation_tree.set("parameters/Attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
-func _walk_animation():
+func _walk_animation() -> void:
 	animation_tree.set("parameters/Action_State/transition_request", "Moving")
 	animation_tree.set("parameters/Movement_State/transition_request", "Walking")
 
-func _chase_animation():
+func _chase_animation() -> void:
 	animation_tree.set("parameters/Action_State/transition_request", "Moving")
 	animation_tree.set("parameters/Movement_State/transition_request", "Chasing")
 
-func _rotate_animation():
+func _rotate_animation() -> void:
 	animation_tree.set("parameters/Action_State/transition_request", "Moving")
 	animation_tree.set("parameters/Movement_State/transition_request", "Rotating")
 
-func _death_animation():
+func _death_animation() -> void:
 	animation_tree.set("parameters/Action_State/transition_request", "Death")

@@ -10,7 +10,7 @@ var spell_combinations = {}
 @export var conjure_water_ability_data: AbilityData
 @export var fireball_ability_data: AbilityData
 
-func _ready():
+func _ready() -> void:
 	spell_combinations = {
 		Rune.RuneType.Kenaz | Rune.RuneType.Thurisaz : spark_ability_data,
 		Rune.RuneType.Laguz | Rune.RuneType.Isa : chilling_touch_ability_data,

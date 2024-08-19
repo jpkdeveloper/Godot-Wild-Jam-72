@@ -12,7 +12,7 @@ var _door_dict: Dictionary = {}
 @export var _area_ability_scene: PackedScene
 @export var _projectile_ability_scene: PackedScene
 
-func _ready():
+func _ready() -> void:
 	_door_dict = {
 		"Jail_Door_Locked": _jail_door_locked,
 		"Jail_Door_Unlocked": _jail_door_unlocked,
