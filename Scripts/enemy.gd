@@ -162,9 +162,13 @@ func _physics_process(delta: float) -> void:
 					#print("State: Attacking")
 				else:
 					var cell: GridCell = GameManager.current_level.grid.get_grid_cell(target_grid_pos.x, target_grid_pos.z)
-					cell.occupied = true
-					movement_state = MovementState.Moving
-					#print("State: Moving")
+					if cell.occupied:
+						movement_state = MovementState.None
+						#print("State: None")
+					else:
+						cell.occupied = true
+						movement_state = MovementState.Moving
+						#print("State: Moving")
 		else:
 			if position != target_position and (position - target_position).normalized() != Vector3.UP:
 				#
