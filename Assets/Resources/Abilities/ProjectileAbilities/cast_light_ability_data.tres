@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="ProjectileAbilityData" load_steps=2 format=3 uid="uid://d4ndm74shtte"]
+[gd_resource type="Resource" script_class="ProjectileAbilityData" load_steps=3 format=3 uid="uid://d4ndm74shtte"]
 
+[ext_resource type="PackedScene" uid="uid://dwxnih68p1voo" path="res://Prefabs/Particles/cast_light_particle.tscn" id="1_7nfsg"]
 [ext_resource type="Script" path="res://Scripts/Ability/projectile_ability_data.gd" id="1_tmdct"]
 
 [resource]
@@ -13,6 +14,7 @@ _damage = 1
 _mana_drain = 1
 effect_type_set = 0
 effect_type_unset = 0
+_primary_particles = ExtResource("1_7nfsg")
 _primary_linger_duration = 2.0
 _trail_linger_duration = 2.0
 _hit_linger_duration = 2.0

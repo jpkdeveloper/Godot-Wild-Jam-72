@@ -1,21 +1,24 @@
 class_name Staff
 extends StaticBody3D
 
-var spell_combinations = {
-	Rune.RuneType.Kenaz | Rune.RuneType.Thurisaz : spark_ability,
-	Rune.RuneType.Laguz | Rune.RuneType.Isa : chilling_touch_ability,
-	Rune.RuneType.Perthro | Rune.RuneType.Laguz : sap_ability,
-	Rune.RuneType.Dagaz | Rune.RuneType.Raidho : cast_light_ability,
-	Rune.RuneType.Dagaz | Rune.RuneType.Laguz : conjure_water_ability,
-	Rune.RuneType.Thurisaz | Rune.RuneType.Raidho | Rune.RuneType.Kenaz : fireball_ability,
-}
+var spell_combinations = {}
 
-@export var spark_ability: AbilityData
-@export var chilling_touch_ability: AbilityData
-@export var sap_ability: AbilityData
-@export var cast_light_ability: AbilityData
-@export var conjure_water_ability: AbilityData
-@export var fireball_ability: AbilityData
+@export var spark_ability_data: AbilityData
+@export var chilling_touch_ability_data: AbilityData
+@export var sap_ability_data: AbilityData
+@export var cast_light_ability_data: AbilityData
+@export var conjure_water_ability_data: AbilityData
+@export var fireball_ability_data: AbilityData
+
+func _ready():
+	spell_combinations = {
+		Rune.RuneType.Kenaz | Rune.RuneType.Thurisaz : spark_ability_data,
+		Rune.RuneType.Laguz | Rune.RuneType.Isa : chilling_touch_ability_data,
+		Rune.RuneType.Perthro | Rune.RuneType.Laguz : sap_ability_data,
+		Rune.RuneType.Dagaz | Rune.RuneType.Raidho : cast_light_ability_data,
+		Rune.RuneType.Dagaz | Rune.RuneType.Laguz : conjure_water_ability_data,
+		Rune.RuneType.Thurisaz | Rune.RuneType.Raidho | Rune.RuneType.Kenaz : fireball_ability_data,
+	}
 
 func try_cast_spell(
 	entity: Entity,
@@ -31,7 +34,7 @@ func try_cast_spell(
 		'''
 
 		var ability: Ability
-		if(spell_combinations[rune_mask] == AreaAbilityData):
+		if(spell_combinations[rune_mask] is AreaAbilityData):
 			ability = PrefabManager.get_area_ability_prefab()
 
 		else:

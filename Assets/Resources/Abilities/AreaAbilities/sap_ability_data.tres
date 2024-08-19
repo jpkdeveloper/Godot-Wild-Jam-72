@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="AreaAbilityData" load_steps=2 format=3 uid="uid://8pl1o1we752d"]
+[gd_resource type="Resource" script_class="AreaAbilityData" load_steps=3 format=3 uid="uid://8pl1o1we752d"]
 
 [ext_resource type="Script" path="res://Scripts/Ability/area_ability_data.gd" id="1_42ion"]
+[ext_resource type="PackedScene" uid="uid://chylmf4lebfpx" path="res://Prefabs/Particles/sap_particle.tscn" id="1_xgpi2"]
 
 [resource]
 script = ExtResource("1_42ion")
@@ -14,6 +15,7 @@ _damage = 1
 _mana_drain = 1
 effect_type_set = 0
 effect_type_unset = 0
+_primary_particles = ExtResource("1_xgpi2")
 _primary_linger_duration = 2.0
 _trail_linger_duration = 2.0
 _hit_linger_duration = 2.0

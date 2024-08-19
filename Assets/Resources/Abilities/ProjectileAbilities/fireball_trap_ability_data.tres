@@ -1,22 +1,22 @@
 [gd_resource type="Resource" script_class="ProjectileAbilityData" load_steps=4 format=3 uid="uid://dgdaffhe6oetb"]
 
-[ext_resource type="PackedScene" uid="uid://2dicmv7fi74t" path="res://Prefabs/Particles/fireball_particle.tscn" id="1_d3y0l"]
-[ext_resource type="Script" path="res://Scripts/Ability/projectile_ability_data.gd" id="1_podma"]
-[ext_resource type="PackedScene" uid="uid://d11udo027yrks" path="res://Prefabs/Particles/fireball_trail_particle.tscn" id="2_pywlv"]
+[ext_resource type="PackedScene" uid="uid://2dicmv7fi74t" path="res://Prefabs/Particles/fireball_particle.tscn" id="1_ojgnp"]
+[ext_resource type="PackedScene" uid="uid://d11udo027yrks" path="res://Prefabs/Particles/fireball_trail_particle.tscn" id="2_tc56c"]
+[ext_resource type="Script" path="res://Scripts/Ability/projectile_ability_data.gd" id="3_go05g"]
 
 [resource]
-script = ExtResource("1_podma")
+script = ExtResource("3_go05g")
 _speed = 5.0
 _duration = 10.0
 _pierces = false
-_cast_point = 0
+_cast_point = 1
 _mana_cost = 1
 _damage = 1
 _mana_drain = 1
 effect_type_set = 0
 effect_type_unset = 0
-_primary_particles = ExtResource("1_d3y0l")
-_trail_particles = ExtResource("2_pywlv")
+_primary_particles = ExtResource("1_ojgnp")
+_trail_particles = ExtResource("2_tc56c")
 _primary_linger_duration = 2.0
 _trail_linger_duration = 2.0
 _hit_linger_duration = 2.0

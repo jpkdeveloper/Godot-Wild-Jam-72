@@ -54,28 +54,28 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2.5)
 
 [node name="Skeleton3D" parent="Player/Visuals/Model/Rig" index="1"]
-bones/1/position = Vector3(-3.27419e-22, 0.389376, 1.01518e-15)
-bones/12/rotation = Quaternion(-0.29049, 0.51868, 0.703363, 0.389702)
-bones/21/rotation = Quaternion(0.992456, 0.0831297, 0.0761462, 0.0481851)
-bones/22/rotation = Quaternion(0.292708, 7.42054e-08, -2.02023e-07, 0.956202)
-bones/23/rotation = Quaternion(-0.568039, -0.206104, 0.0589158, 0.794596)
-bones/25/rotation = Quaternion(0.995108, -0.0311191, 0.0307546, 0.0885717)
-bones/26/rotation = Quaternion(0.350045, -6.8372e-08, 2.45813e-07, 0.936733)
-bones/27/rotation = Quaternion(-0.599516, 0.113847, -0.0151177, 0.79208)
-bones/44/position = Vector3(0.520841, 0.770875, -0.0576374)
-bones/46/position = Vector3(-0.510844, 0.770875, 0.0597368)
+bones/1/position = Vector3(-3.03033e-22, 0.384282, 9.2444e-16)
+bones/12/rotation = Quaternion(-0.289904, 0.51744, 0.704301, 0.390093)
+bones/21/rotation = Quaternion(0.990627, 0.0833924, 0.0779598, 0.075014)
+bones/22/rotation = Quaternion(0.363194, 7.38522e-08, -2.54025e-07, 0.931714)
+bones/23/rotation = Quaternion(-0.604811, -0.202692, 0.0709768, 0.766865)
+bones/25/rotation = Quaternion(0.99271, -0.0326177, 0.0301101, 0.112059)
+bones/26/rotation = Quaternion(0.410778, -6.67017e-08, 2.86549e-07, 0.911736)
+bones/27/rotation = Quaternion(-0.632151, 0.112989, -0.0206552, 0.766285)
+bones/44/position = Vector3(0.520841, 0.778691, -0.0576374)
+bones/46/position = Vector3(-0.510844, 0.778691, 0.0597368)
 
 [node name="2H_Staff" parent="Player/Visuals/Model/Rig/Skeleton3D" index="0"]
-transform = Transform3D(0.0960945, -0.711833, 0.053566, -0.517187, -0.106679, -0.489843, 0.492029, 0.0268888, -0.525351, -0.546284, 0.874155, 0.52396)
+transform = Transform3D(0.0960937, -0.711833, 0.0535664, -0.518863, -0.10677, -0.488047, 0.490261, 0.0265237, -0.52702, -0.546285, 0.867298, 0.523238)
 
 [node name="Mage_Hat" parent="Player/Visuals/Model/Rig/Skeleton3D" index="1"]
-transform = Transform3D(0.99972, -0.00612019, 0.0228409, -4.65081e-10, 0.965926, 0.258819, -0.0236466, -0.258746, 0.965656, -5.22592e-09, 1.76781, -1.19526e-07)
+transform = Transform3D(0.99972, -0.00612019, 0.0228409, -4.65081e-10, 0.965926, 0.258819, -0.0236466, -0.258746, 0.965656, -5.22592e-09, 1.76272, -1.19439e-07)
 
 [node name="Mage_Cape" parent="Player/Visuals/Model/Rig/Skeleton3D" index="2"]
-transform = Transform3D(0.996275, -1.53083e-08, 0.0862354, 2.24597e-09, 1, 1.5157e-07, -0.0862354, -1.50812e-07, 0.996275, -1.20105e-08, 1.19959, -1.24319e-07)
+transform = Transform3D(0.996275, -1.53083e-08, 0.0862354, 2.24597e-09, 1, 1.5157e-07, -0.0862354, -1.50812e-07, 0.996275, -1.20105e-08, 1.19449, -1.24232e-07)
 
 [node name="Runes" parent="Player/Visuals/Model/Rig/Skeleton3D" index="3"]
-transform = Transform3D(-0.359451, 0.928962, -0.0884565, 0.495854, 0.109838, -0.861432, -0.790522, -0.353504, -0.500111, 0.265425, 1.32597, 0.688982)
+transform = Transform3D(-0.359451, 0.928962, -0.0884565, 0.495854, 0.109838, -0.861432, -0.790522, -0.353504, -0.500111, 0.265425, 1.32088, 0.688982)
 
 [node name="Grid" type="Node" parent="." node_paths=PackedStringArray("_grid_map_floor", "_grid_map_boundary_x", "_grid_map_boundary_z")]
 script = ExtResource("11_fbo5k")
@@ -177,12 +177,6 @@ data = {
 metadata/_editor_floor_ = Vector3(0, -5, 0)
 
 [node name="Traps" type="Node" parent="."]
-
-[node name="FloorFireTrap" parent="Traps" instance=ExtResource("9_x2ig0")]
-transform = Transform3D(1, 0, 0, 0, 1, -1.62921e-07, 0, 1.62921e-07, 1, 2.67983, 0.289406, 22.9272)
-
-[node name="Floor_Fire" parent="Traps/FloorFireTrap" index="1"]
-surface_material_override/0 = null
 
 [node name="FloorFireTrap2" parent="Traps" instance=ExtResource("9_x2ig0")]
 transform = Transform3D(1, 0, 0, 0, 1, -1.62921e-07, 0, 1.62921e-07, 1, 7.7799, 0.289406, 7.56114)
@@ -327,4 +321,3 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7.4529
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 12.6111, 2.38927, -7.20704)
 
 [editable path="Player"]
-[editable path="Traps/FloorFireTrap"]
