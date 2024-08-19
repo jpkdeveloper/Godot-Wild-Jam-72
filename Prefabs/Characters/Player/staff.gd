@@ -10,12 +10,12 @@ var spell_combinations = {
 	Rune.RuneType.Thurisaz | Rune.RuneType.Raidho | Rune.RuneType.Kenaz : fireball_ability,
 }
 
-@export var spark_ability: PackedScene
-@export var chilling_touch_ability: PackedScene
-@export var sap_ability: PackedScene
-@export var cast_light_ability: PackedScene
-@export var conjure_water_ability: PackedScene
-@export var fireball_ability: PackedScene
+@export var spark_ability: AbilityData
+@export var chilling_touch_ability: AbilityData
+@export var sap_ability: AbilityData
+@export var cast_light_ability: AbilityData
+@export var conjure_water_ability: AbilityData
+@export var fireball_ability: AbilityData
 
 func try_cast_spell(
 	entity: Entity,
@@ -30,15 +30,16 @@ func try_cast_spell(
 			print("Key: ", key)
 		'''
 
-		var ability: Ability = spell_combinations[rune_mask].instantiate() as Ability
+		var ability: Ability
+		if(spell_combinations[rune_mask] == AreaAbilityData):
+			ability = PrefabManager.get_area_ability_prefab()
 
-		if(ability == null):
-			return false
+		else:
+			ability = PrefabManager.get_projectile_ability_prefab()
 
 		get_tree().get_root().add_child(ability)
-		print("CELL IS: ", cell)
-		print("direction IS: ", direction)
-		ability.init_ability(entity, direction, cell, true)
+		ability.init_ability(entity, spell_combinations[rune_mask])
 
 		return true
+
 	return false

@@ -1,13 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://wv4igfbmoii6"]
+[gd_scene load_steps=3 format=3 uid="uid://wv4igfbmoii6"]
 
 [ext_resource type="Script" path="res://Scripts/AutoLoad/prefab_manager.gd" id="1_ydp4d"]
 [ext_resource type="PackedScene" uid="uid://fr16k2jweu08" path="res://Prefabs/Interactables/jail_door_interactable.tscn" id="2_txlce"]
-[ext_resource type="PackedScene" uid="uid://bxgww2ujrlyal" path="res://Prefabs/Abilities/chilling_touch_ability.tscn" id="4_ge7us"]
-[ext_resource type="PackedScene" uid="uid://da1rm7ww8itny" path="res://Prefabs/Abilities/spark_ability.tscn" id="4_rudjw"]
-[ext_resource type="PackedScene" uid="uid://p0usbonoodb" path="res://Prefabs/Abilities/sap_ability.tscn" id="4_xc6vu"]
-[ext_resource type="PackedScene" uid="uid://eq4opvdl3uid" path="res://Prefabs/Abilities/cast_light_ability.tscn" id="6_2ectp"]
-[ext_resource type="PackedScene" uid="uid://fqqowg71h7qk" path="res://Prefabs/Abilities/conjure_water_ability.tscn" id="7_6p1rc"]
-[ext_resource type="PackedScene" uid="uid://cutq8gug3nnry" path="res://Prefabs/Abilities/fireball_ability.tscn" id="8_0ednt"]
 
 [node name="PrefabManager" type="Node"]
 script = ExtResource("1_ydp4d")
@@ -15,15 +9,3 @@ _jail_door_locked = ExtResource("2_txlce")
 _jail_door_unlocked = ExtResource("2_txlce")
 _wooden_door_locked = ExtResource("2_txlce")
 _wooden_door_unlocked = ExtResource("2_txlce")
-_spark_ability = ExtResource("4_rudjw")
-_sap_ability = ExtResource("4_xc6vu")
-_chilling_touch_ability = ExtResource("4_ge7us")
-_cast_light_ability = ExtResource("6_2ectp")
-_conjure_water_ability = ExtResource("7_6p1rc")
-_fireball_ability = ExtResource("8_0ednt")
-
-[node name="Control" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0

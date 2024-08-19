@@ -1,13 +1,30 @@
-[gd_scene load_steps=4 format=3 uid="uid://d3sw22prpu56s"]
+[gd_scene load_steps=6 format=3 uid="uid://d3sw22prpu56s"]
 
 [ext_resource type="Script" path="res://Scripts/Trap/area_trap.gd" id="2_8cav5"]
-[ext_resource type="PackedScene" uid="uid://blxy2bexaju3i" path="res://Prefabs/Abilities/AreaAbilities/chilling_touch_ability.tscn" id="2_8tkmv"]
+[ext_resource type="PackedScene" uid="uid://dvx5cyvwnc3px" path="res://Prefabs/Abilities/area_ability.tscn" id="2_f7eqi"]
 [ext_resource type="PackedScene" uid="uid://nj5kidlos4no" path="res://Prefabs/Dungeon/floor_venting_trap.tscn" id="3_ib5bc"]
+[ext_resource type="PackedScene" uid="uid://bmhwitc654hok" path="res://Prefabs/Particles/chilling_touch_particle.tscn" id="3_ld4uq"]
+
+[sub_resource type="PackedScene" id="PackedScene_q5hkt"]
+_bundled = {
+"base_scene": 0,
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"names": PackedStringArray("ChillingTouchAbility", "_area_type", "_persists", "_duration", "_tick_interval", "StaticBody3D#ChillingTouchParticle"),
+"node_count": 2,
+"node_paths": [NodePath(".")],
+"nodes": PackedInt32Array(-1, -1, 2147483647, 0, -1, 4, 1, 1, 2, 2, 3, 3, 4, 4, 0, 1073741824, 0, 2147483647, 262149, 5, 0, 0),
+"variants": [ExtResource("2_f7eqi"), null, null, null, null, ExtResource("3_ld4uq")],
+"version": 3
+}
 
 [node name="FloorFireTrap" type="Node3D"]
 transform = Transform3D(1.2, 0, 0, 0, 1, -1.95505e-07, 0, 1.62921e-07, 1.2, 0, 0, 0)
 script = ExtResource("2_8cav5")
-_ability = ExtResource("2_8tkmv")
+_ability = SubResource("PackedScene_q5hkt")
+_cooldown = null
+_start_delay = null
 
 [node name="SpotLight3D" type="SpotLight3D" parent="."]
 transform = Transform3D(0.970296, 0.0747583, -0.230082, -1.66288e-07, 0.951057, 0.309017, 0.241922, -0.299838, 0.922806, 0, 0.848114, 0.0522765)
