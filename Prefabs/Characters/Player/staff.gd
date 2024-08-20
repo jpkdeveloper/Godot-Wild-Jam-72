@@ -40,7 +40,7 @@ func try_cast_spell(
 		else:
 			ability = PrefabManager.get_projectile_ability_prefab()
 
-		get_tree().get_root().add_child(ability)
+		GameManager.current_level.add_child(ability)
 		ability.init_ability(entity, spell_combinations[rune_mask])
 
 		return true

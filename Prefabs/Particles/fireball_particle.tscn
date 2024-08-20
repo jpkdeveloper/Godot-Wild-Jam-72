@@ -45,3 +45,5 @@ local_coords = true
 process_material = SubResource("ParticleProcessMaterial_538uo")
 draw_pass_1 = SubResource("SphereMesh_jvywc")
 script = ExtResource("2_84dtt")
+linger_time = 0.0
+fadeout_time = 0.0

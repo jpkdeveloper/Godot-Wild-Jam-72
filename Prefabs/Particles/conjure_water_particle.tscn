@@ -35,7 +35,7 @@ point_count = 3
 curve = SubResource("Curve_jw1yq")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g7iom"]
-lifetime_randomness = 0.54
+lifetime_randomness = 0.38
 emission_shape_offset = Vector3(0, 2, 0)
 emission_shape = 1
 emission_sphere_radius = 2.5
@@ -64,9 +64,8 @@ height = 0.5
 
 [node name="ConjureWaterParticle" type="GPUParticles3D"]
 amount = 300
-lifetime = 1.03
-explosiveness = 0.05
-randomness = 0.62
+preprocess = 0.39
+randomness = 1.0
 fixed_fps = 60
 collision_base_size = 0.0
 process_material = SubResource("ParticleProcessMaterial_g7iom")
