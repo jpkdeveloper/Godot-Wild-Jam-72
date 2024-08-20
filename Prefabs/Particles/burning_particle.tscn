@@ -1,0 +1,40 @@
+[gd_scene load_steps=9 format=3 uid="uid://bx7i7x4su3mjr"]
+
+[ext_resource type="Material" uid="uid://cr2itp8gx83dq" path="res://Resources/Materials/fireball_trail_material.tres" id="1_gr42r"]
+[ext_resource type="Script" path="res://Scripts/particle.gd" id="2_ahola"]
+
+[sub_resource type="Curve" id="Curve_5ukxm"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.244813, 1), 0.0, 0.0, 0, 0, Vector2(0.738589, 0.736264), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_4amva"]
+curve = SubResource("Curve_5ukxm")
+
+[sub_resource type="Curve" id="Curve_aaq2a"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.356847, 0.538462), 0.0, 0.0, 0, 0, Vector2(0.543568, 1), 0.0, 0.0, 0, 0, Vector2(0.871369, 0.879121), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_nneas"]
+curve = SubResource("Curve_aaq2a")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a1vrv"]
+emission_shape_scale = Vector3(1, 0, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+spread = 180.0
+gravity = Vector3(0, 6, 0)
+scale_min = 0.0
+scale_curve = SubResource("CurveTexture_nneas")
+alpha_curve = SubResource("CurveTexture_4amva")
+
+[sub_resource type="QuadMesh" id="QuadMesh_fko26"]
+material = ExtResource("1_gr42r")
+
+[node name="BurningParticle" type="GPUParticles3D"]
+amount = 200
+speed_scale = 1.25
+randomness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_a1vrv")
+draw_pass_1 = SubResource("QuadMesh_fko26")
+script = ExtResource("2_ahola")

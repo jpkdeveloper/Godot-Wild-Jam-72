@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://wv4igfbmoii6"]
+[gd_scene load_steps=6 format=3 uid="uid://wv4igfbmoii6"]
 
 [ext_resource type="Script" path="res://Scripts/AutoLoad/prefab_manager.gd" id="1_ydp4d"]
 [ext_resource type="PackedScene" uid="uid://fr16k2jweu08" path="res://Prefabs/Interactables/jail_door_interactable.tscn" id="2_txlce"]
 [ext_resource type="PackedScene" uid="uid://dvx5cyvwnc3px" path="res://Prefabs/Abilities/area_ability.tscn" id="3_7murb"]
 [ext_resource type="PackedScene" uid="uid://dblecssn0vlko" path="res://Prefabs/Abilities/projectile_ability.tscn" id="4_h3n0y"]
+[ext_resource type="PackedScene" uid="uid://bx7i7x4su3mjr" path="res://Prefabs/Particles/burning_particle.tscn" id="5_hpmmh"]
 
 [node name="PrefabManager" type="Node"]
 script = ExtResource("1_ydp4d")
@@ -13,3 +14,4 @@ _wooden_door_locked = ExtResource("2_txlce")
 _wooden_door_unlocked = ExtResource("2_txlce")
 _area_ability_scene = ExtResource("3_7murb")
 _projectile_ability_scene = ExtResource("4_h3n0y")
+_burning_particles = ExtResource("5_hpmmh")

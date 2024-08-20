@@ -45,6 +45,7 @@ func _ready() -> void:
 	cell.occupied = true
 
 func _physics_process(delta: float) -> void:
+	_resolve_effect_durations()
 	if moving:
 		if GameManager.current_level.grid.world_to_grid_index(position) != current_grid_location:
 			var cell: GridCell = GameManager.current_level.grid.get_grid_cell(current_grid_location.x, current_grid_location.z)

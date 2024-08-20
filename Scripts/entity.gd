@@ -6,9 +6,15 @@ extends CharacterBody3D
 @export var _default_mana: int = 10
 @export var _default_move_speed: float = 10
 
+var _burning_particles: Particle
+
 func _ready() -> void:
 	_max_health = _default_health
 	_current_health = _default_health
+
+	_burning_particles = PrefabManager.get_burning_particles_prefab()
+	add_child(_burning_particles)
+	_burning_particles.emitting = false
 
 var _burning_duration: float = 0
 var _burning_interval_duration: float = 0
@@ -18,13 +24,17 @@ var burning: bool:
 		return _burning
 	set(value):
 		if(value == true):
+			_burning_particles.emitting = true
 			#refresh duration if true, already burning or not
 			_burning_duration = EffectUtility.BURNING_DURATION \
 			+ Time.get_unix_time_from_system()
-		if(_burning == false):
-			#if not already burning, set interval. Otherwise, don't reset the interval
-			_burning_interval_duration = EffectUtility.BURNING_INTERVAL \
-			+ Time.get_unix_time_from_system()
+
+			if(_burning == false):
+				#if not already burning, set interval. Otherwise, don't reset the interval
+				_burning_interval_duration = EffectUtility.BURNING_INTERVAL \
+				+ Time.get_unix_time_from_system()
+		else:
+			_burning_particles.emitting = false
 		_burning = value
 
 var _poisoned_duration: float = 0
@@ -253,7 +263,7 @@ func _resolve_effect_durations() -> void:
 	if(burning):
 		if(_burning_duration < Time.get_unix_time_from_system()):
 			burning = false
-		elif(_burning_interval_duration > Time.get_unix_time_from_system()):
+		elif(_burning_interval_duration < Time.get_unix_time_from_system()):
 			reduce_health(EffectUtility.BURNING_DAMAGE)
 			_burning_interval_duration = EffectUtility.BURNING_INTERVAL \
 			+ Time.get_unix_time_from_system()
