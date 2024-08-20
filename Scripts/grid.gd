@@ -35,7 +35,7 @@ func init_grid() -> void:
 		var door_prefab: Door = PrefabManager.try_get_door_prefab(cell_mesh_name)
 		if(door_prefab != null):
 			add_child(door_prefab)
-			door_prefab.init(grid_dict[index], Door.DoorAxis.x)
+			door_prefab.init(grid_dict[index], Door.DoorAxis.x, index)
 			grid_dict[index].x_door = door_prefab
 			door_prefab.transform = cell_mesh_transform
 			door_prefab.basis = _grid_map_boundary_x.get_cell_item_basis(index)
@@ -55,7 +55,7 @@ func init_grid() -> void:
 		var door_prefab: Door = PrefabManager.try_get_door_prefab(cell_mesh_name)
 		if(door_prefab != null):
 			add_child(door_prefab)
-			door_prefab.init(grid_dict[index], Door.DoorAxis.z)
+			door_prefab.init(grid_dict[index], Door.DoorAxis.z, index)
 			grid_dict[index].z_door = door_prefab
 			door_prefab.transform = cell_mesh_transform
 			door_prefab.basis = _grid_map_boundary_z.get_cell_item_basis(index)
@@ -130,6 +130,26 @@ func get_grid_path(from_idx: Vector3i, to_idx: Vector3i) -> PackedVector3Array:
 	var to_id: int = get_pathfinding_point_id(to_idx)
 	return astar.get_point_path(from_id, to_id)
 
+func update_pathing_for_cell(grid_pos: Vector3i):
+	for dir: MapUtility.Direction in MapUtility.Direction.values():
+		var adjacent_idx: Vector3i = GameManager.current_level.grid.get_next_index_from_dir(grid_pos, dir)
+		var adjacent_cell: GridCell = GameManager.current_level.grid.grid_dict.get(adjacent_idx, null)
+
+		if adjacent_cell == null or not adjacent_cell.ground:
+			return
+
+		var has_boundary: bool = GameManager.current_level.grid.check_boundary_from_dir(grid_pos, dir)
+
+		var current_id: int = astar_idx_to_id[grid_pos]
+		var adjacent_id: int = astar_idx_to_id[adjacent_idx]
+		var connected : bool = astar.are_points_connected(current_id, adjacent_id)
+		if has_boundary:
+			if astar.are_points_connected(current_id, adjacent_id):
+				astar.disconnect_points(current_id, adjacent_id)
+		else:
+			if not astar.are_points_connected(current_id, adjacent_id):
+				astar.connect_points(current_id, adjacent_id)
+
 func _build_pathfinding_map() -> void:
 	astar = AStar3D.new()
 
@@ -139,18 +159,4 @@ func _build_pathfinding_map() -> void:
 		astar.add_point(point_id, idx)
 
 	for current_idx: Vector3i in grid_dict:
-		for dir: MapUtility.Direction in MapUtility.Direction.values():
-			var adjacent_idx: Vector3i = GameManager.current_level.grid.get_next_index_from_dir(current_idx, dir)
-			var adjacent_cell: GridCell = GameManager.current_level.grid.grid_dict.get(adjacent_idx, null)
-
-			if adjacent_cell == null or not adjacent_cell.ground:
-				continue
-
-			var has_boundary: bool = GameManager.current_level.grid.check_boundary_from_dir(current_idx, dir)
-			if has_boundary:
-				continue
-
-			var current_id: int = astar_idx_to_id[current_idx]
-			var adjacent_id: int = astar_idx_to_id[adjacent_idx]
-			if not astar.are_points_connected(current_id, adjacent_id):
-				astar.connect_points(current_id, adjacent_id)
+		update_pathing_for_cell(current_idx)
