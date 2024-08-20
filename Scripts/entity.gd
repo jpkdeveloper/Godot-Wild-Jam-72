@@ -6,6 +6,8 @@ extends CharacterBody3D
 @export var _default_mana: int = 10
 @export var _default_move_speed: float = 10
 
+var _active_effects = {}
+
 var _burning_particles: Particle
 
 func _ready() -> void:
@@ -24,6 +26,9 @@ var burning: bool:
 		return _burning
 	set(value):
 		if(value == true):
+			if(!_active_effects.has(EffectUtility.EffectType.BURNING)):
+				_active_effects[EffectUtility.EffectType.BURNING] = func():
+					_resolve_burning_effect()
 			_burning_particles.emitting = true
 			#refresh duration if true, already burning or not
 			_burning_duration = EffectUtility.BURNING_DURATION \
@@ -34,6 +39,8 @@ var burning: bool:
 				_burning_interval_duration = EffectUtility.BURNING_INTERVAL \
 				+ Time.get_unix_time_from_system()
 		else:
+			if(_active_effects.has(EffectUtility.EffectType.BURNING)):
+				_active_effects.erase(EffectUtility.EffectType.BURNING)
 			_burning_particles.emitting = false
 		_burning = value
 
@@ -259,43 +266,55 @@ func remove_effect(effect: EffectUtility.EffectType) -> void:
 		EffectUtility.EffectType.REJUVENATING:
 			rejuvenating = false
 
+func _resolve_burning_effect() -> void:
+	if(_burning_duration < Time.get_unix_time_from_system()):
+		burning = false
+	elif(_burning_interval_duration < Time.get_unix_time_from_system()):
+		reduce_health(EffectUtility.BURNING_DAMAGE)
+		_burning_interval_duration = EffectUtility.BURNING_INTERVAL \
+		+ Time.get_unix_time_from_system()
+
+func _resolve_poison_effect() -> void:
+	if(_poisoned_duration < Time.get_unix_time_from_system()):
+		poisoned = false
+	elif(_poisoned_interval_duration > Time.get_unix_time_from_system()):
+		reduce_health(EffectUtility.POISON_DAMAGE)
+		_poisoned_interval_duration = EffectUtility.POISON_INTERVAL \
+		+ Time.get_unix_time_from_system()
+
+func _resolve_drenched_effect() -> void:
+	if(_drench_duration < Time.get_unix_time_from_system()):
+		drenched = false
+
+func _resolve_chilled_effect() -> void:
+	if(_chilled_duration < Time.get_unix_time_from_system()):
+		chilled = false
+
+func _resolve_frozen_effect() -> void:
+	if(_frozen_duration < Time.get_unix_time_from_system()):
+		frozen = false
+
+func _resolve_stunned_effect() -> void:
+	if(_stunned_duration < Time.get_unix_time_from_system()):
+		stunned = false
+
+func _resolve_hasted_effect() -> void:
+	if(_hasted_duration < Time.get_unix_time_from_system()):
+		hasted = false
+
+func _resolve_cloaked_effect() -> void:
+	if(_cloaked_duration < Time.get_unix_time_from_system()):
+		cloaked = false
+
+func _resolve_rejuvenating_effect() -> void:
+	if(_rejuvenating_duration < Time.get_unix_time_from_system()):
+		rejuvenating = false
+	elif(_rejuvenating_interval_duration > Time.get_unix_time_from_system()):
+		add_health(EffectUtility.REJUVENATING_AMOUNT)
+		_rejuvenating_interval_duration = EffectUtility.REJUVENATING_DURATION \
+		+ Time.get_unix_time_from_system()
+
 func _resolve_effect_durations() -> void:
-	if(burning):
-		if(_burning_duration < Time.get_unix_time_from_system()):
-			burning = false
-		elif(_burning_interval_duration < Time.get_unix_time_from_system()):
-			reduce_health(EffectUtility.BURNING_DAMAGE)
-			_burning_interval_duration = EffectUtility.BURNING_INTERVAL \
-			+ Time.get_unix_time_from_system()
-	if(poisoned):
-		if(_poisoned_duration < Time.get_unix_time_from_system()):
-			poisoned = false
-		elif(_poisoned_interval_duration > Time.get_unix_time_from_system()):
-			reduce_health(EffectUtility.POISON_DAMAGE)
-			_poisoned_interval_duration = EffectUtility.POISON_INTERVAL \
-			+ Time.get_unix_time_from_system()
-	if(drenched):
-		if(_drench_duration < Time.get_unix_time_from_system()):
-			drenched = false
-	if(chilled):
-		if(_chilled_duration < Time.get_unix_time_from_system()):
-			chilled = false
-	if(frozen):
-		if(_frozen_duration < Time.get_unix_time_from_system()):
-			frozen = false
-	if(stunned):
-		if(_stunned_duration < Time.get_unix_time_from_system()):
-			stunned = false
-	if(hasted):
-		if(_hasted_duration < Time.get_unix_time_from_system()):
-			hasted = false
-	if(cloaked):
-		if(_cloaked_duration < Time.get_unix_time_from_system()):
-			cloaked = false
-	if(rejuvenating):
-		if(_rejuvenating_duration < Time.get_unix_time_from_system()):
-			rejuvenating = false
-		elif(_rejuvenating_interval_duration > Time.get_unix_time_from_system()):
-			add_health(EffectUtility.REJUVENATING_AMOUNT)
-			_rejuvenating_interval_duration = EffectUtility.REJUVENATING_DURATION \
-			+ Time.get_unix_time_from_system()
+	for effect_func in _active_effects.values():
+		if effect_func:
+			effect_func.call()
