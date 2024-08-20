@@ -13,6 +13,9 @@ var _character_body: CharacterBody3D
 
 var _previous_hits: Array[Entity]
 
+var _collision_mask: int
+var _hit_mask: int
+
 func _ready() -> void:
 	super()
 	_character_body = _body as CharacterBody3D
@@ -20,8 +23,12 @@ func _ready() -> void:
 func init_ability(node: Node3D, ability_data: AbilityData) -> void:
 
 	super(node, ability_data)
-	_character_body.collision_mask = LayerUtility.get_bitmask_from_bits(_projectile_data.collider_layers)
-	_area.collision_mask = LayerUtility.get_bitmask_from_bits(_projectile_data.hit_layers)
+	_collision_mask = LayerUtility.get_bitmask_from_bits(_projectile_data.collider_layers)
+	_hit_mask = LayerUtility.get_bitmask_from_bits(_projectile_data.hit_layers)
+	var mask_array: Array[int]
+	mask_array.append(_collision_mask)
+	mask_array.append(_hit_mask)
+	_area.collision_mask = LayerUtility.get_bitmask_from_bits(mask_array)
 
 	_duration = _projectile_data._duration + Time.get_unix_time_from_system()
 
@@ -32,32 +39,37 @@ func init_ability(node: Node3D, ability_data: AbilityData) -> void:
 	_trail_particles.update_position(_character_body.global_position)
 	_enabled = true
 
-func _check_hits() -> void:
-	var hits: Array[Node3D] = _area.get_overlapping_bodies()
-	if(hits != null && hits.size() > 0):
-		for hit: Node3D in hits:
-			if(hit is Entity && !_previous_hits.has(hit)):
-				hit.reduce_health(_ability_data.damage)
-				hit.set_effect(_ability_data.effect_type_set)
-				hit.remove_effect(_ability_data.effect_type_unset)
-
-				var entity = hit as Entity
-				entity.add_mana(_ability_data.mana_drain)
-				_previous_hits.append(hit)
-
-func _check_collisions() -> bool:
-	if (_character_body.get_slide_collision_count() > 0):
-		return true
-	else:
-		return false
+func _resolve_overlapping_bodies() -> bool:
+	var has_collided: bool = false
+	var bodies: Array[Node3D] = _area.get_overlapping_bodies()
+	if(bodies != null && bodies.size() > 0):
+		for body: Node3D in bodies:
+			if(body is GridMap):
+				var gridMap: GridMap = body as GridMap
+				if(LayerUtility.check_any_bits_from_bitmask(gridMap.collision_layer, _collision_mask)):
+					has_collided = true
+			elif(body is Entity && !_previous_hits.has(body)):
+				var entity: Entity = body as Entity
+				if(LayerUtility.check_any_bits_from_bitmask(entity.collision_layer, _collision_mask)):
+					has_collided = true
+				if(LayerUtility.check_any_bits_from_bitmask(entity.collision_layer, _hit_mask)):
+					entity.reduce_health(_ability_data.damage)
+					entity.set_effect(_ability_data.effect_type_set)
+					entity.remove_effect(_ability_data.effect_type_unset)
+					entity.add_mana(_ability_data.mana_drain)
+					_previous_hits.append(entity)
+	return has_collided
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
 	if(!_enabled):
 		return
 
-	_check_hits()
-	if(_duration < Time.get_unix_time_from_system() || _check_collisions()):
+	if(_resolve_overlapping_bodies()):
+		_destroy()
+		return
+
+	if(_duration < Time.get_unix_time_from_system()):
 		_destroy()
 		return
 
