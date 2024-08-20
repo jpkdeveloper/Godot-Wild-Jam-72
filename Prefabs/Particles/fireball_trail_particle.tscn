@@ -46,3 +46,5 @@ fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_nyuhj")
 draw_pass_1 = SubResource("QuadMesh_2hn72")
 script = ExtResource("2_48mcg")
+linger_time = 0.0
+fadeout_time = 1.0

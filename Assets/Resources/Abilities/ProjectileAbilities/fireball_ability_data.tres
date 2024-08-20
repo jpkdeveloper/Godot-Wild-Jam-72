@@ -18,6 +18,6 @@ effect_type_unset = 0
 _primary_particles_offset = Vector3(0, 0, 0)
 _trail_particles_offset = Vector3(0, 0, 0)
 _hit_particles_scene_offset = Vector3(0, 0, 0)
-_primary_linger_duration = 2.0
+_primary_linger_duration = 0.0
 _trail_linger_duration = 2.0
 _hit_linger_duration = 2.0
