@@ -16,9 +16,9 @@ func destroy(linger_time: float) -> void:
 	destroyed = true
 	enabled = false
 	self.reparent(get_tree().get_root())
-	await get_tree().create_timer(linger_time).timeout
 	emitting = false
-	await get_tree().create_timer(DESTROY_DELAY).timeout
+	await get_tree().create_timer(linger_time).timeout
+	visible = false
 	queue_free()
 
 func update_position(world_pos: Vector3) -> void:

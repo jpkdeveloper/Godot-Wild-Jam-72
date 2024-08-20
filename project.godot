@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 MapUtility="*res://Scripts/AutoLoad/map_utility.gd"
 EffectUtility="*res://Scripts/AutoLoad/effect_utility.gd"
+LayerUtility="*res://Scripts/AutoLoad/layer_utility.gd"
 PrefabManager="*res://Prefabs/AutoLoad/prefab_manager.tscn"
 GameManager="*res://Prefabs/AutoLoad/game_manager.tscn"
 DrawLine3D="*res://Scripts/AutoLoad/DrawLine3D.gd"

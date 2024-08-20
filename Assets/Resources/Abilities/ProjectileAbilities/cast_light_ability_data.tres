@@ -5,9 +5,11 @@
 
 [resource]
 script = ExtResource("1_tmdct")
+_collider_layers = Array[int]([])
 _speed = 5.0
 _duration = 10.0
 _pierces = false
+_hit_layers = Array[int]([])
 _cast_point = 0
 _mana_cost = 1
 _damage = 1
@@ -15,6 +17,9 @@ _mana_drain = 1
 effect_type_set = 0
 effect_type_unset = 0
 _primary_particles = ExtResource("1_7nfsg")
+_primary_particles_offset = Vector3(0, 0, 0)
+_trail_particles_offset = Vector3(0, 0, 0)
+_hit_particles_scene_offset = Vector3(0, 0, 0)
 _primary_linger_duration = 2.0
 _trail_linger_duration = 2.0
 _hit_linger_duration = 2.0

@@ -24,7 +24,7 @@ func _ready() -> void:
 func init_ability(node: Node3D, ability_data: AbilityData) -> void:
 
 	super(node, ability_data)
-
+	_area_body.collision_mask = LayerUtility.get_bitmask_from_bits(_area_ability_data.hit_layers)
 	if(_area_ability_data.persists):
 		_current_durration = _area_ability_data.duration + Time.get_unix_time_from_system()
 

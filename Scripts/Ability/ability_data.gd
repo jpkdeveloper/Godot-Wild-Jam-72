@@ -7,6 +7,7 @@ enum CastPoint {
 }
 
 @export_group("Variables")
+@export var _hit_layers: Array[LayerUtility.Layer]
 @export var _cast_point: CastPoint = CastPoint.Forward
 @export var _mana_cost: int = 1
 @export var _damage: int = 1
@@ -28,6 +29,10 @@ enum CastPoint {
 @export var _hit_linger_duration: float = 2
 
 # Public read-only properties
+var hit_layers: Array[LayerUtility.Layer]:
+	get:
+		return _hit_layers
+
 var cast_point: CastPoint:
 	get:
 		return _cast_point
