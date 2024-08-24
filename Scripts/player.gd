@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 			cell.occupied = false
 			#print("Player moved from %s to %s" % [str(current_grid_location), str(target_grid_pos)])
 			current_grid_location = target_grid_pos
-			print(current_grid_location)
+			#print(current_grid_location)
 		if position.distance_to(target_position) > MOVEMENT_STOPPING_DISTANCE:
 			position = position.move_toward(target_position, SPEED * delta)
 		else:
@@ -166,11 +166,11 @@ func _try_raycast() -> Dictionary:
 	var result: Dictionary = space_state.intersect_ray(ray_query)
 
 	if result.size() > 0:
-		print("Ray hit at: ", result.position)
+		#print("Ray hit at: ", result.position)
 		#var mesh: Node3D = mesh_test.instantiate() as Node3D
 		#mesh.position = result.position
 		#get_tree().root.add_child(mesh)
-		print(result.collider)
+		#print(result.collider)
 		if(_raycast_is_within_cell(result.position)):
 			if(result.collider is Door):
 				var door: Door = result.collider as Door
