@@ -9,6 +9,8 @@ extends CharacterBody3D
 var _active_effects = {}
 
 var _burning_particles: Particle
+var _poison_particles: Particle
+var _drenched_particles: Particle
 
 func _ready() -> void:
 	_max_health = _default_health
@@ -17,6 +19,10 @@ func _ready() -> void:
 	_burning_particles = PrefabManager.get_burning_particles_prefab()
 	add_child(_burning_particles)
 	_burning_particles.emitting = false
+
+	_drenched_particles = PrefabManager.get_drenched_particles_prefab()
+	add_child(_drenched_particles)
+	_drenched_particles.emitting = false
 
 var _burning_duration: float = 0
 var _burning_interval_duration: float = 0
@@ -52,11 +58,22 @@ var poisoned: bool:
 		return _poisoned
 	set(value):
 		if(value == true):
+			if(!_active_effects.has(EffectUtility.EffectType.POISONED)):
+				_active_effects[EffectUtility.EffectType.POISONED] = func():
+					_resolve_poison_effect()
+			_poison_particles.emitting = true
+			#refresh duration if true, already burning or not
 			_poisoned_duration = EffectUtility.POISON_DURATION \
 			+ Time.get_unix_time_from_system()
-		if(_poisoned == false):
-			_poisoned_interval_duration = EffectUtility.POISON_DURATION \
-			+ Time.get_unix_time_from_system()
+
+			if(_burning == false):
+				#if not already burning, set interval. Otherwise, don't reset the interval
+				_poisoned_interval_duration = EffectUtility.POISON_INTERVAL \
+				+ Time.get_unix_time_from_system()
+		else:
+			if(_active_effects.has(EffectUtility.EffectType.POISONED)):
+				_active_effects.erase(EffectUtility.EffectType.POISONED)
+			_poison_particles.emitting = false
 		_poisoned = value
 
 var _drench_duration: float = 0
@@ -65,10 +82,18 @@ var drenched: bool:
 	get:
 		return _drenched
 	set(value):
-		_drenched = value
 		if(value == true):
+			if(!_active_effects.has(EffectUtility.EffectType.DRENCHED)):
+				_active_effects[EffectUtility.EffectType.DRENCHED] = func():
+					_resolve_drenched_effect()
+			_drenched_particles.emitting = true
 			_drench_duration = EffectUtility.DRENCHED_DURATION \
 			+ Time.get_unix_time_from_system()
+		else:
+			if(_active_effects.has(EffectUtility.EffectType.DRENCHED)):
+				_active_effects.erase(EffectUtility.EffectType.DRENCHED)
+			_drenched_particles.emitting = false
+		_drenched = value
 
 var _chilled_duration: float = 0
 var _chilled: bool = false
@@ -217,7 +242,7 @@ func set_effect(effect: EffectUtility.EffectType) -> void:
 				burning = true
 		EffectUtility.EffectType.POISONED:
 			if(rejuvenating):
-				return
+				poisoned = false
 			else:
 				poisoned = true
 		EffectUtility.EffectType.DRENCHED:

@@ -1,0 +1,68 @@
+[gd_scene load_steps=13 format=3 uid="uid://c62vh6fy0xfsm"]
+
+[ext_resource type="Material" uid="uid://66hn5dtkkubx" path="res://Resources/Materials/spark_material.tres" id="1_t0n32"]
+[ext_resource type="Script" path="res://Scripts/particle.gd" id="2_x8lc3"]
+
+[sub_resource type="Curve" id="Curve_adkp7"]
+_data = [Vector2(0.00806452, 0.989011), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_53yxh"]
+curve = SubResource("Curve_adkp7")
+
+[sub_resource type="Gradient" id="Gradient_tbnmn"]
+interpolation_mode = 1
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0.00914634, 0.198171, 0.722561)
+colors = PackedColorArray(0.784314, 0, 0, 1, 0.917374, 0.449471, 0.136831, 1, 1, 0.728577, 0.221798, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sdcbj"]
+gradient = SubResource("Gradient_tbnmn")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_tifdw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_we5kd"]
+curve = SubResource("Curve_tifdw")
+
+[sub_resource type="Curve" id="Curve_6uaxi"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.164835), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vix0n"]
+curve = SubResource("Curve_6uaxi")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wfdjh"]
+lifetime_randomness = 0.4
+direction = Vector3(1, 1, 1)
+spread = 0.0
+radial_velocity_min = -2.23517e-05
+radial_velocity_max = 4.99998
+gravity = Vector3(0, -4, 0)
+scale_curve = SubResource("CurveTexture_vix0n")
+color_ramp = SubResource("GradientTexture1D_sdcbj")
+alpha_curve = SubResource("CurveTexture_53yxh")
+emission_curve = SubResource("CurveTexture_we5kd")
+turbulence_noise_speed_random = 4.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ratqq"]
+material = ExtResource("1_t0n32")
+radius = 0.06
+height = 0.125
+radial_segments = 12
+rings = 12
+
+[node name="FireballHitParticle" type="GPUParticles3D"]
+emitting = false
+amount = 300
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.89
+randomness = 0.7
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_wfdjh")
+draw_pass_1 = SubResource("SphereMesh_ratqq")
+script = ExtResource("2_x8lc3")
+linger_time = 1.0

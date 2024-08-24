@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://d3sw22prpu56s"]
+
+[ext_resource type="Script" path="res://Scripts/Trap/area_trap.gd" id="1_y6eha"]
+[ext_resource type="Resource" uid="uid://4k4q27mdic56" path="res://Assets/Resources/Abilities/AreaAbilities/firewall_trap_ability_data.tres" id="2_b6vg5"]
+[ext_resource type="PackedScene" uid="uid://nj5kidlos4no" path="res://Prefabs/Dungeon/floor_venting_trap.tscn" id="3_o10eu"]
+
+[node name="FirewallTrap" type="Node3D"]
+transform = Transform3D(1.2, 0, 0, 0, 1, -1.95505e-07, 0, 1.62921e-07, 1.2, 0, 0, 0)
+script = ExtResource("1_y6eha")
+_area_ability_data = ExtResource("2_b6vg5")
+_cooldown = 10.0
+
+[node name="ParticleOffset" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, -7.10543e-14, 1, 0, 0.400203, -5.43345e-08)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 2.43495, 0.0522763)
+light_color = Color(0.820771, 0.242741, 0, 1)
+light_energy = 2.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_specular = 1.0
+spot_range = 3.0
+spot_attenuation = -1.09
+spot_angle = 139.72
+
+[node name="Floor_Fire" parent="." instance=ExtResource("3_o10eu")]
+transform = Transform3D(1, 0, 0, 0, 1, -1.62921e-07, 0, 1.62921e-07, 1, 0, 0.286361, -3.88785e-08)

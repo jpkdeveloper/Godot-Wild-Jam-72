@@ -56,6 +56,13 @@ func _destroy() -> void:
 
 	_deffered_destroy()
 
+func _init_hit_particles() -> void:
+	if(_ability_data.hit_particles != null):
+		var _hit_particles: Particle = _ability_data.hit_particles.instantiate() as Particle
+		_body.add_child(_hit_particles)
+		_hit_particles.detach()
+		_hit_particles.destroy()
+
 func _deffered_destroy() -> void:
 	queue_free()
 

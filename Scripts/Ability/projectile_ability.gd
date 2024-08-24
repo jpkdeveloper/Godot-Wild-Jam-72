@@ -66,6 +66,8 @@ func _physics_process(_delta: float) -> void:
 		return
 
 	if(_resolve_overlapping_bodies()):
+		#if true, it has collided
+		_init_hit_particles()
 		_destroy()
 		return
 

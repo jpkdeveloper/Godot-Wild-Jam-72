@@ -2,6 +2,7 @@ class_name Grid
 extends Node
 
 @export var _grid_map_floor: GridMap
+@export var _grid_map_traps: GridMap
 @export var _grid_map_boundary_x: GridMap
 @export var _grid_map_boundary_z: GridMap
 
@@ -11,6 +12,7 @@ var astar_idx_to_id: Dictionary = {}
 
 func init_grid() -> void:
 	var floor_indicies: Array[Vector3i] = _grid_map_floor.get_used_cells()
+	var trap_indicies: Array[Vector3i] = _grid_map_traps.get_used_cells()
 	var boundary_x_indicies: Array[Vector3i] = _grid_map_boundary_x.get_used_cells()
 	var boundary_z_indicies: Array[Vector3i] = _grid_map_boundary_z.get_used_cells()
 
@@ -19,13 +21,23 @@ func init_grid() -> void:
 			set_grid_cell(index.x, index.z)
 		grid_dict[index].ground = true
 
+	var trap_mesh_library: MeshLibrary = _grid_map_traps.mesh_library
+	for index: Vector3i in trap_indicies:
+		if(!is_grid_cell_set(index.x, index.z)):
+			set_grid_cell(index.x, index.z)
+		var cell_mesh_index: int = _grid_map_traps.get_cell_item(index)
+		var cell_mesh_name: String = trap_mesh_library.get_item_name(cell_mesh_index)
+		var cell_mesh_transform: Transform3D = trap_mesh_library.get_item_mesh_transform(cell_mesh_index)
+		var trap_prefab: Trap = PrefabManager.try_get_trap_prefab(cell_mesh_name)
+		if(trap_prefab != null):
+			add_child(trap_prefab)
+			#var direction: Vector3 = _grid_map_cell_direction(_grid_map_traps.get_cell_item_orientation(index))
+			trap_prefab.transform = cell_mesh_transform
+			trap_prefab.basis = _grid_map_traps.get_cell_item_basis(index)
+			var pos: Vector3 = _grid_map_traps.map_to_local(index)
+			trap_prefab.position = pos
+
 	var boundary_x_mesh_library: MeshLibrary = _grid_map_boundary_x.mesh_library
-	var item_list: PackedInt32Array = boundary_x_mesh_library.get_item_list()
-
-	for item: int in item_list:
-		pass
-		#print(item)
-
 	for index: Vector3i in boundary_x_indicies:
 		if(!is_grid_cell_set(index.x, index.z)):
 			set_grid_cell(index.x, index.z)

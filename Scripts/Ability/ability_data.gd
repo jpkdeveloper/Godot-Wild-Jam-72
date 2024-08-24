@@ -18,7 +18,7 @@ enum CastPoint {
 @export_group("Particles")
 @export var _primary_particles: PackedScene
 @export var _trail_particles: PackedScene
-@export var _hit_particles_scene: PackedScene
+@export var _hit_particles: PackedScene
 
 # Public read-only properties
 var hit_layers: Array[LayerUtility.Layer]:
@@ -49,6 +49,6 @@ var trail_particles: PackedScene:
 	get:
 		return _trail_particles
 
-var hit_particles_scene: PackedScene:
+var hit_particles: PackedScene:
 	get:
-		return _hit_particles_scene
+		return _hit_particles

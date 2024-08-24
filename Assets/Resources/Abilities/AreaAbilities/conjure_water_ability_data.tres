@@ -6,20 +6,14 @@
 [resource]
 script = ExtResource("1_saoef")
 _area_type = 0
-_persists = false
-_duration = 0.0
-_tick_interval = 0.0
-_hit_layers = Array[int]([])
+_persists = true
+_duration = 3.0
+_tick_interval = 0.25
+_hit_layers = Array[int]([2048])
 _cast_point = 0
 _mana_cost = 1
 _damage = 1
 _mana_drain = 1
-effect_type_set = 0
-effect_type_unset = 0
+effect_type_set = 3
+effect_type_unset = 1
 _primary_particles = ExtResource("1_llxn3")
-_primary_particles_offset = Vector3(0, 0, 0)
-_trail_particles_offset = Vector3(0, 0, 0)
-_hit_particles_scene_offset = Vector3(0, 0, 0)
-_primary_linger_duration = 2.0
-_trail_linger_duration = 2.0
-_hit_linger_duration = 2.0

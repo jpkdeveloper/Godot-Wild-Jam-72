@@ -4,20 +4,14 @@
 
 [resource]
 script = ExtResource("1_6sfal")
-_collider_layers = Array[int]([4096, 8192, 1])
+_collider_layers = Array[int]([4096, 1])
 _speed = 5.0
 _duration = 10.0
 _pierces = false
-_hit_layers = Array[int]([4096, 8192])
+_hit_layers = Array[int]([4096])
 _cast_point = 1
 _mana_cost = 1
 _damage = 15
 _mana_drain = 1
 effect_type_set = 0
 effect_type_unset = 0
-_primary_particles_offset = Vector3(0, 0, 0)
-_trail_particles_offset = Vector3(0, 0, 0)
-_hit_particles_scene_offset = Vector3(0, 0, 0)
-_primary_linger_duration = 0.0
-_trail_linger_duration = 2.0
-_hit_linger_duration = 2.0
