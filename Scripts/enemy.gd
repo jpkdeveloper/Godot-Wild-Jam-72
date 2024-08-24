@@ -99,11 +99,11 @@ func _get_next_patrol_point() -> Vector3i:
 		next_patrol_point_idx = (next_patrol_point_idx + 1) % len(patrol_points)
 	return current_patrol_point
 
-func _set_path_to(target: Vector3i) -> void:
+func _set_path_to(target: Vector3i) -> bool:
 	point_path = GameManager.current_level.grid.get_grid_path(current_grid_location, target)
 	#print("path_target=%s path_len=%d" % [str(current_patrol_point), len(point_path)])
 	next_point_path_idx = 0
-	has_path = true
+	return len(point_path) > 1
 
 func _set_next_path_target() -> void:
 	target_grid_pos = point_path[next_point_path_idx]
@@ -121,20 +121,28 @@ func _physics_process(delta: float) -> void:
 			if not can_see_player:
 				chasing_player = false
 		elif can_see_player:
-			chasing_player = true
-			_set_path_to(player.current_grid_location)
-			last_player_pos = player.current_grid_location
+			has_path = _set_path_to(player.current_grid_location)
+			if has_path:
+				last_player_pos = player.current_grid_location
+				chasing_player = true
+			else:
+				print_debug("Failed to get path to %s" % player.current_grid_location)
 
 		if chasing_player:
 			if player.current_grid_location != last_player_pos:
-				_set_path_to(player.current_grid_location)
+				has_path = _set_path_to(player.current_grid_location)
+				if not has_path:
+					print_debug("Failed to get path to %s" % last_player_pos)
+					return
 				last_player_pos = player.current_grid_location
 			_set_next_path_target()
 			movement_state = MovementState.Rotating
 		elif moving_to_last_player_pos:
 			if just_lost_aggro:
-				_set_path_to(last_player_pos)
+				has_path = _set_path_to(last_player_pos)
 				just_lost_aggro = false
+				if not has_path:
+					print_debug("Failed to get path to %s" % last_player_pos)
 			elif next_point_path_idx >= len(point_path):
 				moving_to_last_player_pos = false
 			else:
@@ -148,7 +156,10 @@ func _physics_process(delta: float) -> void:
 			if not has_path:
 				#print("Getting a new path...")
 				var next_patrol_point: Vector3 = _get_next_patrol_point()
-				_set_path_to(next_patrol_point)
+				has_path = _set_path_to(next_patrol_point)
+				if not has_path:
+					print_debug("Failed to get path to %s" % next_patrol_point)
+					return
 			_set_next_path_target()
 			movement_state = MovementState.Rotating
 			#print("State: Rotating")
