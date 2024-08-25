@@ -1,12 +1,29 @@
 class_name Entity
 extends CharacterBody3D
 
+enum MovementState {
+	None,
+	Moving,
+	Rotating,
+	Attacking
+}
+
+@export_group("Base Components")
+@export var _skeleton_3D: Skeleton3D
+@export var _entity_meshes: Array[MeshInstance3D]
+@export var _shared_material: StandardMaterial3D
+
 @export_group("Entity Stats")
 @export var _default_health: int = 100
 @export var _default_mana: int = 10
 @export var _default_move_speed: float = 10
 
 var _active_effects = {}
+
+var _movement_state: MovementState = MovementState.None
+var _last_movement_state: MovementState = MovementState.None
+
+var _current_material: StandardMaterial3D
 
 var _burning_particles: Particle
 var _poison_particles: Particle
@@ -16,6 +33,8 @@ func _ready() -> void:
 	_max_health = _default_health
 	_current_health = _default_health
 
+	_set_material_override(_entity_meshes)
+
 	_burning_particles = PrefabManager.get_burning_particles_prefab()
 	add_child(_burning_particles)
 	_burning_particles.emitting = false
@@ -23,6 +42,9 @@ func _ready() -> void:
 	_drenched_particles = PrefabManager.get_drenched_particles_prefab()
 	add_child(_drenched_particles)
 	_drenched_particles.emitting = false
+
+func _physics_process(delta: float) -> void:
+	_resolve_effect_durations()
 
 var _burning_duration: float = 0
 var _burning_interval_duration: float = 0
@@ -86,12 +108,14 @@ var drenched: bool:
 			if(!_active_effects.has(EffectUtility.EffectType.DRENCHED)):
 				_active_effects[EffectUtility.EffectType.DRENCHED] = func():
 					_resolve_drenched_effect()
+				_set_material_color(Color.STEEL_BLUE)
 			_drenched_particles.emitting = true
 			_drench_duration = EffectUtility.DRENCHED_DURATION \
 			+ Time.get_unix_time_from_system()
 		else:
 			if(_active_effects.has(EffectUtility.EffectType.DRENCHED)):
 				_active_effects.erase(EffectUtility.EffectType.DRENCHED)
+				_set_material_color(Color.WHITE)
 			_drenched_particles.emitting = false
 		_drenched = value
 
@@ -343,3 +367,14 @@ func _resolve_effect_durations() -> void:
 	for effect_func in _active_effects.values():
 		if effect_func:
 			effect_func.call()
+
+func _set_material_override(meshes: Array[MeshInstance3D]) -> void:
+		_current_material = _shared_material.duplicate() as Material
+		for mesh:MeshInstance3D in meshes:
+			mesh.set_surface_override_material(0, _current_material)
+
+func _set_material_color(color: Color):
+	_current_material.albedo_color = color
+
+func _undo_material_color():
+	_current_material.albedo_color = _shared_material.albedo_color

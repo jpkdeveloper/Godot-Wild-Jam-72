@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://doxmiuyfs7lh5"]
+[gd_scene load_steps=13 format=3 uid="uid://doxmiuyfs7lh5"]
 
 [ext_resource type="Script" path="res://Scripts/level.gd" id="1_a4yyw"]
 [ext_resource type="PackedScene" uid="uid://ch3uwmna74sx2" path="res://Prefabs/Characters/Player/player.tscn" id="2_u8np1"]
@@ -7,6 +7,7 @@
 [ext_resource type="MeshLibrary" uid="uid://cb8618gp6rgu2" path="res://Resources/MeshLibaries/boundary_mesh_library.tres" id="6_6f40n"]
 [ext_resource type="MeshLibrary" uid="uid://b1705hs3n08yb" path="res://Resources/MeshLibaries/door_arch_mesh_library.tres" id="6_7j1jf"]
 [ext_resource type="MeshLibrary" uid="uid://lyt0oidkjtje" path="res://Resources/MeshLibaries/boundary_mesh_non_collision_library.tres" id="7_keext"]
+[ext_resource type="PackedScene" uid="uid://cf6dgtg0nnxbm" path="res://Prefabs/Characters/Enemies/skeleton_warrior.tscn" id="9_fgq0n"]
 [ext_resource type="Script" path="res://Scripts/grid.gd" id="11_fbo5k"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ebqqn"]
@@ -24,11 +25,11 @@ sky_material = SubResource("ProceduralSkyMaterial_ebqqn")
 [sub_resource type="Environment" id="Environment_umsyx"]
 background_mode = 2
 background_color = Color(0.149774, 0.0939055, 0.138234, 1)
-background_energy_multiplier = 1.36
+background_energy_multiplier = 0.8
 sky = SubResource("Sky_pm2xb")
 ambient_light_source = 2
 ambient_light_color = Color(0.359288, 0.0189438, 0.349839, 1)
-ambient_light_energy = 1.61
+ambient_light_energy = 0.8
 reflected_light_source = 2
 tonemap_mode = 2
 tonemap_exposure = 0.67
@@ -46,14 +47,13 @@ environment = SubResource("Environment_umsyx")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
-light_energy = 0.1
 shadow_enabled = true
 
 [node name="Player" parent="." instance=ExtResource("2_u8np1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2.5)
 
 [node name="Skeleton3D" parent="Player/Visuals/Model/Rig" index="1"]
-bones/1/position = Vector3(-2.93458e-22, 0.38575, 9.51968e-16)
+bones/1/position = Vector3(-4.13452e-22, 0.38367, 1.30146e-15)
 bones/1/rotation = Quaternion(-2.13917e-15, 0.0431578, 1.86265e-09, 0.999068)
 bones/2/rotation = Quaternion(-7.28584e-17, -3.72529e-09, 7.04727e-17, 1)
 bones/4/rotation = Quaternion(-0.494287, -0.569064, -0.65711, 0.00730307)
@@ -66,19 +66,19 @@ bones/9/position = Vector3(-0.1814, -0.267881, 0.035382)
 bones/9/rotation = Quaternion(-0.605265, -0.102506, -0.552353, 0.563961)
 bones/10/rotation = Quaternion(-0.00381112, -2.43716e-05, -0.174917, 0.984576)
 bones/11/rotation = Quaternion(0.00505848, 0.00162847, 0.992827, -0.11944)
-bones/12/rotation = Quaternion(-0.289854, 0.517334, 0.704381, 0.390126)
+bones/12/rotation = Quaternion(-0.290076, 0.517804, 0.704026, 0.389978)
 bones/13/rotation = Quaternion(-0.236973, 0.335649, 0.147431, 0.899693)
 bones/14/rotation = Quaternion(-0.113382, -0.28641, 0.0465207, 0.950237)
 bones/15/rotation = Quaternion(-0.0484706, 0.501713, 0.0965525, 0.858261)
 bones/16/rotation = Quaternion(0.204107, -0.0283085, 0.648979, 0.73237)
 bones/18/rotation = Quaternion(-6.28279e-15, -0.0313418, -1.86264e-09, 0.999509)
-bones/21/rotation = Quaternion(0.991536, 0.0831984, 0.0771613, 0.0630963)
-bones/22/rotation = Quaternion(0.33183, 6.95731e-08, -2.34914e-07, 0.943339)
-bones/23/rotation = Quaternion(-0.588424, -0.204322, 0.0654994, 0.779563)
+bones/21/rotation = Quaternion(0.989441, 0.0837833, 0.0788305, 0.0881623)
+bones/22/rotation = Quaternion(0.397962, 6.95277e-08, -2.6586e-07, 0.917402)
+bones/23/rotation = Quaternion(-0.623056, -0.200642, 0.0772927, 0.752044)
 bones/24/rotation = Quaternion(3.31204e-09, 0.920355, -0.391084, 1.85618e-07)
-bones/25/rotation = Quaternion(0.993862, -0.0319209, 0.0304044, 0.101465)
-bones/26/rotation = Quaternion(0.383362, -6.79095e-08, 2.71741e-07, 0.923598)
-bones/27/rotation = Quaternion(-0.617396, 0.113417, -0.0181143, 0.778223)
+bones/25/rotation = Quaternion(0.991274, -0.0334515, 0.0297711, 0.123975)
+bones/26/rotation = Quaternion(0.441785, -6.45353e-08, 3.0916e-07, 0.897121)
+bones/27/rotation = Quaternion(-0.648941, 0.112417, -0.0236252, 0.752117)
 bones/28/rotation = Quaternion(5.79895e-08, 0.920355, -0.391084, 4.71648e-08)
 bones/29/rotation = Quaternion(0.707107, -2.25334e-07, -5.00237e-08, 0.707107)
 bones/30/rotation = Quaternion(-0.707107, -7.26004e-08, -7.26003e-08, 0.707107)
@@ -94,23 +94,23 @@ bones/38/rotation = Quaternion(-9.36515e-08, -8.4362e-09, 0.994809, 0.101756)
 bones/39/position = Vector3(-3.59319e-09, 0.213436, -1.62782e-08)
 bones/39/rotation = Quaternion(-1.47022e-07, 0.391084, 0.920355, 2.41467e-08)
 bones/43/rotation = Quaternion(-0.707107, -7.0124e-08, -7.01241e-08, 0.707107)
-bones/44/position = Vector3(0.520841, 0.781404, -0.0576374)
+bones/44/position = Vector3(0.520841, 0.770329, -0.0576374)
 bones/44/rotation = Quaternion(0.794627, -9.68575e-08, 0.607098, -1.30385e-07)
 bones/45/rotation = Quaternion(-0.707107, -7.0124e-08, -7.01241e-08, 0.707107)
-bones/46/position = Vector3(-0.510844, 0.781404, 0.0597368)
+bones/46/position = Vector3(-0.510844, 0.770329, 0.0597369)
 bones/46/rotation = Quaternion(-0.758253, -2.83122e-07, 0.651961, 5.40167e-08)
 
 [node name="2H_Staff" parent="Player/Visuals/Model/Rig/Skeleton3D" index="0"]
-transform = Transform3D(0.0960937, -0.711833, 0.0535665, -0.519006, -0.106778, -0.487893, 0.49011, 0.0264924, -0.527162, -0.546285, 0.868615, 0.523176)
+transform = Transform3D(0.0960938, -0.711833, 0.053566, -0.518372, -0.106743, -0.488574, 0.49078, 0.0266309, -0.526531, -0.546285, 0.867203, 0.52345)
 
 [node name="Mage_Hat" parent="Player/Visuals/Model/Rig/Skeleton3D" index="1"]
-transform = Transform3D(0.99972, -0.00612019, 0.0228409, -4.65081e-10, 0.965926, 0.258819, -0.0236466, -0.258746, 0.965656, -5.22592e-09, 1.76419, -1.19464e-07)
+transform = Transform3D(0.99972, -0.00612019, 0.0228409, -4.65081e-10, 0.965926, 0.258819, -0.0236466, -0.258746, 0.965656, -5.22592e-09, 1.76211, -1.19429e-07)
 
 [node name="Mage_Cape" parent="Player/Visuals/Model/Rig/Skeleton3D" index="2"]
-transform = Transform3D(0.996275, -1.53083e-08, 0.0862354, 2.24597e-09, 1, 1.5157e-07, -0.0862354, -1.50812e-07, 0.996275, -1.20105e-08, 1.19596, -1.24257e-07)
+transform = Transform3D(0.996275, -1.53083e-08, 0.0862354, 2.24597e-09, 1, 1.5157e-07, -0.0862354, -1.50812e-07, 0.996275, -1.20105e-08, 1.19388, -1.24222e-07)
 
 [node name="Runes" parent="Player/Visuals/Model/Rig/Skeleton3D" index="3"]
-transform = Transform3D(-0.359451, 0.928962, -0.0884565, 0.495854, 0.109838, -0.861432, -0.790522, -0.353504, -0.500111, 0.265425, 1.32235, 0.688982)
+transform = Transform3D(-0.359451, 0.928962, -0.0884565, 0.495854, 0.109838, -0.861432, -0.790522, -0.353504, -0.500111, 0.265425, 1.32027, 0.688982)
 
 [node name="Grid" type="Node" parent="." node_paths=PackedStringArray("_grid_map_floor", "_grid_map_traps", "_grid_map_boundary_x", "_grid_map_boundary_z")]
 script = ExtResource("11_fbo5k")
@@ -139,7 +139,7 @@ mesh_library = ExtResource("5_fyjii")
 cell_size = Vector3(5, 1, 5)
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(65534, 0, 1, 65535, 65535, 655360, 0, 65534, 655360, 1, 65535, 655360, 2, 65534, 655360, 2, 65535, 1048577, 0, 65535, 1048577, 65529, 0, 655360, 65533, 3, 1048576, 65531, 4, 0, 65530, 65531, 1441792, 65530, 65530, 1441792, 65529, 65530, 1048576, 65529, 65531, 1048576)
+"cells": PackedInt32Array(65534, 0, 1, 65535, 65535, 655360, 2, 65535, 1048577, 0, 65535, 1048577)
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
@@ -222,5 +222,8 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="Traps" type="Node" parent="."]
+
+[node name="Skeleton_Warrior" parent="." instance=ExtResource("9_fgq0n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.51578, 0, 12.3525)
 
 [editable path="Player"]

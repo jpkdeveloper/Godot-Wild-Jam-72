@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://brrw1xuc26oao"]
+
+[ext_resource type="Texture2D" uid="uid://blyhes6ontk17" path="res://Assets/Characters/Player/Mage_mage_texture.png" id="1_sgurd"]
+
+[resource]
+resource_name = "mage_texture"
+cull_mode = 2
+albedo_texture = ExtResource("1_sgurd")
+metallic_specular = 1.0
+roughness = 0.5

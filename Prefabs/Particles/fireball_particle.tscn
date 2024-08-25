@@ -1,7 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://2dicmv7fi74t"]
+[gd_scene load_steps=8 format=3 uid="uid://2dicmv7fi74t"]
 
 [ext_resource type="Texture2D" uid="uid://cy8exw4vy4xh" path="res://Assets/Textures/Noise/Swirl/Swirl_11-512x512.png" id="1_n3gnm"]
 [ext_resource type="Script" path="res://Scripts/particle.gd" id="2_84dtt"]
+[ext_resource type="PackedScene" uid="uid://ls82qhphqsul" path="res://Prefabs/Dungeon/Floors/flat_floor.tscn" id="3_1qqsq"]
+[ext_resource type="PackedScene" uid="uid://csodutiq5uc7k" path="res://Prefabs/Dungeon/Floors/tyled_floor.tscn" id="4_851sa"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_538uo"]
 direction = Vector3(1, 1, 1)
@@ -47,3 +49,21 @@ draw_pass_1 = SubResource("SphereMesh_jvywc")
 script = ExtResource("2_84dtt")
 linger_time = 0.0
 fadeout_time = 0.0
+
+[node name="OmniLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 2.43495, 0.0522763)
+light_color = Color(0.820771, 0.242741, 0, 1)
+light_energy = 4.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_specular = 1.0
+light_bake_mode = 0
+omni_range = 20.0
+
+[node name="Flat_Floor" parent="." instance=ExtResource("3_1qqsq")]
+transform = Transform3D(1, 0, 0, 0, 1, -1.62921e-07, 0, 1.62921e-07, 1, 0, -1.69408, 0)
+visible = false
+
+[node name="Tyled_Floor" parent="." instance=ExtResource("4_851sa")]
+transform = Transform3D(1, 0, 0, 0, 1, -1.62921e-07, 0, 1.62921e-07, 1, 0, -1.86374, 0)
+visible = false

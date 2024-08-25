@@ -11,7 +11,6 @@ var facing_dir: MapUtility.Direction
 
 var current_grid_location: Vector3i
 
-var moving: bool = false
 var target_position: Vector3
 var target_grid_pos: Vector3i
 
@@ -45,8 +44,8 @@ func _ready() -> void:
 	cell.occupied = true
 
 func _physics_process(delta: float) -> void:
-	_resolve_effect_durations()
-	if moving:
+	super(delta)
+	if _movement_state == Entity.MovementState.Moving:
 		if GameManager.current_level.grid.world_to_grid_index(position) != current_grid_location:
 			var cell: GridCell = GameManager.current_level.grid.get_grid_cell(current_grid_location.x, current_grid_location.z)
 			cell.occupied = false
@@ -56,8 +55,19 @@ func _physics_process(delta: float) -> void:
 		if position.distance_to(target_position) > MOVEMENT_STOPPING_DISTANCE:
 			position = position.move_toward(target_position, SPEED * delta)
 		else:
-			moving = false
+			_movement_state = Entity.MovementState.None
 			current_grid_location = target_grid_pos
+
+	elif _movement_state == Entity.MovementState.Rotating:
+		var target_dir: Vector3 = MapUtility.direction_vectors[facing_dir]
+		if((-basis.z).dot(target_dir) >= 1.0 - 0.01):
+			look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
+			_movement_state = Entity.MovementState.None
+		else:
+			var target_quat: Quaternion = basis.looking_at(target_dir)
+			var current_quat: Quaternion = basis.get_rotation_quaternion()
+			global_transform.basis = Basis(SpatialUtility.rotate_towards(current_quat, target_quat, SPEED * delta))
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE:
@@ -74,9 +84,6 @@ func _input(event: InputEvent) -> void:
 			# Free the cursor
 			if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 				Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-
-	if moving:
-		return
 
 	# Handle mouse movement
 	if event is InputEventMouseMotion:
@@ -122,18 +129,23 @@ func _input(event: InputEvent) -> void:
 			animation_tree.set("parameters/SpellBook_Transition/transition_request", "SpellBook_Enabled")
 			spellbook_enabled = true
 
+	if _movement_state != Entity.MovementState.None:
+		return
 
-	if Input.is_action_just_pressed("Forwards"):
-		_move_in_dir(facing_dir)
-	elif Input.is_action_just_pressed("Backwards"):
-		_move_in_dir(MapUtility.opposite_direction(facing_dir))
-	elif Input.is_action_just_pressed("Rotate_Left"):
+	if Input.is_action_pressed("Forwards"):
+		_move_towards_dir(facing_dir)
+	elif Input.is_action_pressed("Backwards"):
+		_move_towards_dir(MapUtility.opposite_direction(facing_dir))
+	elif Input.is_action_pressed("Strafe_Left"):
+		_move_towards_dir(MapUtility.left_direction(facing_dir))
+	elif Input.is_action_pressed("Strafe_Right"):
+		_move_towards_dir(MapUtility.right_direction(facing_dir))
+	elif Input.is_action_pressed("Rotate_Left"):
 		facing_dir = MapUtility.left_direction(facing_dir)
-		look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
-
-	elif Input.is_action_just_pressed("Rotate_Right"):
+		_movement_state = Entity.MovementState.Rotating
+	elif Input.is_action_pressed("Rotate_Right"):
 		facing_dir = MapUtility.right_direction(facing_dir)
-		look_at(position + MapUtility.direction_vectors[facing_dir], Vector3.UP)
+		_movement_state = Entity.MovementState.Rotating
 
 
 func _get_facing_dir() -> MapUtility.Direction:
@@ -199,7 +211,7 @@ func _raycast_is_within_cell(hit_position: Vector3) -> bool:
 	abs(hit_position.y - position.y) <= MapUtility.CELL_SIZE && \
 	abs(hit_position.z - position.z) <= MapUtility.CELL_SIZE / 2
 
-func _move_in_dir(dir: MapUtility.Direction) -> void:
+func _move_towards_dir(dir: MapUtility.Direction) -> void:
 	var next_index: Vector3i = GameManager.current_level.grid.get_next_index_from_dir(current_grid_location, dir)
 	var grid_cell: GridCell = GameManager.current_level.grid.grid_dict.get(next_index, null)
 
@@ -218,7 +230,7 @@ func _move_in_dir(dir: MapUtility.Direction) -> void:
 		target_position = new_pos
 		target_grid_pos = next_index
 		target_cell.occupied = true
-		moving = true
+		_movement_state = Entity.MovementState.Moving
 
 func add_health(amount: int) -> void:
 	super(amount)
