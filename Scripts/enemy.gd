@@ -8,6 +8,7 @@ const MOVEMENT_DELAY_SECS: float = 0.6
 #const ROTATION_STOPPING_ANGLE: float = 4
 const ROTATION_DELAY_SECS: float = 0.4
 const AGGRO_RANGE_SQUARES: int = 2
+const ATTACK_RANGE_SQUARES: int = 1
 const ATTACK_DELAY_SECS: float = 1
 const ENEMY_LAYER_BIT: int = 12
 
@@ -68,6 +69,19 @@ func _player_in_direct_los() -> bool:
 	var from: Vector3 = Vector3(position.x, 1, position.z)
 	var to: Vector3 = from + (global_transform.basis.z * ray_length)
 	return _raycast_hit_player(from, to, ray_length)
+
+func _player_is_in_dir(dir: MapUtility.Direction, num_cells: int) -> bool:
+	var grid_pos: Vector3i = current_grid_location
+	for i: int in range(num_cells):
+		grid_pos = GameManager.current_level.grid.get_next_index_from_dir(grid_pos, facing_dir)
+		#print("pos=%s player=%s" % [grid_pos, player.current_grid_location])
+		if grid_pos == player.current_grid_location:
+			# Player is on this cell
+			return true
+		if not GameManager.current_level.grid.check_boundary_from_dir(grid_pos, facing_dir):
+			# Can't path any further in this direction so exit early
+			return false
+	return false
 
 func _raycast_hit_player(from: Vector3, to: Vector3, length: float) -> bool:
 	var ray_origin: Vector3 = from
@@ -130,7 +144,8 @@ func _physics_process(delta: float) -> void:
 					print_debug("Failed to get path to %s" % last_player_pos)
 					return
 				last_player_pos = player.current_grid_location
-			_set_next_path_target()
+			elif next_point_path_idx < len(point_path):
+				_set_next_path_target()
 			_movement_state = MovementState.Rotating
 		elif moving_to_last_player_pos:
 			if just_lost_aggro:
@@ -181,6 +196,9 @@ func _physics_process(delta: float) -> void:
 				# TODO: Rotate over time
 				#
 				look_at(target_position, Vector3.UP, true)
+			#
+			# TODO: Update facing direction
+			#
 			rotation_delay_remaining = ROTATION_DELAY_SECS
 
 	if _movement_state == MovementState.Moving:
@@ -208,11 +226,13 @@ func _physics_process(delta: float) -> void:
 				just_lost_aggro =  true
 				moving_to_last_player_pos = true
 				_movement_state = MovementState.None
-			else:
-				#
-				print("TODO: Attack player")
-				#
-				attack_delay_remaining = ATTACK_DELAY_SECS
+			elif not _player_is_in_dir(facing_dir, ATTACK_RANGE_SQUARES):
+				_movement_state = MovementState.None
+				return
+			#
+			print("TODO: Attack player")
+			#
+			attack_delay_remaining = ATTACK_DELAY_SECS
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
