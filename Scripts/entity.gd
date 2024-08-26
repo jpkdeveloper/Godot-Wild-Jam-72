@@ -62,6 +62,13 @@ var burning: bool:
 		return _burning
 	set(value):
 		if(value == true):
+			if(chilled):
+				chilled = false
+			if(frozen):
+				frozen = false
+			if(drenched):
+				return
+
 			if(!_active_effects.has(EffectUtility.EffectType.BURNING)):
 				_active_effects[EffectUtility.EffectType.BURNING] = func():
 					_resolve_burning_effect()
@@ -118,6 +125,8 @@ var drenched: bool:
 			if(chilled):
 				frozen = true
 				return
+			if(burning):
+				burning = false
 
 			elif(!_active_effects.has(EffectUtility.EffectType.DRENCHED)):
 				_active_effects[EffectUtility.EffectType.DRENCHED] = func():
@@ -125,12 +134,11 @@ var drenched: bool:
 			_drenched_particles.emitting = true
 			_drench_duration = EffectUtility.DRENCHED_DURATION \
 			+ Time.get_unix_time_from_system()
-			_drenched = value
 		else:
 			if(_active_effects.has(EffectUtility.EffectType.DRENCHED)):
 				_active_effects.erase(EffectUtility.EffectType.DRENCHED)
 			_drenched_particles.emitting = false
-			_drenched = value
+		_drenched = value
 
 var _chilled_duration: float = 0
 var _chilled: bool = false
@@ -138,8 +146,10 @@ var chilled: bool:
 	get:
 		return _chilled
 	set(value):
-		_chilled = value
 		if(value == true):
+			if(burning):
+				burning = false
+				return
 			if(frozen):
 				return
 			if(drenched):
@@ -148,12 +158,12 @@ var chilled: bool:
 			if(!_active_effects.has(EffectUtility.EffectType.CHILLED)):
 				_active_effects[EffectUtility.EffectType.CHILLED] = func():
 					_resolve_chilled_effect()
-			if(!frozen):
-				if freeze_alpha_tween:
-					freeze_alpha_tween.kill()
-				freeze_alpha_tween = create_tween()
-				freeze_alpha_tween.tween_method( \
-				_change_freeze_alpha, _get_freeze_alpha(), CHILLED_ALPHA, FREEZE_ALPHA_DURATION)
+
+			if freeze_alpha_tween:
+				freeze_alpha_tween.kill()
+			freeze_alpha_tween = create_tween()
+			freeze_alpha_tween.tween_method( \
+			_change_freeze_alpha, _get_freeze_alpha(), CHILLED_ALPHA, FREEZE_ALPHA_DURATION)
 
 			_chilled_duration = EffectUtility.CHILL_DURATION \
 			+ Time.get_unix_time_from_system()
@@ -167,6 +177,7 @@ var chilled: bool:
 				freeze_alpha_tween.tween_method( \
 				_change_freeze_alpha, _get_freeze_alpha(), 0, FREEZE_ALPHA_DURATION)
 		_update_move_speed()
+		_chilled = value
 
 var _frozen_duration: float = 0
 var _frozen: bool = false
@@ -175,8 +186,14 @@ var frozen: bool:
 		return _frozen
 	set(value):
 		if(value == true):
-			if(frozen):
+			if(burning):
+				burning = false
 				return
+			if(chilled):
+				chilled = false
+			if(drenched):
+				drenched = false
+
 			if(!_active_effects.has(EffectUtility.EffectType.FROZEN)):
 				_active_effects[EffectUtility.EffectType.FROZEN] = func():
 					_resolve_frozen_effect()
@@ -189,10 +206,6 @@ var frozen: bool:
 			_frozen_duration = EffectUtility.FROZEN_DURATION \
 			+ Time.get_unix_time_from_system()
 
-			_frozen = value
-			chilled = false
-			drenched = false
-
 		else:
 			if(_active_effects.has(EffectUtility.EffectType.FROZEN)):
 				_active_effects.erase(EffectUtility.EffectType.FROZEN)
@@ -201,7 +214,7 @@ var frozen: bool:
 			freeze_alpha_tween = create_tween()
 			freeze_alpha_tween.tween_method( \
 			_change_freeze_alpha, _get_freeze_alpha(), 0, FREEZE_ALPHA_DURATION)
-			_frozen = value
+		_frozen = value
 
 var _stunned_duration: float = 0
 var _stunned: bool = false

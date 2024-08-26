@@ -33,7 +33,6 @@ func _deffered_init_ability(node: Node3D, ability_data: AbilityData):
 		_cross_area_behaviour()
 	else:
 		_line_area_behaviour()
-	await get_tree().process_frame
 	_enabled = true
 
 func _single_area_behaviour() -> void:

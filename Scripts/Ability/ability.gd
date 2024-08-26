@@ -25,6 +25,7 @@ func _ready() -> void:
 	pass
 
 func init_ability(node: Node3D, ability_data: AbilityData) -> void:
+	await get_tree().physics_frame
 	call_deferred("_deffered_init_ability", node, ability_data)
 
 func _deffered_init_ability(node: Node3D, ability_data: AbilityData):
