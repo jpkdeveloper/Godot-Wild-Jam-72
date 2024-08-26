@@ -7,13 +7,13 @@
 script = ExtResource("1_gqaie")
 _area_type = 0
 _persists = false
-_duration = 0.0
-_tick_interval = 0.0
-_hit_layers = Array[int]([])
+_duration = 0.5
+_tick_interval = 0.15
+_hit_layers = Array[int]([4096, 2048])
 _cast_point = 0
 _mana_cost = 1
 _damage = 1
 _mana_drain = 1
-effect_type_set = 0
+effect_type_set = 4
 effect_type_unset = 0
 _primary_particles = ExtResource("1_rlkjc")

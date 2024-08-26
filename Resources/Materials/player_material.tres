@@ -1,9 +1,20 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://brrw1xuc26oao"]
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3 uid="uid://brrw1xuc26oao"]
 
 [ext_resource type="Texture2D" uid="uid://blyhes6ontk17" path="res://Assets/Characters/Player/Mage_mage_texture.png" id="1_sgurd"]
+[ext_resource type="Shader" uid="uid://ciu8mhm7wf1eu" path="res://Resources/Shaders/freeze_shader.tres" id="2_23b2j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o5lrx"]
+render_priority = 0
+shader = ExtResource("2_23b2j")
+shader_parameter/IceScale = Vector3(1, 1, 1)
+shader_parameter/IceExtrude = Vector3(0.01, 0.01, 0.01)
+shader_parameter/FresenlPower = 0.0
+shader_parameter/TextureTiling = Vector2(1, 1)
+shader_parameter/Alpha = null
 
 [resource]
 resource_name = "mage_texture"
+next_pass = SubResource("ShaderMaterial_o5lrx")
 cull_mode = 2
 albedo_texture = ExtResource("1_sgurd")
 metallic_specular = 1.0

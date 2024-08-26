@@ -21,8 +21,7 @@ var _current_tick_duration: float
 func _ready() -> void:
 	super()
 
-func init_ability(node: Node3D, ability_data: AbilityData) -> void:
-
+func _deffered_init_ability(node: Node3D, ability_data: AbilityData):
 	super(node, ability_data)
 	_area_body.collision_mask = LayerUtility.get_bitmask_from_bits(_area_ability_data.hit_layers)
 	if(_area_ability_data.persists):
@@ -34,7 +33,7 @@ func init_ability(node: Node3D, ability_data: AbilityData) -> void:
 		_cross_area_behaviour()
 	else:
 		_line_area_behaviour()
-
+	await get_tree().process_frame
 	_enabled = true
 
 func _single_area_behaviour() -> void:
@@ -54,12 +53,8 @@ func _check_hits():
 	if(hits != null && hits.size() > 0):
 		for hit in hits:
 			if(hit is Entity):
-				hit.reduce_health(_ability_data.damage)
-				hit.set_effect(_ability_data.effect_type_set)
-				hit.remove_effect(_ability_data.effect_type_unset)
-
 				var entity = hit as Entity
-				entity.add_mana(_ability_data.mana_drain)
+				_apply_hit_effects(entity)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:

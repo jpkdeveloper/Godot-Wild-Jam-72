@@ -1,6 +1,10 @@
 class_name Entity
 extends CharacterBody3D
 
+const FREEZE_ALPHA_DURATION: float = 1
+const FREEZE_ALPHA: float = 0.8
+const CHILLED_ALPHA: float = 0.2
+
 enum MovementState {
 	None,
 	Moving,
@@ -23,13 +27,17 @@ var _active_effects = {}
 var _movement_state: MovementState = MovementState.None
 var _last_movement_state: MovementState = MovementState.None
 
-var _current_material: StandardMaterial3D
+var _base_material: StandardMaterial3D
+var _freeze_material: ShaderMaterial
+
+var freeze_alpha_tween: Tween
 
 var _burning_particles: Particle
 var _poison_particles: Particle
 var _drenched_particles: Particle
 
 func _ready() -> void:
+
 	_max_health = _default_health
 	_current_health = _default_health
 
@@ -105,19 +113,24 @@ var drenched: bool:
 		return _drenched
 	set(value):
 		if(value == true):
-			if(!_active_effects.has(EffectUtility.EffectType.DRENCHED)):
+			if(frozen):
+				return
+			if(chilled):
+				frozen = true
+				return
+
+			elif(!_active_effects.has(EffectUtility.EffectType.DRENCHED)):
 				_active_effects[EffectUtility.EffectType.DRENCHED] = func():
 					_resolve_drenched_effect()
-				_set_material_color(Color.STEEL_BLUE)
 			_drenched_particles.emitting = true
 			_drench_duration = EffectUtility.DRENCHED_DURATION \
 			+ Time.get_unix_time_from_system()
+			_drenched = value
 		else:
 			if(_active_effects.has(EffectUtility.EffectType.DRENCHED)):
 				_active_effects.erase(EffectUtility.EffectType.DRENCHED)
-				_set_material_color(Color.WHITE)
 			_drenched_particles.emitting = false
-		_drenched = value
+			_drenched = value
 
 var _chilled_duration: float = 0
 var _chilled: bool = false
@@ -127,8 +140,32 @@ var chilled: bool:
 	set(value):
 		_chilled = value
 		if(value == true):
+			if(frozen):
+				return
+			if(drenched):
+				frozen = true
+				return
+			if(!_active_effects.has(EffectUtility.EffectType.CHILLED)):
+				_active_effects[EffectUtility.EffectType.CHILLED] = func():
+					_resolve_chilled_effect()
+			if(!frozen):
+				if freeze_alpha_tween:
+					freeze_alpha_tween.kill()
+				freeze_alpha_tween = create_tween()
+				freeze_alpha_tween.tween_method( \
+				_change_freeze_alpha, _get_freeze_alpha(), CHILLED_ALPHA, FREEZE_ALPHA_DURATION)
+
 			_chilled_duration = EffectUtility.CHILL_DURATION \
 			+ Time.get_unix_time_from_system()
+		else:
+			if(_active_effects.has(EffectUtility.EffectType.CHILLED)):
+				_active_effects.erase(EffectUtility.EffectType.CHILLED)
+			if(!frozen):
+				if freeze_alpha_tween:
+					freeze_alpha_tween.kill()
+				freeze_alpha_tween = create_tween()
+				freeze_alpha_tween.tween_method( \
+				_change_freeze_alpha, _get_freeze_alpha(), 0, FREEZE_ALPHA_DURATION)
 		_update_move_speed()
 
 var _frozen_duration: float = 0
@@ -137,10 +174,34 @@ var frozen: bool:
 	get:
 		return _frozen
 	set(value):
-		_frozen = value
 		if(value == true):
-			_chilled_duration = EffectUtility.FROZEN_DURATION \
+			if(frozen):
+				return
+			if(!_active_effects.has(EffectUtility.EffectType.FROZEN)):
+				_active_effects[EffectUtility.EffectType.FROZEN] = func():
+					_resolve_frozen_effect()
+			if freeze_alpha_tween:
+				freeze_alpha_tween.kill()
+			freeze_alpha_tween = create_tween()
+			freeze_alpha_tween.tween_method( \
+			_change_freeze_alpha, _get_freeze_alpha(), FREEZE_ALPHA, FREEZE_ALPHA_DURATION)
+
+			_frozen_duration = EffectUtility.FROZEN_DURATION \
 			+ Time.get_unix_time_from_system()
+
+			_frozen = value
+			chilled = false
+			drenched = false
+
+		else:
+			if(_active_effects.has(EffectUtility.EffectType.FROZEN)):
+				_active_effects.erase(EffectUtility.EffectType.FROZEN)
+			if freeze_alpha_tween:
+				freeze_alpha_tween.kill()
+			freeze_alpha_tween = create_tween()
+			freeze_alpha_tween.tween_method( \
+			_change_freeze_alpha, _get_freeze_alpha(), 0, FREEZE_ALPHA_DURATION)
+			_frozen = value
 
 var _stunned_duration: float = 0
 var _stunned: bool = false
@@ -255,65 +316,26 @@ func _update_move_speed() -> void:
 	if(_chilled):
 		new_movespeed += -(new_movespeed * EffectUtility.CHILL_SLOW_PERCENT)
 
-func set_effect(effect: EffectUtility.EffectType) -> void:
+func set_effect(effect: EffectUtility.EffectType, toggle: bool) -> void:
 	match effect:
 		EffectUtility.EffectType.BURNING:
-			if(frozen || chilled || drenched):
-				frozen = false
-				chilled = false
-				return
-			else:
-				burning = true
+			burning = toggle
 		EffectUtility.EffectType.POISONED:
-			if(rejuvenating):
-				poisoned = false
-			else:
-				poisoned = true
+			poisoned = toggle
 		EffectUtility.EffectType.DRENCHED:
-			drenched = true
-			burning = false
+			drenched = toggle
 		EffectUtility.EffectType.CHILLED:
-			burning = false
-			if(drenched):
-				frozen = true
-				return
-			else:
-				chilled = true
+			chilled = toggle
 		EffectUtility.EffectType.FROZEN:
-			frozen = true
-			chilled = false
-			drenched = false
-			burning = false
+			frozen = toggle
 		EffectUtility.EffectType.STUNNED:
-			stunned = true
+			stunned = toggle
 		EffectUtility.EffectType.HASTED:
-			hasted = true
+			hasted = toggle
 		EffectUtility.EffectType.CLOAKED:
-			cloaked = true
+			cloaked = toggle
 		EffectUtility.EffectType.REJUVENATING:
-			poisoned = false
-			rejuvenating = true
-
-func remove_effect(effect: EffectUtility.EffectType) -> void:
-	match effect:
-		EffectUtility.EffectType.BURNING:
-			burning = false
-		EffectUtility.EffectType.POISONED:
-			poisoned = false
-		EffectUtility.EffectType.DRENCHED:
-			drenched = false
-		EffectUtility.EffectType.CHILLED:
-			chilled = false
-		EffectUtility.EffectType.FROZEN:
-			frozen = false
-		EffectUtility.EffectType.STUNNED:
-			stunned = false
-		EffectUtility.EffectType.HASTED:
-			hasted = false
-		EffectUtility.EffectType.CLOAKED:
-			cloaked = false
-		EffectUtility.EffectType.REJUVENATING:
-			rejuvenating = false
+			rejuvenating = toggle
 
 func _resolve_burning_effect() -> void:
 	if(_burning_duration < Time.get_unix_time_from_system()):
@@ -369,12 +391,20 @@ func _resolve_effect_durations() -> void:
 			effect_func.call()
 
 func _set_material_override(meshes: Array[MeshInstance3D]) -> void:
-		_current_material = _shared_material.duplicate() as Material
+		_base_material = _shared_material.duplicate() as Material
+		_freeze_material = _base_material.get_next_pass()
+
 		for mesh:MeshInstance3D in meshes:
-			mesh.set_surface_override_material(0, _current_material)
+			mesh.set_surface_override_material(0, _base_material)
+
+func _get_freeze_alpha() -> float:
+	return _freeze_material.get_shader_parameter("Alpha")
+
+func _change_freeze_alpha(alpha: float):
+	_freeze_material.set_shader_parameter("Alpha", alpha)
 
 func _set_material_color(color: Color):
-	_current_material.albedo_color = color
+	_base_material.albedo_color = color
 
 func _undo_material_color():
-	_current_material.albedo_color = _shared_material.albedo_color
+	_base_material.albedo_color = _shared_material.albedo_color

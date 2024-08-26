@@ -11,8 +11,6 @@ var _has_reoccured: bool  = false
 var _duration: float
 var _character_body: CharacterBody3D
 
-var _previous_hits: Array[Entity]
-
 var _collision_mask: int
 var _hit_mask: int
 
@@ -20,8 +18,7 @@ func _ready() -> void:
 	super()
 	_character_body = _body as CharacterBody3D
 
-func init_ability(node: Node3D, ability_data: AbilityData) -> void:
-
+func _deffered_init_ability(node: Node3D, ability_data: AbilityData):
 	super(node, ability_data)
 	_collision_mask = LayerUtility.get_bitmask_from_bits(_projectile_data.collider_layers)
 	_hit_mask = LayerUtility.get_bitmask_from_bits(_projectile_data.hit_layers)
@@ -53,11 +50,7 @@ func _resolve_overlapping_bodies() -> bool:
 				if(LayerUtility.check_any_bits_from_bitmask(entity.collision_layer, _collision_mask)):
 					has_collided = true
 				if(LayerUtility.check_any_bits_from_bitmask(entity.collision_layer, _hit_mask)):
-					entity.reduce_health(_ability_data.damage)
-					entity.set_effect(_ability_data.effect_type_set)
-					entity.remove_effect(_ability_data.effect_type_unset)
-					entity.add_mana(_ability_data.mana_drain)
-					_previous_hits.append(entity)
+					_apply_hit_effects(entity)
 	return has_collided
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
